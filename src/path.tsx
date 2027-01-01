@@ -3,7 +3,6 @@ import { FriendsToday } from './account'
 import { LANG, LANGS, course, type Lang, type Unit } from './course'
 import { buzz, openChest, Quests, streakNow } from './game'
 import { Guide } from './guide'
-import { InstallHint } from './install'
 import { SYLLABUS, lesson, pace } from './lessons'
 import { Ic, Sheet, type ICON } from './native'
 import { scenes } from './scenes'
@@ -23,7 +22,7 @@ export function Path({ go, scene }: { go: (unit: number, n: number) => void; sce
     {db.set.rewards && <a href="#/goals" aria-label={`${streakNow(db.game)}-day streak`} data-lit={t.today > 0 || undefined}><Ic n="flame" /><span className="num">{streakNow(db.game)}</span></a>}
     {db.set.rewards && <a href="#/goals" aria-label={`${db.game.points} points`}><Ic n="bolt" /><span className="num">{db.game.points.toLocaleString('en-US')}</span></a>}
     <a href="#/pace" aria-label={`${t.today} of ${db.set.goal} lessons today`}><Ring v={t.today / db.set.goal} /><span className="num">{t.today}/{db.set.goal}</span></a></div>
-    <h1 className="sr">Learn</h1><InstallHint />
+    <h1 className="sr">Learn</h1>
     {course(l).map(u => { const now = u.id === p.unit, past = u.id < p.unit, did = new Set(p.done.filter(x => x.unit === u.id && x.v !== 'again').map(x => x.n)), chest = `${l}${u.id}`, got = db.game.chests.includes(chest)
       const nodes = SYLLABUS.slice(0, now && p.lesson === 6 ? 7 : 6).map((s, n) => ({ n, s, ok: past || did.has(n) || (now && n < p.lesson), now: now && n === p.lesson }))
       return <section key={u.id} className="stretch" data-ahead={u.id > p.unit || undefined}><button className="banner" onClick={() => setOpen({ kind: 'unit', unit: u })}><span><small>Unit {u.id}</small><b>{u.title}</b></span><Ic n="book" /></button>

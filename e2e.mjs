@@ -144,6 +144,21 @@ async function ai() {
   await p.getByLabel('Language').selectOption('ru'); assert(await p.getByRole('radio', { name: /Browser/ }).isDisabled())
   console.log('ai ok'); await c.close()
 }
+/** Outside an installed app there is only the install page, and progress goes along. */
+async function gate() {
+  const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1', host = URL_.replace('127.0.0.1', 'app.localhost')
+  const c = await b.newContext({ baseURL: host, userAgent: UA, ...M }); await c.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto('/')
+  await p.getByRole('heading', { name: 'Add Fieldwork to your Home Screen' }).waitFor(); assert.equal(await p.locator('.how li').count(), 4); assert.equal(await p.locator('.choices,.tabs').count(), 0); assert.equal(await p.getByText('Your progress comes along').count(), 0); if (SHOTS) await p.screenshot({ path: `${SHOTS}/gate.png` })
+  const seed = { v: 1, set: { lang: 'fr', ready: true, goal: 3 }, by: { fr: { unit: 7 } }, log: [{ at: Date.now(), lang: 'fr', s: 'drill', sec: 600 }] }
+  await p.evaluate(s => localStorage.setItem('fieldwork.v1', JSON.stringify(s)), seed); await p.reload(); await p.getByText('Your progress comes along').waitFor(); await p.waitForFunction(() => document.cookie.includes('fw0=')); if (SHOTS) await p.screenshot({ path: `${SHOTS}/gate-mine.png`, fullPage: true })
+  await btn(p, 'Copy my progress').click(); await p.getByText('Progress copied.').waitFor()
+  const jar = await c.cookies(), text = await p.evaluate(() => navigator.clipboard.readText()); assert.match(text, /^FIELDWORK1\./)
+  const app = async (cookies, then) => { const a = await b.newContext({ baseURL: host, userAgent: UA, ...M }); await a.grantPermissions(['clipboard-read', 'clipboard-write']); await a.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true })); await a.addCookies(cookies); const q = await a.newPage(); q.on('pageerror', e => errs.push(e.message)); await q.goto('/'); await then(q); const d = await q.evaluate(() => JSON.parse(localStorage['fieldwork.v1'])); assert.equal(d.by.fr.unit, 7); assert.equal(d.set.lang, 'fr'); assert.equal(d.log.length, 1); assert.equal(await q.evaluate(() => document.cookie.includes('fw0=')), false); await a.close() }
+  await app(jar, q => q.getByRole('button', { name: /Next lesson/ }).waitFor())
+  await app([], async q => { await q.evaluate(t => navigator.clipboard.writeText(t), text); await btn(q, 'I already started in the browser').click(); await q.getByRole('button', { name: /Next lesson/ }).waitFor() })
+  await c.close(); console.log('gate ok')
+}
 /** Downloads the speech model in the app, then talks to a scenario through a fake microphone that plays a recording. */
 async function hear() {
   const course = JSON.parse(readFileSync('src/data/course.json', 'utf8')), hash = t => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) h = Math.imul(h ^ b, 0x01000193) >>> 0; return h.toString(16).padStart(8, '0') }
@@ -171,7 +186,7 @@ async function scene() {
   await btn(p, /Pass unit 1/).click(); await p.locator('.stretch', { hasText: 'Unit 2' }).locator('[data-now]').waitFor(); if (SHOTS) await p.screenshot({ path: `${SHOTS}/path-2.png` })
   await p.goto('/#/practice'); if (SHOTS) await p.screenshot({ path: `${SHOTS}/practice.png`, fullPage: true }); await btn(p, 'Start the mix').click(); await p.locator('.lesson .ex').waitFor(); console.log('scene ok'); await p.context().close()
 }
-const all = { hear, scene, whole, kinds, sound, ai, quiz, typed, offline, Spanish: () => walk('Spanish'), French: () => walk('French'), Russian: () => walk('Russian') }, only = process.argv.slice(2)
+const all = { gate, hear, scene, whole, kinds, sound, ai, quiz, typed, offline, Spanish: () => walk('Spanish'), French: () => walk('French'), Russian: () => walk('Russian') }, only = process.argv.slice(2)
 const r = await Promise.allSettled(Object.entries(all).filter(([k]) => !only.length || only.includes(k)).map(([, f]) => f()))
 await b.close()
 for (const x of r) if (x.status === 'rejected') errs.push(x.reason.message.slice(0, 600))

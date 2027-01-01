@@ -1,6 +1,6 @@
 # Fieldwork
 
-A website that trains you to speak and understand Spanish, French and Russian. It works without AI or an account, offline, and as a Home Screen app on iPhone.
+A website that trains you to speak and understand Spanish, French and Russian. It works without AI or an account, offline, and as a Home Screen app on iPhone. In a browser it shows only how to install it (`src/gate.tsx`); `src/carry.ts` takes progress from the browser into the app. Copies served from localhost open directly.
 
 Every lesson is ten minutes. A unit is six lessons, and each is cut to the learner: more recall when phrases slip, more new material when they don't, extra minutes for weak sounds and slow patterns (`src/lessons.ts`). A placement quiz picks the starting unit, and the Pace page compares lessons done with the plan. The Method page in the app says where each part comes from, with links to the studies.
 
@@ -30,7 +30,7 @@ Lessons never need it. Live conversation and the Why? button can use:
 
 - On this device: an open model in the page (WebGPU, one download). Chrome's built-in model on computers, for Spanish and French.
 - OpenRouter: free online models, signed in from the page. The key is dropped when the app closes.
-- Codex, Apple's model (`fm serve`, macOS 27), Ollama or LM Studio on a Mac: run `npm run helper`, then press Connect this computer in Chrome or Edge on the hosted site. Codex runs read-only and every command it asks for is refused. Safari doesn't let a website reach the helper; use `npm run local` there.
+- Codex, Apple's model (`fm serve`, macOS 27), Ollama or LM Studio on a Mac: run `npm run helper`, then press Connect this computer in the app installed from Chrome or Edge. Codex runs read-only and every command it asks for is refused. Safari doesn't let a website reach the helper; use `npm run local` there.
 
 ### ChatGPT
 

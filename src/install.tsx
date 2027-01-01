@@ -2,20 +2,10 @@ import { useState } from 'react'
 import { LANG, course, contrasts, earVoices, type Lang } from './course'
 import { clip, reader } from './audio'
 import { puzzled, scenes } from './scenes'
-import { hours, useDB } from './store'
 
 const ua = navigator.userAgent
 export const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
-export const installed = () => matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true
-const K = 'fieldwork.hideInstall'
-/** iOS has no install button, so say where it is. */
-export function InstallHint() {
-  const [off, set] = useState(() => { try { return !!localStorage.getItem(K) } catch { return false } })
-  const db = useDB(), used = (['es', 'fr', 'ru'] as Lang[]).some(l => hours(db.log, l) > 0)
-  if (!isIOS || installed() || off) return null
-  return <aside className="install"><p><b>Add Fieldwork to your Home Screen.</b> In Safari, tap Share, then Add to Home Screen. {used ? 'The app keeps its own progress, so export yours under You first and import it there.' : 'Do it before you start, because the app keeps its own progress.'}</p>
-    <button className="quiet" onClick={() => { try { localStorage.setItem(K, '1') } catch {} set(true) }}>Hide</button></aside>
-}
+export const installed = () => (navigator as any).standalone === true || ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches)
 /** Saves every recording for one language so sessions work without a connection. */
 export function Offline({ l }: { l: Lang }) {
   const [n, setN] = useState(-1), [msg, setMsg] = useState('')
