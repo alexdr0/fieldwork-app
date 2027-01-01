@@ -36,8 +36,8 @@ Open [fieldwork.alexbobo.com](https://fieldwork.alexbobo.com) and follow the ste
 ## Run it
 
 ```sh
-git clone https://github.com/alexdr0/fieldwork.git
-cd fieldwork
+git clone https://github.com/alexdr0/fieldwork-app.git
+cd fieldwork-app
 npm install
 npm run dev
 ```
@@ -46,7 +46,7 @@ On localhost the app opens straight away, with no install step. [How it works](d
 
 ## Contribute
 
-No native speaker has reviewed the course yet, so corrections are the most useful thing you can send. [Open an issue](https://github.com/alexdr0/fieldwork/issues) with the phrase and what it should say, or edit the files in `content/`.
+No native speaker has reviewed the course yet, so corrections are the most useful thing you can send. [Open an issue](https://github.com/alexdr0/fieldwork-app/issues) with the phrase and what it should say, or edit the files in `content/`.
 
 ## Licence
 
