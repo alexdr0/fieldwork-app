@@ -18,6 +18,12 @@ It is a static site. Progress is kept in the browser's localStorage, and the You
 
 Rewards (`src/game.tsx`) use a casino's pacing without its tricks: nothing can be lost or bought, the odds are shown, and the reels never stage a near miss.
 
+## How a lesson works
+
+`src/engine.ts` picks every exercise while the lesson runs. A phrase climbs from picking it out, to building it, to saying it, and each answer moves it up or down. All answers together move the lesson between three zones: back (older and easier, nothing new), hold, and ahead. It aims for about 85 percent right. At the end the plan repeats the lesson, moves on, or skips one (`complete` in `src/lessons.ts`). `src/engine.test.ts` runs it against simulated learners.
+
+`src/play.tsx` draws the exercises, `src/path.tsx` the lesson path, `src/guide.tsx` the character, `src/native.tsx` the sheets and theming. `node scripts/launch.mjs` redraws the iPhone launch screens.
+
 ## AI, if you want it
 
 Lessons never need it. Live conversation and the Why? button can use:

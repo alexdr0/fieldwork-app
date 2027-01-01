@@ -28,18 +28,21 @@ export type PerLang = {
   fluency: { at: number; unit: number; wpm: number[] }[]
   /** Position in the unit, 0 to 5. Six means the unit still has gaps. */
   lesson: number
-  done: { at: number; unit: number; n: number; sec: number }[]
+  done: { at: number; unit: number; n: number; sec: number; v?: 'again' | 'skip' }[]
+  /** How well the last lesson went, 0 to 1. The next one starts from there. */
+  form?: { at: number; v: number }
   start: number
   /** When the position last changed, so two devices agree on the newer one. */
   moved?: number
   placed?: { at: number; unit: number }
 }
-export type Settings = { lang: Lang; goal: number; ready: boolean; input: 'say' | 'type'; mic: boolean; latin: boolean; rewards: boolean; sound: boolean; ai: string; push?: string }
-export type Game = { points: number; pulls: number; charge: number; best: number; streak: number; day: number; savers: number; owned: string[]; finish: string }
+export type Challenge = 'easy' | 'normal' | 'hard'
+export type Settings = { level: Challenge; listen: boolean; haptics: boolean; motion: boolean; theme: 'auto' | 'light' | 'dark'; accent: string; guide: string; wear: string; lang: Lang; goal: number; ready: boolean; input: 'say' | 'type'; mic: boolean; latin: boolean; rewards: boolean; sound: boolean; ai: string; push?: string }
+export type Game = { points: number; pulls: number; charge: number; best: number; streak: number; day: number; savers: number; owned: string[]; finish: string; chests: string[]; q: { day: number; lessons: number; run: number; ok: number; got: number[] } }
 export type DB = { v: 1; epoch?: number; set: Settings; game: Game; by: Record<Lang, PerLang>; log: { at: number; from?: number; lang: Lang; s: Station; sec: number; n?: number; ok?: number }[] }
 
 const fresh = (): PerLang => ({ unit: 1, cards: {}, drills: {}, ear: {}, missions: {}, stories: {}, letters: {}, misses: [], custom: [], fluency: [], lesson: 0, done: [], start: 0 })
-export const empty = (): DB => ({ v: 1, set: { lang: 'es', goal: 2, ready: false, input: 'say', mic: false, latin: true, rewards: true, sound: true, ai: '' }, game: { points: 0, pulls: 0, charge: 0, best: 0, streak: 0, day: 0, savers: 0, owned: ['graphite'], finish: 'graphite' }, by: { es: fresh(), fr: fresh(), ru: fresh() }, log: [] })
+export const empty = (): DB => ({ v: 1, set: { lang: 'es', goal: 2, ready: false, input: 'say', mic: false, latin: true, rewards: true, sound: true, ai: '', level: 'normal', listen: true, haptics: true, motion: true, theme: 'auto', accent: 'orange', guide: 'Otto', wear: 'none' }, game: { points: 0, pulls: 0, charge: 0, best: 0, streak: 0, day: 0, savers: 0, owned: ['graphite'], finish: 'graphite', chests: [], q: { day: 0, lessons: 0, run: 0, ok: 0, got: [] } }, by: { es: fresh(), fr: fresh(), ru: fresh() }, log: [] })
 const K = 'fieldwork.v1'
 function cleanGame(g: any, e: Game): Game {
   const n = { ...e }
@@ -47,6 +50,8 @@ function cleanGame(g: any, e: Game): Game {
   n.charge = Math.min(11, n.charge); n.savers = Math.min(2, n.savers)
   if (Array.isArray(g?.owned)) n.owned = [...new Set(['graphite', ...g.owned.filter((x: any) => typeof x === 'string')])] as string[]
   if (n.owned.includes(g?.finish)) n.finish = g.finish
+  if (Array.isArray(g?.chests)) n.chests = g.chests.filter((x: any) => typeof x === 'string')
+  if (['day', 'lessons', 'run', 'ok'].every(k => Number.isFinite(g?.q?.[k])) && Array.isArray(g.q.got)) n.q = { day: g.q.day, lessons: g.q.lessons, run: g.q.run, ok: g.q.ok, got: g.q.got.filter(Number.isFinite) }
   return n
 }
 /** Accepts a saved or imported file, fills gaps, and restores dates. Throws if it isn't ours. */
@@ -131,6 +136,15 @@ export function unitProgress(l: Lang, id: number, p = db.by[l]) {
 export const lettersLeft = (p: PerLang) => ALPHABET.filter(a => (p.letters[a.c] ?? 0) < 2).length
 
 export type Leg = { s: Station; min: number }
+
+/** Adds to this lesson's entry for one skill, so the profile can learn from it. */
+export function logTime(l: Lang, s: Station, from: number, sec: number, n: number, ok: number) {
+  update(d => {
+    const i = d.log.findLastIndex(x => x.from === from && x.s === s && x.lang === l), at = Date.now(), o = d.log[i]
+    if (o) d.log[i] = { ...o, at, sec: o.sec + sec, n: (o.n ?? 0) + n, ok: (o.ok ?? 0) + ok }
+    else d.log.push({ at, from, lang: l, s, sec, n, ok })
+  })
+}
 
 /* ---- time ---- */
 const day = (t: number) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() }

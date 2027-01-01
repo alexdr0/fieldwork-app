@@ -14,12 +14,13 @@ function lang(a: PerLang, b: PerLang): PerLang {
     cards: maps(a.cards, b.cards, newer), drills: maps(a.drills, b.drills, (x, y) => (y.n > x.n ? y : x)), ear: maps(a.ear, b.ear, (x, y) => (y.n > x.n ? y : x)),
     missions: maps(a.missions as any, b.missions as any, most), stories: maps(a.stories as any, b.stories as any, most), letters: maps(a.letters, b.letters, most),
     misses: byAt(a.misses, b.misses, x => x.t).reverse().slice(0, 40), custom: [...a.custom, ...b.custom.filter(x => !a.custom.some(y => y.t === x.t))],
+    form: (b.form?.at ?? 0) > (a.form?.at ?? 0) ? b.form : a.form,
     fluency: byAt(a.fluency, b.fluency, x => String(x.at)).slice(-60), done: byAt(a.done, b.done, x => String(x.at)),
   }
 }
 function game(a: Game, b: Game): Game {
   const lead = b.points > a.points ? b : a, late = b.day > a.day || (b.day === a.day && b.streak > a.streak) ? b : a
-  return { ...lead, best: Math.max(a.best, b.best), streak: late.streak, day: late.day, savers: late.savers, owned: [...new Set([...a.owned, ...b.owned])] }
+  return { ...lead, best: Math.max(a.best, b.best), streak: late.streak, day: late.day, savers: late.savers, owned: [...new Set([...a.owned, ...b.owned])], chests: [...new Set([...a.chests, ...b.chests])], q: b.q.day > a.q.day || (b.q.day === a.q.day && b.q.ok > a.q.ok) ? b.q : a.q }
 }
 /** Joins two copies of someone's progress without losing work from either. Settings stay as they are on this device. */
 export function merge(here: DB, there: DB): DB {

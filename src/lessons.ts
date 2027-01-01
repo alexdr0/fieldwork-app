@@ -59,15 +59,20 @@ export function topUp(l: Lang, min: number, not?: Station): Leg {
   if (due(l).length >= 4) c.push(['recall', 2])
   return { s: c.filter(x => x[0] !== not).sort((a, b) => b[1] - a[1])[0][0], min }
 }
-/** Records a finished lesson and moves the plan on. Returns whether a new unit opened. */
-export function complete(l: Lang, unit: number, n: number, sec: number, at = Date.now()) {
+/**
+ * Records a finished lesson and moves the plan. `again` keeps you on the same lesson, and the second time in a row steps back one.
+ * `skip` jumps over a practice lesson you don't need. Returns whether a new unit opened.
+ */
+export function complete(l: Lang, unit: number, n: number, sec: number, at = Date.now(), v: 'again' | 'on' | 'skip' = 'on') {
   let opened = false
   updateLang(l, p => {
-    p.done = [...p.done, { at, unit, n, sec: Math.round(sec) }]
+    const before = p.done.at(-1), twice = v === 'again' && before?.v === 'again' && before.unit === unit && before.n === n
+    p.done = [...p.done, { at, unit, n, sec: Math.round(sec), ...(v !== 'on' && { v }) }]
     p.start ||= at
     if (unit !== p.unit || n !== p.lesson) return
     p.moved = at
-    if (n < PER_UNIT - 1) p.lesson = n + 1
+    if (v === 'again') { if (!twice) return; if (n > 0) p.lesson = n - 1; else if (unit > 1) { p.unit--; p.lesson = PER_UNIT - 1 } }
+    else if (n < PER_UNIT - 1) p.lesson = v === 'skip' && n < 2 ? n + 2 : n + 1
     else if (p.unit < 12 && unitProgress(l, unit, p) >= 0.85) { p.unit++; p.lesson = 0; opened = true }
     else p.lesson = PER_UNIT
   })

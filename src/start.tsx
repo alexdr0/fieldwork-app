@@ -3,6 +3,7 @@ import { SignIn } from './account'
 import { play } from './audio'
 import { hasCloud, useCloud } from './cloud'
 import { LANG, LANGS, course, type Lang } from './course'
+import { Guide } from './guide'
 import { answerQuiz, lessonsLeft, newQuiz, place, placed, question, quizOver } from './lessons'
 import { get, update, useDB } from './store'
 import { Dial, Speaker, T, useKeys } from './ui'
@@ -34,13 +35,13 @@ export function PlacementQuiz({ l, done, skip }: { l: Lang; done: (unit: number)
 export function Welcome() {
   const { set, by } = useDB(), l = set.lang, [step, setStep] = useState(0), [quiz, setQuiz] = useState(false), [have, setHave] = useState(() => hasCloud && location.hash === '#/friends'), { name } = useCloud(), asking = have && !name && step === 0
   useEffect(() => { scrollTo(0, 0) }, [step, quiz])
-  const finish = (ai: boolean) => { update(d => { d.set.ready = true }); location.hash = ai ? '#/practice' : '#/today' }
+  const finish = (ai: boolean) => { update(d => { d.set.ready = true }); location.hash = ai ? '#/practice' : '#/learn' }
   if (quiz) return <main className="welcome"><PlacementQuiz l={l} done={() => { setQuiz(false); setStep(2) }} skip={() => setQuiz(false)} /></main>
   const days = Math.ceil(lessonsLeft(by[l]) / set.goal)
   return <main className="welcome">
     <p className="steps" role="img" aria-label={`Step ${step + 1} of 4`}>{[0, 1, 2, 3].map(i => <i key={i} data-on={i <= step || undefined} />)}</p>
     {asking && <SignIn />}
-    {step === 0 && !asking && <><h1>Which language?</h1><p className="lead">You can add another later. Each keeps its own plan.</p>
+    {step === 0 && !asking && <><Guide mood="happy" size={130} /><h1>Which language?</h1><p className="lead">You can add another later. Each keeps its own plan.</p>
       <div className="choices big">{LANGS.map(x => <button key={x} className="plain" onClick={() => { update(d => { d.set.lang = x }); setStep(1) }}><b>{LANG[x].name}</b><span lang={x}>{LANG[x].own}</span></button>)}</div>{hasCloud && !name && <button className="quiet" onClick={() => setHave(true)}>I have an account</button>}</>}
     {step === 1 && <><h1>How much {LANG[l].name} do you know?</h1><p className="lead">The quiz takes about two minutes and finds the right unit.</p>
       <div className="choices big"><button className="plain" onClick={() => setStep(2)}><b>None</b><span>Start at unit 1</span></button><button className="plain" onClick={() => setQuiz(true)}><b>Some</b><span>Take the quiz</span></button></div></>}

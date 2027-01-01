@@ -120,7 +120,7 @@ describe('rewards', async () => {
   })
   it('pays self-marked answers alike, builds a run, and gives a pull every 12', () => {
     G.resetRun(); for (let i = 0; i < 12; i++) G.answered(true, false, () => 0.99)
-    expect(S.get().game.points).toBe(4 * 10 + 5 * 20 + 3 * 30); expect(S.get().game.pulls).toBe(1)
+    expect(S.get().game.points).toBe(4 * 10 + 5 * 20 + 3 * 30); expect(S.get().game.pulls).toBe(1 + S.get().game.q.got.length); expect(S.get().game.q.got).toContain(1)
     G.answered(false, true, () => 0.99); G.answered(true, true, () => 0.99); expect(S.get().game.points).toBe(230 + 5 + 20)
   })
   it('reads older and damaged files', () => {
