@@ -155,7 +155,8 @@ export function Lesson({ l, unit, n, quit, again }: { l: Lang; unit: number; n: 
     if (ex.kind === 'line' && !flow.lines.length) updateLang(l, p => { p.stories[unit] = (p.stories[unit] ?? 0) + 1 })
     const count = ex.bucket === 'learn' ? +!!o.firstPass : +tested
     logTime(l, ex.bucket, t0.current, took, count, r.ok ? count : 0)
-    if (o.shift) setBanner({ n: flow.count, text: SHIFT[o.shift], zone: o.shift })
+    // Say so when it steps back, when that is over, and the first time it moves ahead. More than that is noise.
+    const came = flow.shifts.at(-2); if (o.shift === 'back' || (o.shift === 'hold' && came === 'back') || (o.shift === 'ahead' && flow.shifts.filter(z => z === 'ahead').length === 1)) setBanner({ n: flow.count, text: SHIFT[o.shift!], zone: o.shift })
     const y = next(flow, now.current); setRes(null); scrollTo(0, 0)
     if (!y) return over()
     setEx(y)

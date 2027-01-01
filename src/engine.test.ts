@@ -1,3 +1,4 @@
+declare const process: any
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 const mem: Record<string, string> = {}
 vi.stubGlobal('localStorage', { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v } })
@@ -31,6 +32,11 @@ describe('adaptive lesson', () => {
     const high = sit('es', 1, 0, 1), nHigh = Object.keys(S.get().by.es.cards).length
     expect(low.f.shifts).toContain('back'); expect(high.f.shifts).toEqual(['ahead']); expect(nHigh).toBeGreaterThan(nLow * 1.5); expect(low.kinds.meet).toBeGreaterThan(nLow)
     expect([E.verdict(low.f), E.verdict(high.f)]).toEqual(['again', 'skip'])
+  })
+  it('mixes the kinds of exercise for an ordinary learner', () => {
+    for (const l of ['es', 'fr'] as const) for (let n = 0; n < 6; n++) { S.replace(S.empty()); L.place(l, 3); const r = sit(l, 3, n, 0.87, seeded(n + 5)), k = r.kinds, by = Object.values(k).reduce((a, b) => a + b, 0)
+      if (process.env.SHOW) console.log(l, n, JSON.stringify(k), r.f.shifts.join('>'), r.f.first)
+      expect(k.match).toBeGreaterThan(0); expect(Object.keys(k).length).toBeGreaterThanOrEqual(6); expect(Math.max(...Object.values(k)) / by).toBeLessThan(0.45) }
   })
   it('goes back to older units when it steps back', () => {
     L.place('es', 4); const f = E.open('es', 4, 0, seeded(3)); f.zone = 'back'; f.form = 0.4

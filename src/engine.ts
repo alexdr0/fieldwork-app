@@ -115,6 +115,8 @@ export function next(f: Flow, t: number): Ex | null {
     if (talking) return turn()
     if (telling) return line()
     if (lettersLeft(p) && room('letters') && f.count % 5 !== 4) return letter()
+    const pairs = [...new Map([...[...f.met].map(id => f.known.find(i => i.id === id)).filter(i => !!i), ...f.easy].map(i => [i!.en, i!])).values()].slice(0, 12)
+    if (f.count - f.lastMatch >= (f.lastMatch ? 14 : 9) && pairs.length >= 5) { f.lastMatch = f.count; return { ...base('learn'), kind: 'match', pairs: mix(pairs, f.rnd).slice(0, 5) } }
     const ready = f.active.filter(k => k.at <= f.count).sort((a, b) => a.at - b.at)[0]
     if (ready) return phrase(ready)
     if (f.zone === 'back' && held(f.easy) && f.rnd() < 0.7) return take('easy', f.easy, 1, 'easier')
@@ -125,8 +127,6 @@ export function next(f: Flow, t: number): Ex | null {
       if (f.drills.length && room('drill') && f.count % 4 !== 3) return drill()
     }
     if (held(f.review) && room('recall')) { const i = f.review[0], s = p.cards[i.id]?.stability ?? 0; return take('review', f.review, (s < 3 || f.level === 'easy' ? 2 : 3) - (f.zone === 'back' ? 1 : 0), 'review') }
-    const pairs = [...new Map([...[...f.met].map(id => f.known.find(i => i.id === id)).filter(i => !!i), ...f.easy].map(i => [i!.en, i!])).values()].slice(0, 12)
-    if (f.count - f.lastMatch >= 9 && pairs.length >= 5) { f.lastMatch = f.count; return { ...base('learn'), kind: 'match', pairs: mix(pairs, f.rnd).slice(0, 5) } }
     if (f.listen && room('ear') && f.count - f.lastEar >= 4 && f.count > 3) return ear()
     if (held(f.fresh) && f.zone !== 'back' && f.active.length < learnCap(f) && x < 0.88) return take('new', f.fresh, f.zone === 'ahead' ? 2 : 1, undefined, true)
     if (f.active.length) return phrase([...f.active].sort((a, b) => a.at - b.at)[0])

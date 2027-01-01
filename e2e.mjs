@@ -95,11 +95,11 @@ async function kinds() {
   const all = new Set()
   await Promise.all([['Find the pattern', 2], ['Get something done', 3], ['Follow the story', 4], ['Talk without stopping', 5]].map(async ([name, n]) => {
     const p = await page(M); p.setDefaultTimeout(9000); await p.clock.install(); await p.reload(); await enter(p, 'Russian')
-    await p.evaluate(n => { const d = JSON.parse(localStorage['fieldwork.v1']); d.by.ru.lesson = n; d.by.ru.unit = 2; localStorage['fieldwork.v1'] = JSON.stringify(d) }, n); await p.reload(); await begin(p)
+    await p.evaluate(n => { const d = JSON.parse(localStorage['fieldwork.v1']); d.by.ru.lesson = n; d.by.ru.unit = 2; if (n === 2) for (let i = 0; i < 12; i++) d.by.ru.cards['1s' + i] = { due: '2030-01-01T00:00:00Z', stability: 9, difficulty: 5, elapsed_days: 0, scheduled_days: 9, learning_steps: 0, reps: 3, lapses: 0, state: 2, last_review: '2026-12-01T00:00:00Z' }; localStorage['fieldwork.v1'] = JSON.stringify(d) }, n); await p.reload(); await begin(p)
     for (let i = 0; i < 400 && !await p.locator('.finish').count(); i++) { const k = await step(p, ms => p.clock.runFor(ms)); if (SHOTS && !all.has(k)) { all.add(k); await p.clock.runFor(700); await p.screenshot({ animations: 'disabled', path: `${SHOTS}/r-${k}.png` }) } all.add(k); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert(over <= 0, `${k} overflows by ${over}`); await p.clock.runFor(12000) }
     await p.locator('.finish').waitFor(); await p.context().close()
   }))
-  for (const k of ['letter', 'drill', 'turn', 'line', 'talk']) assert(all.has(k), `no ${k} exercise`)
+  for (const k of ['letter', 'drill', 'turn', 'line', 'talk', 'match']) assert(all.has(k), `no ${k} exercise`)
   console.log('kinds ok', [...all].join(' '))
 }
 async function quiz() {
