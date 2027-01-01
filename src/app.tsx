@@ -83,7 +83,7 @@ function Today({ go }: { go: (unit?: number, n?: number) => void }) {
 
 function Session({ l, legs: first, unit, n, title, quit }: Active & { quit: () => void }) {
   const [legs, setLegs] = useState(first), [i, setI] = useState(0), [sec, setSec] = useState(0), [spent, setSpent] = useState(0), [res, setRes] = useState<Record<number, Tally>>({}), [opened, setOpened] = useState(false), [bank, setBank] = useState(false), [over, setOver] = useState(false)
-  const t0 = useRef(Date.now()), leg = legs[i], before = legs.slice(0, i).reduce((a, x) => a + x.min, 0)
+  const t0 = useRef(Date.now()), leg = legs[i]
   const done = (r: typeof res, total: number, xs: Leg[]) => {
     const tried = xs.filter((_, k) => r[k]?.done).length
     if (n !== undefined && tried * 2 >= xs.length) { setOpened(complete(l, unit, n, total)); stationDone() }
@@ -103,10 +103,10 @@ function Session({ l, legs: first, unit, n, title, quit }: Active & { quit: () =
     setI(i + 1)
   }
   const now = useRef(finish); now.current = finish // a station keeps the callback it started with
-  const s = spent + sec, all = legs.reduce((a, x) => a + x.min, 0)
+  const s = spent + sec
   return <div className="session">
     <header><button className="quiet" onClick={quit}>{over ? 'Close' : 'End lesson'}</button><span className="brand num">{over ? LANG[l].name : `${Math.floor(Math.max(0, MINUTES * 60 - s) / 60)}:${String(Math.max(0, MINUTES * 60 - s) % 60).padStart(2, '0')}`}</span>{!over ? <button className="quiet" onClick={() => finish({ done: 0, ok: 0 })}>Skip</button> : <span />}</header>
-    <Scale legs={legs} at={over ? all : before + Math.min(leg.min, sec / 60)} name={s => STATION[s as Station].name} />
+    <div className="steps wide" role="progressbar" aria-label="Lesson" aria-valuemin={0} aria-valuemax={legs.length} aria-valuenow={over ? legs.length : i}>{legs.map((x, k) => <i key={k} style={{ flexGrow: x.min }}><b style={{ width: `${over || k < i ? 100 : k > i ? 0 : Math.min(100, sec / 60 / x.min * 100)}%` }} /></i>)}</div>
     {!over && <Meter />}
     <main>{bank && !over ? <div className="stage"><h1 className="station">Payout</h1><Reels next={() => setBank(false)} label={`Next: ${STATION[leg.s].name}`} /></div> : over ? <Debrief l={l} legs={legs} res={res} t0={t0.current} n={n} title={title} opened={opened} quit={quit} />
       : <section aria-label={STATION[leg.s].name}><h1 className="station">{STATION[leg.s].name}</h1><Run key={i} s={leg.s as Exclude<Station, 'live'>} l={l} min={leg.min} unit={unit} finish={t => now.current(t)} tick={setSec} /></section>}</main>
