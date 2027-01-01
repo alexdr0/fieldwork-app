@@ -2,12 +2,19 @@ import type { Lang } from './course'
 
 export type Msg = { role: 'user' | 'assistant'; content: string }
 export type Ask = { system: string; msgs: Msg[]; l: Lang; signal: AbortSignal; onText: (soFar: string) => void; onLoad: (note: string) => void }
-export type Status = { in: boolean; name?: string; codex: { found: boolean; in: boolean; name?: string }; apple: boolean; ollama: string[]; lmstudio: string[] }
+export type Status = { in?: boolean; name?: string; codex: { found: boolean; in: boolean; name?: string }; apple: boolean; ollama: string[]; lmstudio: string[] }
 /** careful: corrections from this model are good enough to become cards without a look. */
 export type Option = { id: string; name: string; what: string; careful: boolean; off?: string }
 
 const win = () => globalThis as any
-export const isLocal = typeof location !== 'undefined' && location.hostname === '127.0.0.1'
+export const isLocal = typeof location !== 'undefined' && location.port === '1455' && location.hostname === '127.0.0.1'
+/** The hosted site can reach the helper on this computer, but only in browsers that allow it, and only once asked to. */
+const HELP = 'fieldwork.helper', HOST = isLocal ? '' : 'http://127.0.0.1:1455'
+export const canHelp = () => !isLocal && !phone() && !!(navigator as any).userAgentData
+export const helping = () => isLocal || (canHelp() && !!localStorage.getItem(HELP))
+export const setHelping = (on: boolean) => { on ? localStorage.setItem(HELP, '1') : localStorage.removeItem(HELP) }
+export const helper = (path: string, init?: RequestInit) => fetch(HOST + path, { ...init, ...(!isLocal && { targetAddressSpace: 'loopback' }) } as RequestInit)
+export const status = (): Promise<Status | null> => helping() ? helper('/api/status').then(r => (r.ok && r.headers.get('content-type')!.includes('json') ? r.json() : null)).catch(() => null) : Promise.resolve(null)
 const phone = () => /iPhone|iPad|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent))
 
 /* ---- the browser's own model (Chrome and Edge on computers) ---- */
@@ -86,7 +93,7 @@ export async function lines(body: ReadableStream<Uint8Array>, f: (line: string) 
 
 /* ---- through local/server.mjs ---- */
 async function askServer(via: string, a: Ask) {
-  const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ via, instructions: a.system, input: a.msgs }), signal: a.signal })
+  const r = await helper('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ via, instructions: a.system, input: a.msgs }), signal: a.signal })
   if (!r.ok || !r.body) throw new Error((await r.json().catch(() => null))?.error ?? 'The reply failed.')
   let out = ''
   await lines(r.body, x => { if (!x) return; const e = JSON.parse(x); if (e.error) throw new Error(e.error); if (e.t) { out += e.t; a.onText(out) } })
@@ -96,9 +103,9 @@ async function askServer(via: string, a: Ask) {
 export const ask = (id: string, a: Ask) => id === 'browser' ? askBuiltIn(a) : id === 'page' ? askPage(a) : id === 'openrouter' ? askOpenRouter(a) : askServer(id, a)
 /** What can be used on this device, best first. */
 export async function options(l: Lang, st: Status | null): Promise<Option[]> {
-  const o: Option[] = [], [b, p] = await Promise.all([builtIn(l), canRunHere()]), m = pageModel()
+  const o: Option[] = [{ id: '', name: 'No AI', careful: true, what: 'Lessons are the same. You can still hand a role-play to the ChatGPT app below.' }], [b, p] = await Promise.all([builtIn(l), canRunHere()]), m = pageModel()
   if (st) {
-    o.push({ id: 'plan', name: 'ChatGPT plan', careful: true, what: 'Uses your ChatGPT subscription.' })
+    if (isLocal) o.push({ id: 'plan', name: 'ChatGPT plan', careful: true, what: 'Uses your ChatGPT subscription.' })
     o.push({ id: 'codex', name: 'Codex', careful: true, what: 'Uses the Codex sign-in on this Mac.', off: st.codex.found ? undefined : 'Install Codex to use this.' })
     o.push({ id: 'apple', name: 'Apple’s model', careful: false, what: 'Apple’s on-device model. Nothing leaves this Mac.', off: l === 'ru' ? 'Apple’s model doesn’t support Russian.' : st.apple ? undefined : 'Needs macOS 27. Run “fm serve” in Terminal, then reload.' })
     o.push({ id: 'ollama', name: 'Ollama', careful: false, what: `Runs ${st.ollama[0] ?? 'a model'} on this Mac.`, off: st.ollama.length ? undefined : 'Start Ollama with a model installed, then reload.' })

@@ -103,11 +103,12 @@ export function Toggle({ on, set, children, note }: { on: boolean; set: (b: bool
 }
 
 /* ---- the dial ---- */
-const STOPS = [10, 15, 20, 30, 45, 60, 90, 120]
+const STOPS = [1, 2, 3, 4, 5, 6]
 const A0 = -135, A1 = 135
 const ang = (i: number) => A0 + (A1 - A0) * i / (STOPS.length - 1)
 const pol = (r: number, a: number) => [150 + r * Math.sin(a * Math.PI / 180), 150 - r * Math.cos(a * Math.PI / 180)]
-export function Dial({ value, set }: { value: number; set: (n: number) => void }) {
+/** Sets lessons a day. The marks light up as you finish them. */
+export function Dial({ value, set, done = 0 }: { value: number; set: (n: number) => void; done?: number }) {
   const i = Math.max(0, STOPS.indexOf(value)), ref = useRef<SVGSVGElement>(null), drag = useRef(false)
   const at = (e: React.PointerEvent) => {
     const b = ref.current!.getBoundingClientRect()
@@ -116,13 +117,13 @@ export function Dial({ value, set }: { value: number; set: (n: number) => void }
     if (STOPS[k] !== value) set(STOPS[k])
   }
   const go = (n: number) => set(STOPS[Math.min(STOPS.length - 1, Math.max(0, n))])
-  return <svg ref={ref} className="dial" viewBox="0 0 300 300" role="slider" tabIndex={0} aria-label="Session length" aria-valuemin={STOPS[0]} aria-valuemax={STOPS.at(-1)} aria-valuenow={value} aria-valuetext={`${value} minutes`}
+  return <svg ref={ref} className="dial" viewBox="0 0 300 300" role="slider" tabIndex={0} aria-label="Lessons a day" aria-valuemin={STOPS[0]} aria-valuemax={STOPS.at(-1)} aria-valuenow={value} aria-valuetext={`${value} ${value === 1 ? 'lesson' : 'lessons'} a day, ${done} done today`}
     onPointerDown={e => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); at(e) }} onPointerMove={e => drag.current && at(e)} onPointerUp={() => { drag.current = false }} onPointerCancel={() => { drag.current = false }}
     onKeyDown={e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(i + d) } if (e.key === 'Home') { e.preventDefault(); go(0) } if (e.key === 'End') { e.preventDefault(); go(99) } }}>
-    {STOPS.map((s, k) => { const [x1, y1] = pol(112, ang(k)), [x2, y2] = pol(120, ang(k)), [x, y] = pol(136, ang(k)); return <g key={s}><line x1={x1} y1={y1} x2={x2} y2={y2} className="tick" /><text x={x} y={y} className={s === value ? 'num sel' : 'num'}>{s}</text></g> })}
+    {STOPS.map((s, k) => { const [x1, y1] = pol(112, ang(k)), [x2, y2] = pol(120, ang(k)), [x, y] = pol(136, ang(k)); return <g key={s}><line x1={x1} y1={y1} x2={x2} y2={y2} className={k < done ? 'tick lit' : 'tick'} /><text x={x} y={y} className={s === value ? 'num sel' : 'num'}>{s}</text></g> })}
     <circle cx="150" cy="150" r="102" className="well" /><circle cx="150" cy="150" r="96" className="knob" />
     <g className="hand" style={{ transform: `rotate(${ang(i)}deg)` }}><rect x="147" y="60" width="6" height="34" rx="3" /></g>
-    <text x="150" y="156" className="val">{value}</text><text x="150" y="182" className="unit">minutes</text>
+    <text x="150" y="156" className="val">{value}</text><text x="150" y="182" className="unit">{value === 1 ? 'lesson a day' : 'lessons a day'}</text>
   </svg>
 }
 /** The tuning scale: stations laid out by length, with a needle for where you are. */

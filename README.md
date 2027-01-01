@@ -2,7 +2,7 @@
 
 A website that trains you to speak and understand Spanish, French and Russian. It works without AI or an account, offline, and as a Home Screen app on iPhone.
 
-Each session is set by time. It runs spaced recall, new phrases, ear training, drills, a role-play mission, timed speaking and a story, in that order of need. The Method page in the app says where each part comes from, with links to the studies.
+Every lesson is ten minutes. A unit is six lessons, and each is cut to the learner: more recall when phrases slip, more new material when they don't, extra minutes for weak sounds and slow patterns (`src/lessons.ts`). A placement quiz picks the starting unit, and the Pace page compares lessons done with the plan. The Method page in the app says where each part comes from, with links to the studies.
 
 ## Run it
 
@@ -14,9 +14,19 @@ npm test           # unit tests, then the local server against a stand-in for Op
 npm run preview    # serve dist/, then `node e2e.mjs` walks every station in Chrome
 ```
 
-It is a static site. Progress is kept in the browser's localStorage; Settings can export and import it.
+It is a static site. Progress is kept in the browser's localStorage, and the You page can export and import it.
 
-## ChatGPT
+Rewards (`src/game.tsx`) use a casino's pacing without its tricks: nothing can be lost or bought, the odds are shown, and the reels never stage a near miss.
+
+## AI, if you want it
+
+Lessons never need it. Live conversation and the Why? button can use:
+
+- On this device: an open model in the page (WebGPU, one download). Chrome's built-in model on computers, for Spanish and French.
+- OpenRouter: free online models, signed in from the page. The key is dropped when the app closes.
+- Codex, Apple's model (`fm serve`, macOS 27), Ollama or LM Studio on a Mac: run `npm run helper`, then press Connect this computer in Chrome or Edge on the hosted site. Codex runs read-only and every command it asks for is refused. Safari doesn't let a website reach the helper; use `npm run local` there.
+
+### ChatGPT
 
 - On the hosted site, Live opens ChatGPT with a briefing for the current unit. You paste the corrections back and they become review cards.
 - `npm run local` serves the app on your own computer at http://127.0.0.1:1455 and adds chat inside the app on your ChatGPT plan. OpenAI offers plan sign-in only to open-source and locally run apps; a hosted site has to [apply](https://openai.com/form/sign-in-with-chatgpt-interest/). The sign-in is kept in `~/.fieldwork/chatgpt.json`, readable only by you. It has been tested against a stand-in, not a real account.

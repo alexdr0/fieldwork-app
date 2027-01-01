@@ -55,13 +55,40 @@ describe('memory', () => {
   it('rejects files that are not ours', () => { expect(() => S.parse('{}')).toThrow(); expect(() => S.parse('nope')).toThrow() })
   it('repairs odd values', () => { const d: any = S.empty(); d.by.es.unit = 99; d.by.es.cards.a = { due: 'x' }; const p = S.parse(JSON.stringify(d)); expect(p.by.es.unit).toBe(12); expect(p.by.es.cards).toEqual({}) })
 })
-describe('plan', () => {
-  it('fills exactly the time asked for', () => { for (const l of C.LANGS) for (const m of [10, 15, 20, 30, 45, 60, 90, 120]) expect(S.plan(l, m).reduce((a, x) => a + x.min, 0)).toBe(m) })
-  it('starts Russian with letters and never offers recall with nothing due', () => { expect(S.plan('ru', 30)[0].s).toBe('letters'); expect(S.plan('es', 30).some(x => x.s === 'recall')).toBe(false) })
-  it('opens the next unit when this one is done', () => {
-    const u = C.course('es')[0]; u.items.forEach(i => S.grade('es', i, 'good')); expect(S.advance('es')).toBe(false)
-    S.updateLang('es', p => { p.missions[1] = 1; p.stories[1] = 1; u.drills.forEach(d => { p.drills[d.id] = { n: 1, ok: 1, ms: 2000 } }) })
-    expect(S.advance('es')).toBe(true); expect(S.get().by.es.unit).toBe(2)
+describe('lessons', async () => {
+  const L = await import('./lessons'), sum = (x: any) => x.legs.reduce((a: number, g: any) => a + g.min, 0), now = new Date(2027, 2, 20, 12).getTime(), D = 864e5
+  const know = (l: any, n: number, dueIn: number) => S.updateLang(l, p => { for (const i of C.course(l).flatMap(u => u.items).slice(0, n)) p.cards[i.id] = { ...(p.cards[i.id] ?? { stability: 5, difficulty: 5, elapsed_days: 0, scheduled_days: 1, learning_steps: 0, reps: 2, lapses: 0, state: 2 }), due: new Date(Date.now() + dueIn) } as any })
+  it('makes every lesson ten minutes, whatever the learner is like', () => {
+    for (const l of C.LANGS) for (const due of [0, 8, 30, 60, 384]) { S.replace(S.empty()); know(l, due, -1000); for (let u = 1; u <= 12; u++) for (let n = 0; n <= 6; n++) { const x = L.lesson(l, u, n); expect(sum(x)).toBe(10); expect(x.legs.every(g => g.min >= 1)).toBe(true) } }
+  })
+  it('offers recall only when something is due, and says why it changed the cut', () => {
+    expect(L.lesson('es').legs.some(x => x.s === 'recall')).toBe(false); expect(L.lesson('es').why).toEqual([]); expect(L.lesson('ru').legs[0].s).toBe('letters')
+    know('es', 30, -1000); const x = L.lesson('es'); expect(x.legs[0]).toEqual({ s: 'recall', min: 3 }); expect(x.why[0]).toContain('30 phrases')
+  })
+  it('moves on, holds a unit open while it has gaps, then opens the next', () => {
+    for (let n = 0; n < 6; n++) L.complete('es', 1, n, 600)
+    expect([S.get().by.es.unit, S.get().by.es.lesson]).toEqual([1, 6]); L.complete('es', 3, 2, 600); expect(S.get().by.es.lesson).toBe(6)
+    const u = C.course('es')[0]; S.updateLang('es', p => { p.missions[1] = 1; p.stories[1] = 1; u.drills.forEach(d => { p.drills[d.id] = { n: 1, ok: 1, ms: 2000 } }) }); know('es', 32, D)
+    expect(L.complete('es', 1, 6, 600)).toBe(true); expect([S.get().by.es.unit, S.get().by.es.lesson]).toEqual([2, 0])
+  })
+  it('tracks pace without counting an unfinished today against you', () => {
+    const p = S.empty().by.es, at = (d: number) => ({ at: now - d * D, unit: 1, n: 0, sec: 600 })
+    expect(L.paceWords(L.pace(p, 2, now))).toContain('first lesson')
+    p.start = now - 2 * D; p.done = [at(2), at(2), at(1), at(1)]; expect(L.pace(p, 2, now).delta).toBe(0); p.done.push(at(0)); expect(L.pace(p, 2, now).delta).toBe(0)
+    p.done.push(at(0), at(0)); expect(L.paceWords(L.pace(p, 2, now))).toBe('1 lesson ahead'); p.done = [at(2)]; expect(L.paceWords(L.pace(p, 2, now))).toBe('3 lessons behind')
+  })
+  it('places learners near their level, and checks the guess through recall', () => {
+    for (const l of C.LANGS) for (let level = 0; level <= 12; level++) {
+      let z = L.newQuiz(), n = 0
+      while (!L.quizOver(z)) { const q = L.question(l, z); expect(q.opts).toHaveLength(4); expect(new Set(q.opts.map(o => q.ear ? o.en : o.t)).size).toBe(4); expect(q.opts).toContain(q.ask); z = L.answerQuiz(z, q.unit <= level, q.ask.id); n++ }
+      expect(L.placed(z)).toBe(Math.min(12, level + 1)); expect(n).toBeLessThanOrEqual(20)
+    }
+    L.place('ru', 5); const p = S.get().by.ru; expect(p.unit).toBe(5); expect(Object.keys(p.cards)).toHaveLength(128); expect(S.lettersLeft(p)).toBe(0); expect(S.due('ru')).toHaveLength(0); expect(S.due('ru', Date.now() + 8 * D)).toHaveLength(128)
+  })
+  it('carries over progress saved before lessons existed', () => {
+    const o = JSON.parse(JSON.stringify(S.empty())); delete o.set.ready; delete o.set.goal; for (const l of C.LANGS) { delete o.by[l].lesson; delete o.by[l].done; delete o.by[l].start }
+    expect(S.parse(JSON.stringify(o)).set.ready).toBe(false); o.by.es.cards['1s0'] = { due: new Date(), stability: 3 }; o.by.es.missions = { 1: 1 }; o.by.es.stories = { 1: 1 }
+    const d = S.parse(JSON.stringify(o)); expect([d.set.ready, d.set.goal, d.by.es.lesson]).toEqual([true, 2, 1])
   })
 })
 describe('ChatGPT hand-off', () => {

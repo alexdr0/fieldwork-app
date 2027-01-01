@@ -4,7 +4,8 @@ import { anyVoice, canListen, play, stop, useListen, useRecorder } from './audio
 import { ALPHABET, LANG, TOPICS, contrasts, course, earVoices, womanSpeaks, type Drill, type Item, type Lang, type Letter } from './course'
 import { addMiss, due, get, grade, unseen, update, updateLang, useDB, type Mark, type Station } from './store'
 import { answered } from './game'
-import { Answer, InputSwitch, Lamp, Sound, Speaker, T, Tx, useKeys } from './ui'
+import { profile } from './lessons'
+import { Answer, InputSwitch, Sound, Speaker, T, Tx, useKeys } from './ui'
 
 export type Tally = { done: number; ok: number }
 export type P = { l: Lang; min: number; unit: number; left: () => number; finish: (t: Tally) => void }
@@ -41,7 +42,7 @@ const ShowEnglish = ({ en }: { en: string }) => <details className="aside"><summ
 
 /* New: meet three, recall them, repeat. */
 export function Learn({ l, min, left, finish }: P) {
-  const [pool] = useState(() => unseen(l, Math.min(24, Math.max(3, Math.round(min * 1.6)))))
+  const [pool] = useState(() => unseen(l, Math.min(30, Math.max(3, Math.round(min * (profile(l).newPerMin ?? 1.6) * 1.4)))))
   const [at, setAt] = useState(0), [phase, setPhase] = useState<'meet' | 'test'>('meet'), [k, setK] = useState(0), [retry, setRetry] = useState<Item[]>([])
   const t = useTally()
   const group = pool.slice(at, at + 3)
@@ -173,7 +174,7 @@ export function Mission({ l, unit, finish }: P) {
 
 /* Fluency: one topic, three rounds, each shorter. */
 export function Fluency({ l, unit, min, finish }: P) {
-  const rounds = min >= 5 ? [120, 90, 60] : [60, 45, 30]
+  const rounds = min >= 4.5 ? [120, 90, 60] : [60, 45, 30]
   const [r, setR] = useState(0), [go, setGo] = useState(false), [s, setS] = useState(rounds[0]), t = useTally()
   const mic = useListen(l), { set } = useDB(), useMic = set.mic && canListen
   const wpm = useRef<number[]>([]), txt = useRef(''); txt.current = mic.text
@@ -279,10 +280,10 @@ export function Run({ s, l, min, unit, finish, tick }: { s: Exclude<Station, 'li
     document.addEventListener('visibilitychange', hide); addEventListener('pagehide', flush)
     return () => { clearInterval(x); removeEventListener('pointerdown', on); removeEventListener('keydown', on); document.removeEventListener('visibilitychange', hide); removeEventListener('pagehide', flush); flush(); stop() }
   }, [])
-  const [props] = useState<P>(() => ({ l, min, unit, left: () => min * 60 - sec.current, finish: t => { stop(); finish(t) } }))
+  const [props] = useState<P>(() => ({ l, min, unit, left: () => min * 60 - sec.current, finish: t => { stop(); flush(); if (t.done) update(x => { const p = x.log.at(-1); if (p && p.lang === l && p.s === s) x.log[x.log.length - 1] = { ...p, n: (p.n ?? 0) + t.done, ok: (p.ok ?? 0) + t.ok } }); finish(t) } }))
   const Screen = SCREEN[s]
   const answers = s === 'recall' || s === 'learn' || s === 'drill' || s === 'mission'
-  return <><Body>{Screen(props)}</Body><div className="foot">{answers && <InputSwitch />}<span className="time"><Lamp c="on" />{Math.floor(sec.current / 60)}:{String(sec.current % 60).padStart(2, '0')} of {min} min</span></div></>
+  return <><Body>{Screen(props)}</Body><div className="foot">{answers && <InputSwitch />}</div></>
 }
 const Body = ({ children }: { children: ReactNode }) => <div className="body">{children}</div>
 

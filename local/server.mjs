@@ -14,6 +14,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose'
 const ISS = process.env.FIELDWORK_ISSUER ?? 'https://auth.openai.com', API = process.env.FIELDWORK_API ?? 'https://api.openai.com/v1', RES = 'https://api.openai.com/v1'
 const DIR = process.env.FIELDWORK_HOME ?? join(homedir(), '.fieldwork'), FILE = join(DIR, 'chatgpt.json')
 const PORT = Number(process.env.PORT ?? 1455), ORIGIN = `http://127.0.0.1:${PORT}`, BACK = `${ORIGIN}/auth/callback`
+const SITE = process.env.FIELDWORK_SITE ?? 'https://fieldwork-pink-alpha.vercel.app'
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 const NEED = 'chatgpt.tokens.use.direct', SCOPE = `openid profile email offline_access resource.invoke ${NEED}`
 const b64 = b => b.toString('base64url')
@@ -188,15 +189,19 @@ createServer(async (req, res) => {
     // Only this page may use the API: reject other hosts (DNS rebinding) and other origins (CSRF).
     if (req.headers.host !== `127.0.0.1:${PORT}`) return json(res, 403, { error: `Open ${ORIGIN}` })
     const u = new URL(req.url, ORIGIN)
+    // The hosted app may use the models on this computer (Codex, Apple, Ollama, LM Studio), and nothing else here.
+    const from = req.headers.origin, site = from === SITE && ['/api/status', '/api/chat', '/api/codex/signin'].includes(u.pathname)
+    if (site) { res.setHeader('access-control-allow-origin', SITE); res.setHeader('vary', 'origin') }
+    if (req.method === 'OPTIONS') { if (!site) return json(res, 403, {}); res.writeHead(204, { 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type', 'access-control-allow-private-network': 'true', 'access-control-max-age': '600' }); return res.end() }
     if (req.method === 'POST') {
-      if (req.headers.origin !== ORIGIN || !String(req.headers['content-type']).startsWith('application/json')) return json(res, 403, { error: 'Not allowed.' })
-      if (u.pathname === '/api/chat') return await chat(await body(req), res, ac.signal)
+      if ((from !== ORIGIN && !site) || !String(req.headers['content-type']).startsWith('application/json')) return json(res, 403, { error: 'Not allowed.' })
+      if (u.pathname === '/api/chat') { const b = await body(req); if (site && b.via !== 'codex' && !Object.hasOwn(AT, b.via ?? '')) return json(res, 403, { error: 'Not allowed.' }); return await chat(b, res, ac.signal) }
       if (u.pathname === '/api/signout') { await signout(); return json(res, 200, {}) }
       if (u.pathname === '/api/codex/signin') return json(res, 200, { url: (await codex().call('account/login/start', { type: 'chatgpt' })).authUrl })
       return json(res, 404, {})
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, {})
-    if (u.pathname === '/api/status') { const [codex, apple, ollama, lmstudio] = await Promise.all([codexStatus(), up(AT.apple), list(AT.ollama), list(AT.lmstudio)]); return json(res, 200, { in: !!saved.access, name: saved.name, codex, apple, ollama, lmstudio }) }
+    if (u.pathname === '/api/status') { const [codex, apple, ollama, lmstudio] = await Promise.all([codexStatus(), up(AT.apple), list(AT.ollama), list(AT.lmstudio)]); return json(res, 200, { ...(!site && { in: !!saved.access, name: saved.name }), codex, apple, ollama, lmstudio }) }
     if (u.pathname === '/auth/start') { if (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') return json(res, 403, {}); res.writeHead(302, { location: authUrl(), 'cache-control': 'no-store' }); return res.end() }
     if (u.pathname === '/auth/callback') { try { await callback(u.searchParams); return page(res, 200, 'You’re connected', 'Close this tab and go back to Fieldwork. Live conversations now use your ChatGPT plan.') } catch (e) { return page(res, 400, 'Not connected', e.message) } }
     const f = normalize(join(DIST, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname)))

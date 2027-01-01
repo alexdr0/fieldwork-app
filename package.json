@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "helper": "node local/server.mjs",
     "local": "npm run build && node local/server.mjs",
     "test": "vitest run src && node local/server.test.mjs",
     "content": "python3 content/build.py"

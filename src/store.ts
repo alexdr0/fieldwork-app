@@ -26,13 +26,18 @@ export type PerLang = {
   misses: Miss[]
   custom: { id: string; en: string; t: string }[]
   fluency: { at: number; unit: number; wpm: number[] }[]
+  /** Position in the unit, 0 to 5. Six means the unit still has gaps. */
+  lesson: number
+  done: { at: number; unit: number; n: number; sec: number }[]
+  start: number
+  placed?: { at: number; unit: number }
 }
-export type Settings = { lang: Lang; minutes: number; input: 'say' | 'type'; mic: boolean; latin: boolean; rewards: boolean; sound: boolean; ai: string }
+export type Settings = { lang: Lang; goal: number; ready: boolean; input: 'say' | 'type'; mic: boolean; latin: boolean; rewards: boolean; sound: boolean; ai: string }
 export type Game = { points: number; pulls: number; charge: number; best: number; streak: number; day: number; savers: number; owned: string[]; finish: string }
-export type DB = { v: 1; set: Settings; game: Game; by: Record<Lang, PerLang>; log: { at: number; lang: Lang; s: Station; sec: number }[] }
+export type DB = { v: 1; set: Settings; game: Game; by: Record<Lang, PerLang>; log: { at: number; lang: Lang; s: Station; sec: number; n?: number; ok?: number }[] }
 
-const fresh = (): PerLang => ({ unit: 1, cards: {}, drills: {}, ear: {}, missions: {}, stories: {}, letters: {}, misses: [], custom: [], fluency: [] })
-export const empty = (): DB => ({ v: 1, set: { lang: 'es', minutes: 30, input: 'say', mic: false, latin: true, rewards: true, sound: true, ai: '' }, game: { points: 0, pulls: 0, charge: 0, best: 0, streak: 0, day: 0, savers: 0, owned: ['graphite'], finish: 'graphite' }, by: { es: fresh(), fr: fresh(), ru: fresh() }, log: [] })
+const fresh = (): PerLang => ({ unit: 1, cards: {}, drills: {}, ear: {}, missions: {}, stories: {}, letters: {}, misses: [], custom: [], fluency: [], lesson: 0, done: [], start: 0 })
+export const empty = (): DB => ({ v: 1, set: { lang: 'es', goal: 2, ready: false, input: 'say', mic: false, latin: true, rewards: true, sound: true, ai: '' }, game: { points: 0, pulls: 0, charge: 0, best: 0, streak: 0, day: 0, savers: 0, owned: ['graphite'], finish: 'graphite' }, by: { es: fresh(), fr: fresh(), ru: fresh() }, log: [] })
 const K = 'fieldwork.v1'
 function cleanGame(g: any, e: Game): Game {
   const n = { ...e }
@@ -55,8 +60,14 @@ export function parse(s: string): DB {
       c.due = new Date(c.due); if (c.last_review) c.last_review = new Date(c.last_review)
       if (isNaN(+c.due) || !Number.isFinite(c.stability)) delete p.cards[id]
     }
+    p.lesson = Number.isFinite(j.by[l]?.lesson) ? Math.min(6, Math.max(0, Math.floor(p.lesson))) : 0
+    p.done = Array.isArray(p.done) ? p.done.filter((x: any) => Number.isFinite(x?.at) && Number.isFinite(x.n)) : []
     db.by[l] = p
+    // Saved before lessons existed: place them by how much of the unit is done.
+    if (j.by[l] && j.by[l].lesson === undefined) p.lesson = Math.min(5, Math.floor(unitProgress(l, p.unit, p) * 6))
   }
+  db.set.goal = Math.min(6, Math.max(1, Math.round(db.set.goal) || 2))
+  if (j.set?.ready === undefined) db.set.ready = LANGS.some(l => Object.keys(db.by[l].cards).length > 0)
   return db
 }
 let db: DB = (() => { try { const s = localStorage.getItem(K); return s ? parse(s) : empty() } catch { return empty() } })()
@@ -115,34 +126,8 @@ export function unitProgress(l: Lang, id: number, p = db.by[l]) {
   return 0.5 * seen + 0.25 * dr + (p.missions[id] ? 0.15 : 0) + (p.stories[id] ? 0.1 : 0)
 }
 export const lettersLeft = (p: PerLang) => ALPHABET.filter(a => (p.letters[a.c] ?? 0) < 2).length
-/** Moves on once most of the unit is met and the mission is done. */
-export function advance(l: Lang) {
-  const p = db.by[l]
-  if (p.unit < 12 && unitProgress(l, p.unit, p) >= 0.9) { updateLang(l, q => { q.unit++ }); return true }
-  return false
-}
 
-/* ---- the daily plan ---- */
 export type Leg = { s: Station; min: number }
-export function plan(l: Lang, minutes: number, p = db.by[l], log = db.log): Leg[] {
-  const dueN = due(l, Date.now(), p).length
-  const known = Object.keys(p.cards).length
-  const last = log.findLast(x => x.lang === l && (x.s === 'mission' || x.s === 'fluency'))?.s
-  const w: [Station, number][] = []
-  if (l === 'ru' && lettersLeft(p) > 0) w.push(['letters', known ? 3 : 5])
-  if (dueN) w.push(['recall', Math.min(6, 1.5 + dueN / 6)])
-  w.push(['learn', dueN > 60 ? 1 : dueN > 30 ? 2.5 : 4])
-  if (minutes >= 20) w.push(['ear', 1.6])
-  w.push(['drill', 4])
-  if (minutes >= 45) w.push(['mission', 4], ['fluency', 2.4])
-  else w.push([p.missions[p.unit] && last === 'mission' && known > 20 ? 'fluency' : 'mission', 3.6])
-  if (minutes >= 20) w.push(['story', 2.4])
-  const sum = w.reduce((a, x) => a + x[1], 0)
-  const legs = w.map(([s, x]) => ({ s, min: Math.max(1, Math.round(x / sum * minutes)) }))
-  const big = legs.reduce((a, b) => (b.min > a.min ? b : a))
-  big.min = Math.max(1, big.min + minutes - legs.reduce((a, x) => a + x.min, 0))
-  return legs
-}
 
 /* ---- time ---- */
 const day = (t: number) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() }

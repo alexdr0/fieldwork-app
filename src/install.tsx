@@ -12,7 +12,7 @@ export function InstallHint() {
   const [off, set] = useState(() => { try { return !!localStorage.getItem(K) } catch { return false } })
   const db = useDB(), used = (['es', 'fr', 'ru'] as Lang[]).some(l => hours(db.log, l) > 0)
   if (!isIOS || installed() || off) return null
-  return <aside className="install"><p><b>Add Fieldwork to your Home Screen.</b> In Safari, tap Share, then Add to Home Screen. {used ? 'The app keeps its own progress, so export yours from Settings first and import it there.' : 'Do it before you start, because the app keeps its own progress.'}</p>
+  return <aside className="install"><p><b>Add Fieldwork to your Home Screen.</b> In Safari, tap Share, then Add to Home Screen. {used ? 'The app keeps its own progress, so export yours under You first and import it there.' : 'Do it before you start, because the app keeps its own progress.'}</p>
     <button className="quiet" onClick={() => { try { localStorage.setItem(K, '1') } catch {} set(true) }}>Hide</button></aside>
 }
 /** Saves every recording for one language so sessions work without a connection. */
