@@ -13,7 +13,7 @@ Deno.serve(async (req: Request) => {
   const want = await rpc('srv_config', { key: 'cron' }), got = req.headers.get('x-cron') ?? ''
   if (!want || got.length !== want.length || got !== want) return new Response('no', { status: 403 })
   const k = await keys(), due = await rpc('srv_due', {})
-  const vapidDetails = { subject: 'https://fieldwork-pink-alpha.vercel.app', publicKey: k.publicKey, privateKey: k.privateKey }
+  const vapidDetails = { subject: 'https://fieldwork.alexbobo.com', publicKey: k.publicKey, privateKey: k.privateKey }
   const r = await Promise.allSettled(due.map(async (d: any) => {
     try { await webpush.sendNotification({ endpoint: d.endpoint, keys: { p256dh: d.p256dh, auth: d.auth } }, JSON.stringify({ body: d.body, tag: d.tag, url: d.tag === 'friends' ? '/#/friends' : '/#/today' }), { vapidDetails, TTL: 3600 }) }
     catch (e: any) { if (e.statusCode === 404 || e.statusCode === 410) await rpc('srv_gone', { endpoint: d.endpoint }); else throw e }

@@ -14,7 +14,8 @@ import { createRemoteJWKSet, jwtVerify } from 'jose'
 const ISS = process.env.FIELDWORK_ISSUER ?? 'https://auth.openai.com', API = process.env.FIELDWORK_API ?? 'https://api.openai.com/v1', RES = 'https://api.openai.com/v1'
 const DIR = process.env.FIELDWORK_HOME ?? join(homedir(), '.fieldwork'), FILE = join(DIR, 'chatgpt.json')
 const PORT = Number(process.env.PORT ?? 1455), ORIGIN = `http://127.0.0.1:${PORT}`, BACK = `${ORIGIN}/auth/callback`
-const SITE = process.env.FIELDWORK_SITE ?? 'https://fieldwork-pink-alpha.vercel.app'
+// The second address is the first one the app had. Copies installed from it still run there.
+const SITES = process.env.FIELDWORK_SITE ? [process.env.FIELDWORK_SITE] : ['https://fieldwork.alexbobo.com', 'https://fieldwork-pink-alpha.vercel.app']
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 const NEED = 'chatgpt.tokens.use.direct', SCOPE = `openid profile email offline_access resource.invoke ${NEED}`
 const b64 = b => b.toString('base64url')
@@ -190,8 +191,8 @@ createServer(async (req, res) => {
     if (req.headers.host !== `127.0.0.1:${PORT}`) return json(res, 403, { error: `Open ${ORIGIN}` })
     const u = new URL(req.url, ORIGIN)
     // The hosted app may use the models on this computer (Codex, Apple, Ollama, LM Studio), and nothing else here.
-    const from = req.headers.origin, site = from === SITE && ['/api/status', '/api/chat', '/api/codex/signin'].includes(u.pathname)
-    if (site) { res.setHeader('access-control-allow-origin', SITE); res.setHeader('vary', 'origin') }
+    const from = req.headers.origin, site = SITES.includes(from) && ['/api/status', '/api/chat', '/api/codex/signin'].includes(u.pathname)
+    if (site) { res.setHeader('access-control-allow-origin', from); res.setHeader('vary', 'origin') }
     if (req.method === 'OPTIONS') { if (!site) return json(res, 403, {}); res.writeHead(204, { 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type', 'access-control-allow-private-network': 'true', 'access-control-max-age': '600' }); return res.end() }
     if (req.method === 'POST') {
       if ((from !== ORIGIN && !site) || !String(req.headers['content-type']).startsWith('application/json')) return json(res, 403, { error: 'Not allowed.' })

@@ -6,7 +6,7 @@
 
 Learn to speak Spanish, French and Russian, ten minutes at a time.
 
-[Open the app](https://fieldwork-pink-alpha.vercel.app) &nbsp;·&nbsp; [How it works](docs/how-it-works.md) &nbsp;·&nbsp; [Run it yourself](#run-it)
+[Open the app](https://fieldwork.alexbobo.com) &nbsp;·&nbsp; [How it works](docs/how-it-works.md) &nbsp;·&nbsp; [Run it yourself](#run-it)
 
 <br>
 
@@ -31,7 +31,7 @@ The method draws on the published work of the US government's language schools a
 
 ## Install it
 
-Open [fieldwork-pink-alpha.vercel.app](https://fieldwork-pink-alpha.vercel.app) and follow the steps for your device. It installs from the browser on iPhone, Android, Mac and Windows. To use it offline, download a language's recordings on the You page.
+Open [fieldwork.alexbobo.com](https://fieldwork.alexbobo.com) and follow the steps for your device. It installs from the browser on iPhone, Android, Mac and Windows. To use it offline, download a language's recordings on the You page.
 
 ## Run it
 

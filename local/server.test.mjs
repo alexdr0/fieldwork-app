@@ -69,10 +69,11 @@ try {
   assert.equal((await post('/api/chat', { ...msg, via: 'codex' })).status, 502)
   assert.equal((await (await post('/api/codex/signin', {})).json()).url, 'https://auth.openai.com/x')
   assert.equal(await (await post('/api/chat', { ...msg, via: 'codex' })).text(), '{"t":"Salut"}\n')
-  const site = { origin: 'https://fieldwork-pink-alpha.vercel.app', 'content-type': 'application/json' }, as = (p, b, h = site) => fetch(O + p, { method: 'POST', headers: h, body: JSON.stringify(b) })
+  const site = { origin: 'https://fieldwork.alexbobo.com', 'content-type': 'application/json' }, as = (p, b, h = site) => fetch(O + p, { method: 'POST', headers: h, body: JSON.stringify(b) })
   let w = await fetch(O + '/api/status', { headers: site }); assert.equal(w.headers.get('access-control-allow-origin'), site.origin); assert(!('in' in await w.json()))
   assert.equal(await (await as('/api/chat', { ...msg, via: 'codex' })).text(), '{"t":"Salut"}\n')
   assert.equal((await as('/api/chat', msg)).status, 403); assert.equal((await as('/api/signout', {})).status, 403)
+  w = await fetch(O + '/api/status', { headers: { origin: 'https://fieldwork-pink-alpha.vercel.app' } }); assert.equal(w.headers.get('access-control-allow-origin'), 'https://fieldwork-pink-alpha.vercel.app')
   w = await fetch(O + '/api/status', { headers: { origin: 'https://evil.example' } }); assert.equal(w.headers.get('access-control-allow-origin'), null); assert.equal((await as('/api/chat', { ...msg, via: 'codex' }, { ...site, origin: 'https://evil.example' })).status, 403)
   console.log('local server: all checks passed')
 } finally { srv.kill(); mock.close(); comp.close() }
