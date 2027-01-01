@@ -1,0 +1,213 @@
+# 10 | Trouble | Explain a problem, get help, and stay calm when something goes wrong.
+N.es | Pain uses doler, which works like gustar: me duele la cabeza. Commands with usted: llame, espere, ayúdeme. Ha habido and hubo both say there has been.
+N.fr | Pain uses avoir mal à: j'ai mal à la tête. Commands with vous drop the pronoun: appelez, attendez, aidez-moi. On m'a volé says someone stole from me.
+N.ru | Pain uses у меня́ боли́т: у меня́ боли́т голова́. Commands add -те: помоги́те, подожди́те, позвони́те. They-forms with no subject mean someone did it: у меня́ укра́ли су́мку.
+S | Help! | ¡Ayuda! | Au secours ! | Помоги́те!
+S | Call an ambulance. | Llame a una ambulancia. | Appelez une ambulance. | Вы́зовите ско́рую.
+S | I have a headache. | Me duele la cabeza. | J'ai mal à la tête. | У меня́ боли́т голова́.
+S | I don't feel well. | No me siento bien. | Je ne me sens pas bien. | Я пло́хо себя́ чу́вствую.
+S | I need a doctor. | Necesito un médico. | J'ai besoin d'un médecin. | Мне ну́жен врач.
+S | My bag was stolen. | Me robaron el bolso. | On m'a volé mon sac. | У меня́ укра́ли су́мку.
+S | Where is the police station? | ¿Dónde está la comisaría? | Où est le commissariat ? | Где отделе́ние поли́ции?
+S | There has been an accident. | Ha habido un accidente. | Il y a eu un accident. | Произошла́ ава́рия.
+S | Can you help me? | ¿Puede ayudarme? | Pouvez-vous m'aider ? | Вы мо́жете мне помо́чь?
+S | It's urgent. | Es urgente. | C'est urgent. | Э́то сро́чно.
+S | I'm allergic to nuts. | Soy alérgico a los frutos secos. | Je suis allergique aux noix. | У меня́ аллерги́я на оре́хи.
+S | Everything is fine now. | Ya está todo bien. | Tout va bien maintenant. | Тепе́рь всё в поря́дке.
+W | doctor | el médico | le médecin | врач
+W | hospital | el hospital | l'hôpital | больни́ца
+W | pharmacy | la farmacia | la pharmacie | апте́ка
+W | medicine | la medicina | le médicament | лека́рство
+W | head | la cabeza | la tête | голова́
+W | stomach | el estómago | l'estomac | живо́т
+W | leg, foot | la pierna | la jambe | нога́
+W | heart | el corazón | le cœur | се́рдце
+W | pain | el dolor | la douleur | боль
+W | sick | enfermo | malade | больно́й
+W | police | la policía | la police | поли́ция
+W | problem | el problema | le problème | пробле́ма
+W | help | la ayuda | l'aide | по́мощь
+W | danger | el peligro | le danger | опа́сность
+W | fire | el fuego | le feu | ого́нь
+W | fast | rápido | vite | бы́стро
+W | calm | tranquilo | calme | споко́йный
+W | to lose | perder | perdre | потеря́ть
+W | to feel | sentir | sentir | чу́вствовать
+W | to fall | caer | tomber | упа́сть
+D.es | Me duele la cabeza. | la pierna | Me duele la pierna.
+D.es | Me duele la cabeza. | los ojos | Me duelen los ojos.
+D.es | Me duele la cabeza. | a él | Le duele la cabeza.
+D.es | Usted llama a un médico. | make it a command | Llame a un médico.
+D.es | Usted espera aquí. | make it a command | Espere aquí.
+D.es | He perdido el teléfono. | ella | Ha perdido el teléfono.
+D.es | He perdido el teléfono. | nosotros | Hemos perdido el teléfono.
+D.es | Necesito un médico. | ellos | Necesitan un médico.
+D.fr | J'ai mal à la tête. | la jambe | J'ai mal à la jambe.
+D.fr | J'ai mal à la tête. | les yeux | J'ai mal aux yeux.
+D.fr | J'ai mal à la tête. | il | Il a mal à la tête.
+D.fr | Vous appelez un médecin. | make it a command | Appelez un médecin.
+D.fr | Vous attendez ici. | make it a command | Attendez ici.
+D.fr | J'ai perdu mon téléphone. | elle | Elle a perdu son téléphone.
+D.fr | J'ai besoin d'un médecin. | nous | Nous avons besoin d'un médecin.
+D.fr | Je me sens bien. | make it negative | Je ne me sens pas bien.
+D.ru | У меня́ боли́т голова́. | нога́ | У меня́ боли́т нога́.
+D.ru | У меня́ боли́т голова́. | глаза́ | У меня́ боля́т глаза́.
+D.ru | У меня́ боли́т голова́. | он | У него́ боли́т голова́.
+D.ru | Мне ну́жен врач. | по́мощь | Мне нужна́ по́мощь.
+D.ru | Мне ну́жен врач. | она́ | Ей ну́жен врач.
+D.ru | Вы звони́те врачу́. | make it a command, one call | Позвони́те врачу́.
+D.ru | Вы ждёте здесь. | make it a command, for a moment | Подожди́те здесь.
+D.ru | Я потеря́л телефо́н. | она́ | Она́ потеря́ла телефо́н.
+M | Are you all right? You look pale. | Say you don't feel well, and you have a headache. | ¿Está bien? Está pálido. | No me siento bien. Me duele la cabeza. | Ça va ? Vous êtes pâle. | Je ne me sens pas bien. J'ai mal à la tête. | С ва́ми всё в поря́дке? Вы бле́дный. | Я пло́хо себя́ чу́вствую. У меня́ боли́т голова́.
+M | Sit down here. Do you want me to call an ambulance? | Say no thank you, and ask if there is a pharmacy near here. | Siéntese aquí. ¿Quiere que llame a una ambulancia? | No, gracias. ¿Hay una farmacia cerca de aquí? | Asseyez-vous ici. Voulez-vous que j'appelle une ambulance ? | Non, merci. Il y a une pharmacie près d'ici ? | Ся́дьте сюда́. Вы́звать ско́рую? | Нет, спаси́бо. Здесь есть апте́ка побли́зости?
+M | Yes, on the corner. But wait, where is your bag? | Realise it is gone: say your bag was stolen. | Sí, en la esquina. Pero espere, ¿dónde está su bolso? | ¡Me robaron el bolso! | Oui, au coin. Mais attendez, où est votre sac ? | On m'a volé mon sac ! | Да, на углу́. Но подожди́те, где ва́ша су́мка? | У меня́ укра́ли су́мку!
+M | Oh no! What was in it? | Say your passport and your phone. Say it's urgent. | ¡Ay, no! ¿Qué había dentro? | Mi pasaporte y mi teléfono. Es urgente. | Oh non ! Qu'est-ce qu'il y avait dedans ? | Mon passeport et mon téléphone. C'est urgent. | О нет! Что в ней бы́ло? | Мой па́спорт и телефо́н. Э́то сро́чно.
+M | Come, we'll go to the police together. | Thank them, and ask where the police station is. | Venga, vamos juntos a la policía. | Muchas gracias. ¿Dónde está la comisaría? | Venez, on va à la police ensemble. | Merci beaucoup. Où est le commissariat ? | Пойдёмте вме́сте в поли́цию. | Большо́е спаси́бо. Где отделе́ние поли́ции?
+T | At the sea Mark suddenly feels ill. | En el mar, Marcos de repente se siente mal. | À la mer, Marc se sent soudain mal. | На мо́ре Ма́рку вдруг стано́вится пло́хо.
+T | A doctor asks him what he ate. | Un médico le pregunta qué comió. | Un médecin lui demande ce qu'il a mangé. | Врач спра́шивает его́, что он ел.
+T | He only drank a coffee. | Solo tomó un café. | Il a seulement bu un café. | Он то́лько вы́пил ко́фе.
+T | The doctor looks at him for a long time. | El médico lo mira durante mucho tiempo. | Le médecin le regarde longtemps. | Врач до́лго смо́трит на него́.
+T | You need to rest, and you need to leave this city. | Necesita descansar y necesita irse de esta ciudad. | Vous devez vous reposer, et vous devez quitter cette ville. | Вам на́до отдохну́ть, и вам на́до уе́хать из э́того го́рода.
+T | Mark understands that this isn't about his health. | Marcos entiende que no se trata de su salud. | Marc comprend qu'il ne s'agit pas de sa santé. | Марк понима́ет, что де́ло не в здоро́вье.
+# 11 | Opinions | Say what you think, disagree politely, and change someone's mind.
+N.es | Creo que takes the normal verb; no creo que takes the subjunctive: no creo que sea verdad. Más que and menos que compare. Debería is you should.
+N.fr | Je pense que takes the normal verb; je ne pense pas que takes the subjunctive: que ce soit vrai. Plus que and moins que compare. Vous devriez is you should.
+N.ru | Я ду́маю, что works like English, with a comma before что. Compare with -ее and чем: интере́снее, чем. Сто́ит plus the infinitive means it's worth doing.
+S | I think you're right. | Creo que tiene razón. | Je pense que vous avez raison. | Я ду́маю, что вы пра́вы.
+S | I don't agree. | No estoy de acuerdo. | Je ne suis pas d'accord. | Я не согла́сен.
+S | In my opinion, it's a good idea. | En mi opinión, es una buena idea. | À mon avis, c'est une bonne idée. | По-мо́ему, э́то хоро́шая иде́я.
+S | It's more interesting than I thought. | Es más interesante de lo que pensaba. | C'est plus intéressant que je ne le pensais. | Э́то интере́снее, чем я ду́мал.
+S | What do you think about this? | ¿Qué opina de esto? | Qu'est-ce que vous en pensez ? | Что вы об э́том ду́маете?
+S | You should talk to him. | Debería hablar con él. | Vous devriez lui parler. | Вам сто́ит поговори́ть с ним.
+S | I'm not sure. | No estoy seguro. | Je ne suis pas sûr. | Я не уве́рен.
+S | It's not that simple. | No es tan sencillo. | Ce n'est pas si simple. | Э́то не так про́сто.
+S | I understand you, but there's another way. | Lo entiendo, pero hay otra manera. | Je vous comprends, mais il y a une autre solution. | Я вас понима́ю, но есть друго́й спо́соб.
+S | You can trust me. | Puede confiar en mí. | Vous pouvez me faire confiance. | Вы мо́жете мне доверя́ть.
+S | Why do you think so? | ¿Por qué cree eso? | Pourquoi pensez-vous ça ? | Почему́ вы так ду́маете?
+S | It doesn't matter. | No importa. | Ça n'a pas d'importance. | Э́то нева́жно.
+W | truth | la verdad | la vérité | пра́вда
+W | lie | la mentira | le mensonge | ложь
+W | opinion | la opinión | l'avis | мне́ние
+W | reason | la razón | la raison | причи́на
+W | choice | la elección | le choix | вы́бор
+W | example | el ejemplo | l'exemple | приме́р
+W | world | el mundo | le monde | мир
+W | life | la vida | la vie | жизнь
+W | important | importante | important | ва́жный
+W | easy | fácil | facile | лёгкий
+W | difficult | difícil | difficile | тру́дный
+W | possible | posible | possible | возмо́жный
+W | better | mejor | mieux | лу́чше
+W | worse | peor | pire | ху́же
+W | more | más | plus | бо́льше
+W | less | menos | moins | ме́ньше
+W | to think | pensar | penser | ду́мать
+W | to believe | creer | croire | ве́рить
+W | to change | cambiar | changer | измени́ть
+W | to choose | elegir | choisir | вы́брать
+D.es | Es verdad. | with creo que | Creo que es verdad.
+D.es | Creo que es verdad. | make it negative | No creo que sea verdad.
+D.es | Este libro es interesante. | más, than ese | Este libro es más interesante que ese.
+D.es | Debería hablar con ella. | nosotros | Deberíamos hablar con ella.
+D.es | Estoy de acuerdo. | ellos | Están de acuerdo.
+D.es | Estoy seguro. | make it negative | No estoy seguro.
+D.es | Usted tiene razón. | yo | Yo tengo razón.
+D.es | Es una buena idea. | mejor | Es una idea mejor.
+D.fr | C'est vrai. | with je pense que | Je pense que c'est vrai.
+D.fr | Je pense que c'est vrai. | make it negative | Je ne pense pas que ce soit vrai.
+D.fr | Ce livre est intéressant. | plus, than l'autre | Ce livre est plus intéressant que l'autre.
+D.fr | Vous devriez lui parler. | nous | Nous devrions lui parler.
+D.fr | Je suis d'accord. | ils | Ils sont d'accord.
+D.fr | Je suis sûr. | make it negative | Je ne suis pas sûr.
+D.fr | Vous avez raison. | tu | Tu as raison.
+D.fr | C'est une bonne idée. | meilleure | C'est une meilleure idée.
+D.ru | Э́то пра́вда. | with я ду́маю, что | Я ду́маю, что э́то пра́вда.
+D.ru | Э́то пра́вда. | make it negative | Э́то непра́вда.
+D.ru | Э́та кни́га интере́сная. | say more interesting than that one | Э́та кни́га интере́снее, чем та.
+D.ru | Я согла́сен. | она́ | Она́ согла́сна.
+D.ru | Я согла́сен. | мы | Мы согла́сны.
+D.ru | Вы пра́вы. | он | Он прав.
+D.ru | Вам сто́ит поговори́ть с ним. | она́ instead of он | Вам сто́ит поговори́ть с ней.
+D.ru | Я ду́маю об э́том. | они́ | Они́ ду́мают об э́том.
+M | I'm not going to give you the letter. It's too dangerous. | Say you understand them, but there's another way. | No le voy a dar la carta. Es demasiado peligroso. | Lo entiendo, pero hay otra manera. | Je ne vais pas vous donner la lettre. C'est trop dangereux. | Je vous comprends, mais il y a une autre solution. | Я не дам вам письмо́. Э́то сли́шком опа́сно. | Я вас понима́ю, но есть друго́й спо́соб.
+M | What way? I've already thought about everything. | Say they should talk to Victor. | ¿Qué manera? Ya lo he pensado todo. | Debería hablar con Víctor. | Quelle solution ? J'ai déjà pensé à tout. | Vous devriez parler à Victor. | Како́й спо́соб? Я уже́ обо всём поду́мала. | Вам сто́ит поговори́ть с Ви́ктором.
+M | With Victor? He never tells the truth. | Disagree politely, and ask why they think so. | ¿Con Víctor? Nunca dice la verdad. | No estoy de acuerdo. ¿Por qué cree eso? | À Victor ? Il ne dit jamais la vérité. | Je ne suis pas d'accord. Pourquoi pensez-vous ça ? | С Ви́ктором? Он никогда́ не говори́т пра́вду. | Я не согла́сен. Почему́ вы так ду́маете?
+M | Because he left without a word. Would you trust him? | Say it's not that simple, but you think he was afraid. | Porque se fue sin decir una palabra. ¿Usted confiaría en él? | No es tan sencillo. Creo que tenía miedo. | Parce qu'il est parti sans un mot. Vous lui feriez confiance ? | Ce n'est pas si simple. Je pense qu'il avait peur. | Потому́ что он ушёл без сло́ва. Вы бы ему́ доверя́ли? | Э́то не так про́сто. Я ду́маю, что он боя́лся.
+M | Maybe you're right. And what will you do with the letter? | Say you'll help them, and that they can trust you. | Quizás tenga razón. ¿Y qué hará con la carta? | Voy a ayudarle. Puede confiar en mí. | Vous avez peut-être raison. Et que ferez-vous de la lettre ? | Je vais vous aider. Vous pouvez me faire confiance. | Мо́жет быть, вы пра́вы. И что вы сде́лаете с письмо́м? | Я вам помогу́. Вы мо́жете мне доверя́ть.
+T | Anna thinks that Victor is lying. | Ana cree que Víctor miente. | Anne pense que Victor ment. | А́нна ду́мает, что Ви́ктор лжёт.
+T | Mark doesn't agree: a man who lies doesn't leave letters. | Marcos no está de acuerdo: un hombre que miente no deja cartas. | Marc n'est pas d'accord : un homme qui ment ne laisse pas de lettres. | Марк не согла́сен: челове́к, кото́рый лжёт, не оставля́ет пи́сем.
+T | The truth is simpler than they think. | La verdad es más sencilla de lo que piensan. | La vérité est plus simple qu'ils ne le pensent. | Пра́вда про́ще, чем они́ ду́мают.
+T | Victor knows the man in the photo. | Víctor conoce al hombre de la foto. | Victor connaît l'homme de la photo. | Ви́ктор зна́ет мужчи́ну с фотогра́фии.
+T | It's his brother. | Es su hermano. | C'est son frère. | Э́то его́ брат.
+T | And he has been looking for him for twenty years. | Y lleva veinte años buscándolo. | Et il le cherche depuis vingt ans. | И он и́щет его́ уже́ два́дцать лет.
+# 12 | Reading people | Draw information out, report what others said, and talk about what might be.
+N.es | If I were: si fuera; I would do: haría. Reported speech moves back in time: dice que viene becomes dijo que venía. Ask indirectly with me pregunto si.
+N.fr | If I were: si j'étais; I would do: je ferais. Reported speech moves back in time: il dit qu'il vient becomes il a dit qu'il venait. Ask indirectly with je me demande si.
+N.ru | Hypotheticals take бы and the past: е́сли бы я был, я бы сде́лал. Reported speech keeps the original tense: он сказа́л, что придёт. Ask indirectly with ли: зна́ет ли он.
+S | He said that he would come. | Dijo que vendría. | Il a dit qu'il viendrait. | Он сказа́л, что придёт.
+S | She asked me where I live. | Me preguntó dónde vivo. | Elle m'a demandé où j'habite. | Она́ спроси́ла меня́, где я живу́.
+S | If I were you, I would wait. | Yo en su lugar, esperaría. | À votre place, j'attendrais. | На ва́шем ме́сте я бы подожда́л.
+S | If I had time, I would stay. | Si tuviera tiempo, me quedaría. | Si j'avais le temps, je resterais. | Е́сли бы у меня́ бы́ло вре́мя, я бы оста́лся.
+S | I wonder if he knows. | Me pregunto si lo sabe. | Je me demande s'il le sait. | Интере́сно, зна́ет ли он.
+S | I heard that you used to live in Paris. | He oído que vivía en París. | J'ai entendu dire que vous viviez à Paris. | Я слы́шал, что вы жи́ли в Пари́же.
+S | That must have been difficult. | Debió de ser difícil. | Ça a dû être difficile. | Наве́рное, э́то бы́ло тру́дно.
+S | What do you mean? | ¿Qué quiere decir? | Que voulez-vous dire ? | Что вы име́ете в виду́?
+S | It seems to me that he's hiding something. | Me parece que esconde algo. | Il me semble qu'il cache quelque chose. | Мне ка́жется, он что́-то скрыва́ет.
+S | Tell me more about it. | Cuénteme más. | Racontez-m'en plus. | Расскажи́те об э́том подро́бнее.
+S | Between us, I don't believe him. | Entre nosotros, no le creo. | Entre nous, je ne le crois pas. | Ме́жду на́ми, я ему́ не ве́рю.
+S | By the way, who told you that? | Por cierto, ¿quién le dijo eso? | Au fait, qui vous a dit ça ? | Кста́ти, кто вам э́то сказа́л?
+W | secret | el secreto | le secret | секре́т
+W | meeting | la reunión | la réunion | встре́ча
+W | information | la información | l'information | информа́ция
+W | document | el documento | le document | докуме́нт
+W | mistake | el error | l'erreur | оши́бка
+W | silence | el silencio | le silence | тишина́
+W | fear | el miedo | la peur | страх
+W | trust | la confianza | la confiance | дове́рие
+W | war | la guerra | la guerre | война́
+W | peace | la paz | la paix | мир
+W | government | el gobierno | le gouvernement | прави́тельство
+W | law | la ley | la loi | зако́н
+W | strange | extraño | étrange | стра́нный
+W | dangerous | peligroso | dangereux | опа́сный
+W | real, true | verdadero | vrai | настоя́щий
+W | although | aunque | bien que | хотя́
+W | to hide | esconder | cacher | скрыва́ть
+W | to ask | preguntar | demander | спроси́ть
+W | to answer | responder | répondre | отве́тить
+W | to hear | oír | entendre | слы́шать
+D.es | Espero. | I would | Esperaría.
+D.es | Viene mañana. | dijo que | Dijo que venía mañana.
+D.es | Trabajo aquí. | dijo que | Dijo que trabajaba aquí.
+D.es | ¿Dónde vive? | me preguntó | Me preguntó dónde vivía.
+D.es | ¿Lo sabe? | me pregunto si | Me pregunto si lo sabe.
+D.es | Si tengo tiempo, me quedo. | make it hypothetical | Si tuviera tiempo, me quedaría.
+D.es | Si puedo, voy. | make it hypothetical | Si pudiera, iría.
+D.es | Esconde algo. | me parece que | Me parece que esconde algo.
+D.fr | J'attends. | I would | J'attendrais.
+D.fr | Il vient demain. | il a dit que | Il a dit qu'il venait demain.
+D.fr | Je travaille ici. | elle a dit que | Elle a dit qu'elle travaillait ici.
+D.fr | Où habitez-vous ? | il m'a demandé | Il m'a demandé où j'habitais.
+D.fr | Est-ce qu'il le sait ? | je me demande si | Je me demande s'il le sait.
+D.fr | Si j'ai le temps, je reste. | make it hypothetical | Si j'avais le temps, je resterais.
+D.fr | Si je peux, j'y vais. | make it hypothetical | Si je pouvais, j'irais.
+D.fr | Il cache quelque chose. | il me semble que | Il me semble qu'il cache quelque chose.
+D.ru | Я жду. | I would wait | Я бы подожда́л.
+D.ru | Он придёт за́втра. | он сказа́л, что | Он сказа́л, что придёт за́втра.
+D.ru | Она́ рабо́тает здесь. | она́ сказа́ла, что | Она́ сказа́ла, что рабо́тает здесь.
+D.ru | Где вы живёте? | он спроси́л | Он спроси́л, где я живу́.
+D.ru | Он зна́ет? | интере́сно | Интере́сно, зна́ет ли он.
+D.ru | Она́ придёт? | интере́сно | Интере́сно, придёт ли она́.
+D.ru | Е́сли у меня́ бу́дет вре́мя, я оста́нусь. | make it hypothetical | Е́сли бы у меня́ бы́ло вре́мя, я бы оста́лся.
+D.ru | Он что́-то скрыва́ет. | мне ка́жется | Мне ка́жется, он что́-то скрыва́ет.
+M | We can talk here. Nobody listens in this café. | Open gently: say you heard that they used to live in Paris. | Podemos hablar aquí. Nadie escucha en este café. | He oído que vivía en París. | On peut parler ici. Personne n'écoute dans ce café. | J'ai entendu dire que vous viviez à Paris. | Здесь мо́жно говори́ть. В э́том кафе́ никто́ не слу́шает. | Я слы́шал, что вы жи́ли в Пари́же.
+M | A long time ago. I had to leave in one night. | Show empathy, then ask for more. | Hace mucho tiempo. Tuve que irme en una noche. | Debió de ser difícil. Cuénteme más. | Il y a longtemps. J'ai dû partir en une nuit. | Ça a dû être difficile. Racontez-m'en plus. | Давно́. Мне пришло́сь уе́хать за одну́ ночь. | Наве́рное, э́то бы́ло тру́дно. Расскажи́те об э́том подро́бнее.
+M | Someone told my name to the wrong people. | Ask who told them that. | Alguien dio mi nombre a la gente equivocada. | ¿Quién le dijo eso? | Quelqu'un a donné mon nom aux mauvaises personnes. | Qui vous a dit ça ? | Кто́-то назва́л моё и́мя не тем лю́дям. | Кто вам э́то сказа́л?
+M | My brother. But now I don't know if it's true. | Say that, between the two of you, it seems he's hiding something. | Mi hermano. Pero ahora no sé si es verdad. | Entre nosotros, me parece que esconde algo. | Mon frère. Mais maintenant, je ne sais pas si c'est vrai. | Entre nous, il me semble qu'il cache quelque chose. | Мой брат. Но тепе́рь я не зна́ю, пра́вда ли э́то. | Ме́жду на́ми, мне ка́жется, он что́-то скрыва́ет.
+M | And what would you do? | Say that if you were them, you would wait. | ¿Y usted qué haría? | Yo en su lugar, esperaría. | Et vous, que feriez-vous ? | À votre place, j'attendrais. | А что бы вы сде́лали? | На ва́шем ме́сте я бы подожда́л.
+T | The two brothers meet on the old bridge. | Los dos hermanos se encuentran en el puente viejo. | Les deux frères se retrouvent sur le vieux pont. | Два бра́та встреча́ются на ста́ром мосту́.
+T | Anna asked Mark what they were saying. | Ana le preguntó a Marcos qué decían. | Anne a demandé à Marc ce qu'ils disaient. | А́нна спроси́ла Ма́рка, о чём они́ говоря́т.
+T | Nothing, he answered. They're just standing there in silence. | Nada, respondió. Solo están ahí, en silencio. | Rien, a-t-il répondu. Ils restent là, en silence. | Ни о чём, отве́тил он. Они́ про́сто стоя́т и молча́т.
+T | If the letter had arrived earlier, everything would have been different. | Si la carta hubiera llegado antes, todo habría sido diferente. | Si la lettre était arrivée plus tôt, tout aurait été différent. | Е́сли бы письмо́ пришло́ ра́ньше, всё бы́ло бы по-друго́му.
+T | Anna closes her notebook. | Ana cierra su cuaderno. | Anne ferme son carnet. | А́нна закрыва́ет блокно́т.
+T | In the morning she'll take the first train to Kazan / Seville / Nantes. | Por la mañana tomará el primer tren a Sevilla. | Le matin, elle prendra le premier train pour Nantes. | У́тром она́ ся́дет на пе́рвый по́езд в Каза́нь.

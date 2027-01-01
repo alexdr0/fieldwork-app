@@ -1,0 +1,213 @@
+# 7 | Work and routine | Say what you do all day, and get other people talking about theirs.
+N.es | Regular verbs follow three sets: trabajo, como, vivo. Reflexive verbs carry me, te, se: me levanto. Gustar works backwards: me gusta el café is coffee pleases me.
+N.fr | Regular -er verbs cover most of the language: je travaille, nous travaillons. Reflexive verbs carry me, te, se: je me lève. On is the everyday we.
+N.ru | Two sets cover most verbs: рабо́таю, рабо́таешь and говорю́, говори́шь. Reflexive verbs end in -ся or -сь. Liking uses the dative: мне нра́вится ко́фе.
+S | What do you do for work? | ¿A qué se dedica? | Qu'est-ce que vous faites dans la vie ? | Кем вы рабо́таете?
+S | I work for a small company. | Trabajo para una empresa pequeña. | Je travaille pour une petite entreprise. | Я рабо́таю в небольшо́й компа́нии.
+S | I get up early. | Me levanto temprano. | Je me lève tôt. | Я встаю́ ра́но.
+S | I usually work from home. | Normalmente trabajo desde casa. | D'habitude, je travaille à la maison. | Обы́чно я рабо́таю из до́ма.
+S | I like my job. | Me gusta mi trabajo. | J'aime mon travail. | Мне нра́вится моя́ рабо́та.
+S | What do you do in your free time? | ¿Qué hace en su tiempo libre? | Que faites-vous pendant votre temps libre ? | Что вы де́лаете в свобо́дное вре́мя?
+S | I read a lot. | Leo mucho. | Je lis beaucoup. | Я мно́го чита́ю.
+S | I'm learning the language. | Estoy aprendiendo el idioma. | J'apprends la langue. | Я учу́ язы́к.
+S | I'm very busy this week. | Estoy muy ocupado esta semana. | Je suis très occupé cette semaine. | Я о́чень за́нят на э́той неде́ле.
+S | How long have you worked here? | ¿Cuánto tiempo lleva trabajando aquí? | Vous travaillez ici depuis combien de temps ? | Ско́лько вре́мени вы здесь рабо́таете?
+S | Sometimes I go for a walk. | A veces salgo a caminar. | Parfois, je vais me promener. | Иногда́ я хожу́ гуля́ть.
+S | It depends. | Depende. | Ça dépend. | Э́то зави́сит.
+W | work | el trabajo | le travail | рабо́та
+W | company | la empresa | l'entreprise | компа́ния
+W | boss | el jefe | le chef | нача́льник
+W | colleague | el colega | le collègue | колле́га
+W | office | la oficina | le bureau | о́фис
+W | computer | el ordenador | l'ordinateur | компью́тер
+W | book | el libro | le livre | кни́га
+W | letter | la carta | la lettre | письмо́
+W | time | el tiempo | le temps | вре́мя
+W | thing | la cosa | la chose | вещь
+W | often | a menudo | souvent | ча́сто
+W | sometimes | a veces | parfois | иногда́
+W | early | temprano | tôt | ра́но
+W | late | tarde | tard | по́здно
+W | with | con | avec | с
+W | without | sin | sans | без
+W | to do | hacer | faire | де́лать
+W | to write | escribir | écrire | писа́ть
+W | to read | leer | lire | чита́ть
+W | to live | vivir | vivre | жить
+D.es | Trabajo aquí. | nosotros | Trabajamos aquí.
+D.es | Trabajo aquí. | ellos | Trabajan aquí.
+D.es | Me levanto temprano. | ella | Se levanta temprano.
+D.es | Me levanto temprano. | nosotros | Nos levantamos temprano.
+D.es | Me gusta el café. | los libros | Me gustan los libros.
+D.es | Me gusta el café. | a ella | Le gusta el café.
+D.es | Vivo en Madrid. | usted, as a question | ¿Vive usted en Madrid?
+D.es | Hago la comida. | ellos | Hacen la comida.
+D.fr | Je travaille ici. | nous | Nous travaillons ici.
+D.fr | Je travaille ici. | vous, as a question | Vous travaillez ici ?
+D.fr | Je me lève tôt. | elle | Elle se lève tôt.
+D.fr | Je me lève tôt. | nous | Nous nous levons tôt.
+D.fr | Je fais la cuisine. | vous | Vous faites la cuisine.
+D.fr | Je fais la cuisine. | ils | Ils font la cuisine.
+D.fr | Je lis un livre. | nous | Nous lisons un livre.
+D.fr | J'aime le café. | make it negative | Je n'aime pas le café.
+D.ru | Я рабо́таю здесь. | мы | Мы рабо́таем здесь.
+D.ru | Я рабо́таю здесь. | они́ | Они́ рабо́тают здесь.
+D.ru | Я встаю́ ра́но. | она́ | Она́ встаёт ра́но.
+D.ru | Мне нра́вится го́род. | кни́ги | Мне нра́вятся кни́ги.
+D.ru | Мне нра́вится го́род. | он | Ему́ нра́вится го́род.
+D.ru | Я живу́ в Москве́. | вы, as a question | Вы живёте в Москве́?
+D.ru | Я чита́ю кни́гу. | он | Он чита́ет кни́гу.
+D.ru | Я пишу́ письмо́. | они́ | Они́ пи́шут письмо́.
+M | So, what do you do for work? | Say you work for a small company, and ask what they do. | Entonces, ¿a qué se dedica? | Trabajo para una empresa pequeña. ¿Y usted, a qué se dedica? | Alors, qu'est-ce que vous faites dans la vie ? | Je travaille pour une petite entreprise. Et vous, que faites-vous ? | Ита́к, кем вы рабо́таете? | Я рабо́таю в небольшо́й компа́нии. А вы кем рабо́таете?
+M | I work at the port. It's boring, believe me. | Show interest: ask how long they have worked there. | Trabajo en el puerto. Es aburrido, créame. | ¿Cuánto tiempo lleva trabajando allí? | Je travaille au port. C'est ennuyeux, croyez-moi. | Vous travaillez là-bas depuis combien de temps ? | Я рабо́таю в порту́. Э́то ску́чно, пове́рьте. | Ско́лько вре́мени вы там рабо́таете?
+M | Ten years. I get up at five every day. | React, and say you get up early too. | Diez años. Me levanto a las cinco todos los días. | ¡Qué temprano! Yo también me levanto temprano. | Dix ans. Je me lève à cinq heures tous les jours. | C'est tôt ! Moi aussi, je me lève tôt. | Де́сять лет. Я встаю́ в пять ка́ждый день. | Как ра́но! Я то́же встаю́ ра́но.
+M | And in the evening I'm tired. I don't go out much. | Ask what they do in their free time. | Y por la noche estoy cansado. No salgo mucho. | ¿Qué hace en su tiempo libre? | Et le soir, je suis fatigué. Je ne sors pas beaucoup. | Que faites-vous pendant votre temps libre ? | А ве́чером я уста́вший. Я ре́дко куда́-то хожу́. | Что вы де́лаете в свобо́дное вре́мя?
+M | I read, and I play chess. Do you play? | Say sometimes, and that you'd like to play with them. | Leo y juego al ajedrez. ¿Usted juega? | A veces. Me gustaría jugar con usted. | Je lis, et je joue aux échecs. Vous jouez ? | Parfois. J'aimerais jouer avec vous. | Чита́ю и игра́ю в ша́хматы. Вы игра́ете? | Иногда́. Я хоте́л бы сыгра́ть с ва́ми.
+T | Victor gets up at five every day. | Víctor se levanta a las cinco todos los días. | Victor se lève à cinq heures tous les jours. | Ви́ктор встаёт в пять ка́ждый день.
+T | He drinks his coffee without milk and reads the news. | Toma el café sin leche y lee las noticias. | Il boit son café sans lait et lit les nouvelles. | Он пьёт ко́фе без молока́ и чита́ет но́вости.
+T | At work he writes down the name of every ship. | En el trabajo escribe el nombre de cada barco. | Au travail, il écrit le nom de chaque bateau. | На рабо́те он запи́сывает и́мя ка́ждого корабля́.
+T | His colleagues often talk about football. | Sus colegas hablan a menudo de fútbol. | Ses collègues parlent souvent de football. | Его́ колле́ги ча́сто говоря́т о футбо́ле.
+T | Victor never talks about himself. | Víctor nunca habla de sí mismo. | Victor ne parle jamais de lui. | Ви́ктор никогда́ не говори́т о себе́.
+T | Nobody finds it strange. | A nadie le parece extraño. | Personne ne trouve ça étrange. | Никому́ э́то не ка́жется стра́нным.
+# 8 | What happened | Tell a story about yesterday, in order, with detail.
+N.es | Finished events take the preterite: hablé, comí, fui. Background takes the imperfect: era tarde, llovía. Fui is both I went and I was.
+N.fr | Finished events take the passé composé: j'ai parlé. Verbs of coming and going use être: je suis allé. Background takes the imperfect: il était tard.
+N.ru | The past is easy: drop -ть and add -л for a man, -ла for a woman, -ли for plural. Aspect matters: я чита́л is I was reading, я прочита́л is I read it to the end.
+S | What did you do yesterday? | ¿Qué hizo ayer? | Qu'est-ce que vous avez fait hier ? | Что вы де́лали вчера́?
+S | I went to the market. | Fui al mercado. | Je suis allé au marché. | Я ходи́л на ры́нок.
+S | I talked with an old friend. | Hablé con un viejo amigo. | J'ai parlé avec un vieil ami. | Я поговори́л со ста́рым дру́гом.
+S | We had dinner together. | Cenamos juntos. | Nous avons dîné ensemble. | Мы поу́жинали вме́сте.
+S | It was very late. | Era muy tarde. | Il était très tard. | Бы́ло о́чень по́здно.
+S | I didn't see anyone. | No vi a nadie. | Je n'ai vu personne. | Я никого́ не ви́дел.
+S | I've already been here. | Ya he estado aquí. | Je suis déjà venu ici. | Я уже́ был здесь.
+S | I forgot his name. | Olvidé su nombre. | J'ai oublié son nom. | Я забы́л его́ и́мя.
+S | What happened? | ¿Qué pasó? | Qu'est-ce qui s'est passé ? | Что случи́лось?
+S | First I called, and then I left. | Primero llamé y después me fui. | D'abord j'ai appelé, et ensuite je suis parti. | Снача́ла я позвони́л, а пото́м ушёл.
+S | When I arrived, he wasn't there. | Cuando llegué, él no estaba. | Quand je suis arrivé, il n'était pas là. | Когда́ я пришёл, его́ не́ было.
+S | I told you that last week. | Se lo dije la semana pasada. | Je vous l'ai dit la semaine dernière. | Я говори́л вам э́то на про́шлой неде́ле.
+W | yesterday | ayer | hier | вчера́
+W | before | antes | avant | ра́ньше
+W | after, then | después | après | пото́м
+W | already | ya | déjà | уже́
+W | still | todavía | encore | ещё
+W | again | otra vez | encore une fois | опя́ть
+W | suddenly | de repente | soudain | вдруг
+W | together | juntos | ensemble | вме́сте
+W | nobody | nadie | personne | никто́
+W | nothing | nada | rien | ничего́
+W | something | algo | quelque chose | что́-то
+W | everything | todo | tout | всё
+W | story | la historia | l'histoire | исто́рия
+W | market | el mercado | le marché | ры́нок
+W | news | las noticias | les nouvelles | но́вости
+W | to say | decir | dire | сказа́ть
+W | to call (phone) | llamar | appeler | позвони́ть
+W | to forget | olvidar | oublier | забы́ть
+W | to remember | recordar | se souvenir | по́мнить
+W | to leave | irse | partir | уйти́
+D.es | Hablo con Ana. | ayer | Ayer hablé con Ana.
+D.es | Como en casa. | ayer | Ayer comí en casa.
+D.es | Voy al mercado. | ayer | Ayer fui al mercado.
+D.es | Ayer fui al mercado. | nosotros | Ayer fuimos al mercado.
+D.es | Ayer hablé con Ana. | ellos | Ayer hablaron con Ana.
+D.es | Es tarde. | put it in the past | Era tarde.
+D.es | Vi algo. | make it negative | No vi nada.
+D.es | Ayer hice la cena. | ella | Ayer hizo la cena.
+D.fr | Je parle avec Anne. | hier | Hier, j'ai parlé avec Anne.
+D.fr | Je mange à la maison. | hier | Hier, j'ai mangé à la maison.
+D.fr | Je vais au marché. | hier | Hier, je suis allé au marché.
+D.fr | Je suis allé au marché. | nous | Nous sommes allés au marché.
+D.fr | J'ai parlé avec Anne. | ils | Ils ont parlé avec Anne.
+D.fr | Il est tard. | put it in the past | Il était tard.
+D.fr | J'ai vu quelque chose. | make it negative | Je n'ai rien vu.
+D.fr | J'ai fait le dîner. | elle | Elle a fait le dîner.
+D.ru | Я говорю́ с А́нной. | вчера́ | Вчера́ я говори́л с А́нной.
+D.ru | Я рабо́таю до́ма. | вчера́ | Вчера́ я рабо́тал до́ма.
+D.ru | Он был здесь. | она́ | Она́ была́ здесь.
+D.ru | Он был здесь. | они́ | Они́ бы́ли здесь.
+D.ru | Он пришёл по́здно. | она́ | Она́ пришла́ по́здно.
+D.ru | По́здно. | put it in the past | Бы́ло по́здно.
+D.ru | Я чита́л кни́гу. | say you finished it | Я прочита́л кни́гу.
+D.ru | Он забы́л и́мя. | мы | Мы забы́ли и́мя.
+M | You look tired. What did you do yesterday? | Say you had dinner with an old friend and it was very late. | Parece cansado. ¿Qué hizo ayer? | Cené con un viejo amigo y era muy tarde. | Vous avez l'air fatigué. Qu'est-ce que vous avez fait hier ? | J'ai dîné avec un vieil ami et il était très tard. | Вы вы́глядите уста́вшим. Что вы де́лали вчера́? | Я поу́жинал со ста́рым дру́гом, и бы́ло о́чень по́здно.
+M | Did you see Victor? He didn't come to work today. | Say no, you didn't see anyone. Ask what happened. | ¿Vio a Víctor? Hoy no vino a trabajar. | No, no vi a nadie. ¿Qué pasó? | Vous avez vu Victor ? Il n'est pas venu au travail aujourd'hui. | Non, je n'ai vu personne. Qu'est-ce qui s'est passé ? | Вы ви́дели Ви́ктора? Он сего́дня не пришёл на рабо́ту. | Нет, я никого́ не ви́дел. Что случи́лось?
+M | I don't know. I called him three times. | Ask when they last talked with him. | No lo sé. Lo llamé tres veces. | ¿Cuándo habló con él? | Je ne sais pas. Je l'ai appelé trois fois. | Quand avez-vous parlé avec lui ? | Не зна́ю. Я звони́ла ему́ три ра́за. | Когда́ вы с ним говори́ли?
+M | On Sunday. He was calm, but he said goodbye twice. | Say that is strange, and ask what he said. | El domingo. Estaba tranquilo, pero se despidió dos veces. | Qué extraño. ¿Qué dijo? | Dimanche. Il était calme, mais il a dit au revoir deux fois. | C'est étrange. Qu'est-ce qu'il a dit ? | В воскресе́нье. Он был споко́ен, но попроща́лся два ра́за. | Э́то стра́нно. Что он сказа́л?
+M | That he was going to the market. And then he left. | Say you went to the market too, but he wasn't there. | Que iba al mercado. Y después se fue. | Yo también fui al mercado, pero él no estaba. | Qu'il allait au marché. Et ensuite il est parti. | Moi aussi, je suis allé au marché, mais il n'était pas là. | Что идёт на ры́нок. А пото́м ушёл. | Я то́же ходи́л на ры́нок, но его́ там не́ было.
+T | On Sunday Victor went to the market. | El domingo Víctor fue al mercado. | Dimanche, Victor est allé au marché. | В воскресе́нье Ви́ктор пошёл на ры́нок.
+T | He bought bread, fish and a red bag. | Compró pan, pescado y un bolso rojo. | Il a acheté du pain, du poisson et un sac rouge. | Он купи́л хлеб, ры́бу и кра́сную су́мку.
+T | Then he sat in a café and waited for an hour. | Después se sentó en un café y esperó una hora. | Ensuite, il s'est assis dans un café et il a attendu une heure. | Пото́м он сел в кафе́ и ждал час.
+T | Nobody came. | No vino nadie. | Personne n'est venu. | Никто́ не пришёл.
+T | He left the red bag under the table and went out. | Dejó el bolso rojo debajo de la mesa y salió. | Il a laissé le sac rouge sous la table et il est sorti. | Он оста́вил кра́сную су́мку под столо́м и вы́шел.
+T | When Anna arrived, the bag was no longer there. | Cuando llegó Ana, el bolso ya no estaba. | Quand Anne est arrivée, le sac n'était plus là. | Когда́ пришла́ А́нна, су́мки уже́ не́ было.
+# 9 | Plans | Talk about the future, invite people, and make or break an arrangement.
+N.es | Ir a plus the infinitive covers most of the future: voy a llamar. Tener que is must: tengo que irme. Pronouns can attach to the end: voy a llamarlo.
+N.fr | Aller plus the infinitive covers most of the future: je vais appeler. Devoir is must: je dois partir. The true future adds endings: je serai, je ferai.
+N.ru | Two futures: бу́ду plus the imperfective for a process (я бу́ду рабо́тать), and the perfective by itself for a result (я позвоню́). На́до plus the dative is must.
+S | What are you doing tomorrow? | ¿Qué va a hacer mañana? | Qu'est-ce que vous allez faire demain ? | Что вы бу́дете де́лать за́втра?
+S | I'm going to call you tonight. | Voy a llamarlo esta noche. | Je vais vous appeler ce soir. | Я позвоню́ вам сего́дня ве́чером.
+S | I have to go. | Tengo que irme. | Je dois y aller. | Мне на́до идти́.
+S | Would you like to come with me? | ¿Quiere venir conmigo? | Voulez-vous venir avec moi ? | Хоти́те пойти́ со мной?
+S | With pleasure. | Con mucho gusto. | Avec plaisir. | С удово́льствием.
+S | Unfortunately, I can't. | Lamentablemente, no puedo. | Malheureusement, je ne peux pas. | К сожале́нию, я не могу́.
+S | I'm thinking of staying another week. | Pienso quedarme otra semana. | Je pense rester encore une semaine. | Я ду́маю оста́ться ещё на неде́лю.
+S | If the weather is good, we'll go to the sea. | Si hace buen tiempo, iremos al mar. | S'il fait beau, nous irons à la mer. | Е́сли бу́дет хоро́шая пого́да, мы пое́дем на мо́ре.
+S | I'll think about it. | Lo voy a pensar. | Je vais y réfléchir. | Я поду́маю.
+S | I'll let you know tomorrow. | Le aviso mañana. | Je vous dirai demain. | Я скажу́ вам за́втра.
+S | Don't worry. | No se preocupe. | Ne vous inquiétez pas. | Не волну́йтесь.
+S | Good luck! | ¡Buena suerte! | Bonne chance ! | Уда́чи!
+W | plan | el plan | le projet | план
+W | trip | el viaje | le voyage | пое́здка
+W | sea | el mar | la mer | мо́ре
+W | weather | el tiempo | le temps | пого́да
+W | rain | la lluvia | la pluie | дождь
+W | sun | el sol | le soleil | со́лнце
+W | weekend | el fin de semana | le week-end | выходны́е
+W | holiday | las vacaciones | les vacances | о́тпуск
+W | idea | la idea | l'idée | иде́я
+W | soon | pronto | bientôt | ско́ро
+W | maybe | quizás | peut-être | мо́жет быть
+W | if | si | si | е́сли
+W | when | cuando | quand | когда́
+W | because | porque | parce que | потому́ что
+W | but | pero | mais | но
+W | to come | venir | venir | прийти́
+W | to wait | esperar | attendre | ждать
+W | to buy | comprar | acheter | купи́ть
+W | to help | ayudar | aider | помо́чь
+W | to want | querer | vouloir | хоте́ть
+D.es | Llamo a Ana. | mañana, with ir a | Mañana voy a llamar a Ana.
+D.es | Voy a llamar. | nosotros | Vamos a llamar.
+D.es | Voy a llamar. | ellos | Van a llamar.
+D.es | Tengo que irme. | nosotros | Tenemos que irnos.
+D.es | Tengo que trabajar. | ella | Tiene que trabajar.
+D.es | Voy a comprar pan. | make it negative | No voy a comprar pan.
+D.es | Quiero venir. | usted, as a question | ¿Quiere venir?
+D.es | Voy a llamar a Pablo. | replace Pablo with him | Voy a llamarlo.
+D.fr | J'appelle Anne. | demain, with aller | Demain, je vais appeler Anne.
+D.fr | Je vais appeler. | nous | Nous allons appeler.
+D.fr | Je vais appeler. | ils | Ils vont appeler.
+D.fr | Je dois partir. | nous | Nous devons partir.
+D.fr | Je dois travailler. | elle | Elle doit travailler.
+D.fr | Je vais acheter du pain. | make it negative | Je ne vais pas acheter de pain.
+D.fr | Je veux venir. | vous, as a question | Vous voulez venir ?
+D.fr | Je vais appeler Paul. | replace Paul with him | Je vais l'appeler.
+D.ru | Я рабо́таю. | за́втра | За́втра я бу́ду рабо́тать.
+D.ru | Я бу́ду рабо́тать. | мы | Мы бу́дем рабо́тать.
+D.ru | Я бу́ду рабо́тать. | они́ | Они́ бу́дут рабо́тать.
+D.ru | Я позвоню́ за́втра. | он | Он позвони́т за́втра.
+D.ru | Я позвоню́ за́втра. | мы | Мы позвони́м за́втра.
+D.ru | Мне на́до идти́. | она́ | Ей на́до идти́.
+D.ru | Мне на́до идти́. | мы | Нам на́до идти́.
+D.ru | Я куплю́ хлеб. | make it negative | Я не куплю́ хлеб.
+M | I have two tickets for Saturday. Would you like to come with me? | Accept with pleasure, and ask at what time. | Tengo dos entradas para el sábado. ¿Quiere venir conmigo? | Con mucho gusto. ¿A qué hora? | J'ai deux billets pour samedi. Voulez-vous venir avec moi ? | Avec plaisir. À quelle heure ? | У меня́ два биле́та на суббо́ту. Хоти́те пойти́ со мной? | С удово́льствием. Во ско́лько?
+M | At nine. But my brother will be there too. | Say no problem, you'd like to meet him. | A las nueve. Pero mi hermano también estará. | No hay problema. Me gustaría conocerlo. | À neuf heures. Mais mon frère sera là aussi. | Pas de problème. J'aimerais le rencontrer. | В де́вять. Но мой брат то́же там бу́дет. | Не пробле́ма. Я хоте́л бы с ним познако́миться.
+M | Good. And how long are you going to stay in the city? | Say you're thinking of staying another week. | Bien. ¿Y cuánto tiempo va a quedarse en la ciudad? | Pienso quedarme otra semana. | Bien. Et combien de temps allez-vous rester en ville ? | Je pense rester encore une semaine. | Хорошо́. А как до́лго вы бу́дете в го́роде? | Я ду́маю оста́ться ещё на неде́лю.
+M | Then come to the sea with us on Sunday. | Don't commit: say you'll think about it and let them know tomorrow. | Entonces venga al mar con nosotros el domingo. | Lo voy a pensar. Le aviso mañana. | Alors venez à la mer avec nous dimanche. | Je vais y réfléchir. Je vous dirai demain. | Тогда́ пое́демте с на́ми на мо́ре в воскресе́нье. | Я поду́маю. Я скажу́ вам за́втра.
+M | I hope you can. My brother asks a lot about you. | Keep calm, say thank you, and say you have to go. | Espero que pueda. Mi hermano pregunta mucho por usted. | Gracias. Ahora tengo que irme. | J'espère que vous pourrez. Mon frère pose beaucoup de questions sur vous. | Merci. Maintenant, je dois y aller. | Наде́юсь, вы смо́жете. Мой брат мно́го о вас спра́шивает. | Спаси́бо. Мне на́до идти́.
+T | Tomorrow Mark is going to travel to the sea. | Mañana Marcos va a viajar al mar. | Demain, Marc va partir à la mer. | За́втра Марк пое́дет на мо́ре.
+T | Anna wants to go with him, but she has to work. | Ana quiere ir con él, pero tiene que trabajar. | Anne veut aller avec lui, mais elle doit travailler. | А́нна хо́чет пое́хать с ним, но ей на́до рабо́тать.
+T | If Victor calls, she'll tell Mark. | Si Víctor llama, ella se lo dirá a Marcos. | Si Victor appelle, elle le dira à Marc. | Е́сли Ви́ктор позвони́т, она́ ска́жет Ма́рку.
+T | It's going to rain all weekend. | Va a llover todo el fin de semana. | Il va pleuvoir tout le week-end. | Все выходны́е бу́дет дождь.
+T | Mark buys a ticket for one person. | Marcos compra un billete para una persona. | Marc achète un billet pour une personne. | Марк покупа́ет биле́т на одного́ челове́ка.
+T | He isn't going to travel alone. | No va a viajar solo. | Il ne va pas voyager seul. | Он пое́дет не оди́н.

@@ -1,0 +1,213 @@
+# 1 | First contact | Meet someone, say who you are, and keep them talking.
+N.es | Spanish drops the subject: the verb ending already says who. Soy, eres, es cover identity and origin. Use usted with strangers and tú with friends.
+N.fr | French keeps the subject: je, tu, il, vous. Most final consonants are silent, so parle, parles and parlent sound the same. Use vous with strangers.
+N.ru | Russian has no word for am, is or are in the present: Я Анна is a full sentence. Use вы with strangers and ты with friends. Where a form depends on gender, this course shows the masculine.
+S | Good morning. How are you? | Buenos días. ¿Cómo está? | Bonjour. Comment allez-vous ? | До́брое у́тро. Как у вас дела́?
+S | My name is Alex. | Me llamo Alex. | Je m'appelle Alex. | Меня́ зову́т А́лекс.
+S | What's your name? | ¿Cómo se llama usted? | Comment vous appelez-vous ? | Как вас зову́т?
+S | Nice to meet you. | Mucho gusto. | Enchanté. | О́чень прия́тно.
+S | I'm from the United States. | Soy de Estados Unidos. | Je viens des États-Unis. | Я из США.
+S | Where are you from? | ¿De dónde es usted? | D'où venez-vous ? | Отку́да вы?
+S | I speak a little Spanish / French / Russian. | Hablo un poco de español. | Je parle un peu français. | Я немно́го говорю́ по-ру́сски.
+S | Could you speak more slowly, please? | ¿Puede hablar más despacio, por favor? | Pouvez-vous parler plus lentement, s'il vous plaît ? | Говори́те ме́дленнее, пожа́луйста.
+S | I don't understand. | No entiendo. | Je ne comprends pas. | Я не понима́ю.
+S | How do you say that? | ¿Cómo se dice eso? | Comment dit-on ça ? | Как э́то сказа́ть?
+S | Can you repeat that? | ¿Puede repetir eso? | Pouvez-vous répéter ? | Повтори́те, пожа́луйста.
+S | See you tomorrow. | Hasta mañana. | À demain. | До за́втра.
+W | yes | sí | oui | да
+W | no | no | non | нет
+W | please | por favor | s'il vous plaît | пожа́луйста
+W | thank you | gracias | merci | спаси́бо
+W | excuse me | perdón | pardon | извини́те
+W | hello | hola | salut | приве́т
+W | goodbye | adiós | au revoir | до свида́ния
+W | I | yo | je | я
+W | we | nosotros | nous | мы
+W | they | ellos | ils | они́
+W | friend | el amigo | l'ami | друг
+W | person | la persona | la personne | челове́к
+W | country | el país | le pays | страна́
+W | city | la ciudad | la ville | го́род
+W | language | el idioma | la langue | язы́к
+W | word | la palabra | le mot | сло́во
+W | question | la pregunta | la question | вопро́с
+W | answer | la respuesta | la réponse | отве́т
+W | well | bien | bien | хорошо́
+W | very | muy | très | о́чень
+D.es | Yo soy de Madrid. | nosotros | Nosotros somos de Madrid.
+D.es | Yo soy de Madrid. | ellos | Ellos son de Madrid.
+D.es | Yo soy de Madrid. | usted | Usted es de Madrid.
+D.es | Yo hablo español. | ella | Ella habla español.
+D.es | Yo hablo español. | tú | Tú hablas español.
+D.es | Yo hablo español. | nosotros | Nosotros hablamos español.
+D.es | Usted habla español. | make it a question | ¿Habla usted español?
+D.es | Hablo español. | make it negative | No hablo español.
+D.fr | Je viens de Lyon. | nous | Nous venons de Lyon.
+D.fr | Je viens de Lyon. | ils | Ils viennent de Lyon.
+D.fr | Je viens de Lyon. | vous | Vous venez de Lyon.
+D.fr | Je parle français. | elle | Elle parle français.
+D.fr | Je parle français. | nous | Nous parlons français.
+D.fr | Je parle français. | vous | Vous parlez français.
+D.fr | Vous parlez français. | make it a question | Est-ce que vous parlez français ?
+D.fr | Je parle français. | make it negative | Je ne parle pas français.
+D.ru | Я говорю́ по-ру́сски. | он | Он говори́т по-ру́сски.
+D.ru | Я говорю́ по-ру́сски. | мы | Мы говори́м по-ру́сски.
+D.ru | Я говорю́ по-ру́сски. | вы | Вы говори́те по-ру́сски.
+D.ru | Я говорю́ по-ру́сски. | они́ | Они́ говоря́т по-ру́сски.
+D.ru | Я понима́ю. | ты | Ты понима́ешь.
+D.ru | Я понима́ю. | она́ | Она́ понима́ет.
+D.ru | Вы понима́ете. | make it a question | Вы понима́ете?
+D.ru | Я понима́ю. | make it negative | Я не понима́ю.
+M | Good evening. I don't think we've met. What's your name? | Say your name is Alex. | Buenas tardes. Creo que no nos conocemos. ¿Cómo se llama? | Me llamo Alex. Mucho gusto. | Bonsoir. Je crois qu'on ne se connaît pas. Comment vous appelez-vous ? | Je m'appelle Alex. Enchanté. | До́брый ве́чер. Ка́жется, мы не знако́мы. Как вас зову́т? | Меня́ зову́т А́лекс. О́чень прия́тно.
+M | Nice to meet you. Where are you from? | Say you are from the United States, and ask where they are from. | Mucho gusto. ¿De dónde es usted? | Soy de Estados Unidos. ¿Y usted, de dónde es? | Enchantée. D'où venez-vous ? | Je viens des États-Unis. Et vous, d'où venez-vous ? | О́чень прия́тно. Отку́да вы? | Я из США. А вы отку́да?
+M | I'm from here. You speak very well! | Say thank you, and that you only speak a little. | Soy de aquí. ¡Habla usted muy bien! | Gracias. Hablo solo un poco. | Je suis d'ici. Vous parlez très bien ! | Merci. Je parle seulement un peu. | Я отсю́да. Вы о́чень хорошо́ говори́те! | Спаси́бо. Я то́лько немно́го говорю́.
+M | And what are you doing in our city, if I may ask? | You missed that. Ask them to speak more slowly. | ¿Y qué hace en nuestra ciudad, si se puede saber? | Perdón, ¿puede hablar más despacio, por favor? | Et que faites-vous dans notre ville, si je peux me permettre ? | Pardon, pouvez-vous parler plus lentement, s'il vous plaît ? | А что вы де́лаете в на́шем го́роде, е́сли не секре́т? | Извини́те, говори́те ме́дленнее, пожа́луйста.
+M | Of course. Well, I have to go. See you tomorrow? | Say yes, see you tomorrow. | Claro. Bueno, tengo que irme. ¿Nos vemos mañana? | Sí, hasta mañana. | Bien sûr. Bon, je dois y aller. On se voit demain ? | Oui, à demain. | Коне́чно. Ну, мне пора́. Уви́димся за́втра? | Да, до за́втра.
+T | Anna is from Kazan. | Ana es de Sevilla. | Anne vient de Nantes. | А́нна из Каза́ни.
+T | She lives in a big city. | Vive en una ciudad grande. | Elle habite dans une grande ville. | Она́ живёт в большо́м го́роде.
+T | She speaks three languages. | Habla tres idiomas. | Elle parle trois langues. | Она́ говори́т на трёх языка́х.
+T | Today she meets a new person. | Hoy conoce a una persona nueva. | Aujourd'hui, elle rencontre une nouvelle personne. | Сего́дня она́ знако́мится с но́вым челове́ком.
+T | His name is Mark, and he speaks slowly. | Se llama Marcos y habla despacio. | Il s'appelle Marc et il parle lentement. | Его́ зову́т Марк, и он говори́т ме́дленно.
+T | Anna understands every word. | Ana entiende cada palabra. | Anne comprend chaque mot. | А́нна понима́ет ка́ждое сло́во.
+# 2 | Getting what you need | Order, ask for things, and say what you have and want.
+N.es | Every noun is masculine (el, un) or feminine (la, una). Querer and tener change their stem: quiero, tengo, but queremos, tenemos. Quisiera is the polite I would like.
+N.fr | Every noun is masculine (le, un) or feminine (la, une). Je voudrais is the polite I would like. After a negative, un and une become de: je n'ai pas de carte.
+N.ru | To say I have, Russian says at me there is: У меня́ есть. The thing you want goes in the accusative: вода́ becomes во́ду. Not having something takes нет and the genitive.
+S | I would like a coffee, please. | Quisiera un café, por favor. | Je voudrais un café, s'il vous plaît. | Я хоте́л бы ко́фе, пожа́луйста.
+S | I want water without ice. | Quiero agua sin hielo. | Je veux de l'eau sans glaçons. | Я хочу́ во́ду без льда.
+S | Do you have a table for two? | ¿Tiene una mesa para dos? | Avez-vous une table pour deux ? | У вас есть сто́лик на двои́х?
+S | How much does this cost? | ¿Cuánto cuesta esto? | Combien ça coûte ? | Ско́лько э́то сто́ит?
+S | The bill, please. | La cuenta, por favor. | L'addition, s'il vous plaît. | Счёт, пожа́луйста.
+S | Can I pay by card? | ¿Puedo pagar con tarjeta? | Je peux payer par carte ? | Мо́жно заплати́ть ка́ртой?
+S | I don't have cash. | No tengo efectivo. | Je n'ai pas d'espèces. | У меня́ нет нали́чных.
+S | I need a phone charger. | Necesito un cargador de teléfono. | J'ai besoin d'un chargeur de téléphone. | Мне нужна́ заря́дка для телефо́на.
+S | What do you recommend? | ¿Qué me recomienda? | Que me conseillez-vous ? | Что вы посове́туете?
+S | I don't eat meat. | No como carne. | Je ne mange pas de viande. | Я не ем мя́со.
+S | It's too expensive. | Es demasiado caro. | C'est trop cher. | Э́то сли́шком до́рого.
+S | That's all, thank you. | Eso es todo, gracias. | C'est tout, merci. | Э́то всё, спаси́бо.
+W | water | el agua | l'eau | вода́
+W | bread | el pan | le pain | хлеб
+W | meat | la carne | la viande | мя́со
+W | fish | el pescado | le poisson | ры́ба
+W | fruit | la fruta | les fruits | фру́кты
+W | tea | el té | le thé | чай
+W | milk | la leche | le lait | молоко́
+W | beer | la cerveza | la bière | пи́во
+W | food | la comida | la nourriture | еда́
+W | money | el dinero | l'argent | де́ньги
+W | shop | la tienda | le magasin | магази́н
+W | restaurant | el restaurante | le restaurant | рестора́н
+W | hot | caliente | chaud | горя́чий
+W | cold | frío | froid | холо́дный
+W | good | bueno | bon | хоро́ший
+W | bad | malo | mauvais | плохо́й
+W | big | grande | grand | большо́й
+W | small | pequeño | petit | ма́ленький
+W | to eat | comer | manger | есть
+W | to drink | beber | boire | пить
+D.es | Quiero un café. | nosotros | Queremos un café.
+D.es | Quiero un café. | ella | Quiere un café.
+D.es | Quiero un café. | agua | Quiero agua.
+D.es | Tengo una reserva. | nosotros | Tenemos una reserva.
+D.es | Tengo una reserva. | ellos | Tienen una reserva.
+D.es | Tengo una reserva. | make it negative | No tengo una reserva.
+D.es | el café bueno | la comida | la comida buena
+D.es | Necesito un taxi. | usted, as a question | ¿Necesita usted un taxi?
+D.fr | Je veux un café. | nous | Nous voulons un café.
+D.fr | Je veux un café. | elle | Elle veut un café.
+D.fr | Je veux un café. | ils | Ils veulent un café.
+D.fr | J'ai une réservation. | nous | Nous avons une réservation.
+D.fr | J'ai une réservation. | ils | Ils ont une réservation.
+D.fr | J'ai une carte. | make it negative | Je n'ai pas de carte.
+D.fr | un bon café | une table | une bonne table
+D.fr | J'ai besoin d'un taxi. | vous, as a question | Vous avez besoin d'un taxi ?
+D.ru | Я хочу́ ко́фе. | он | Он хо́чет ко́фе.
+D.ru | Я хочу́ ко́фе. | мы | Мы хоти́м ко́фе.
+D.ru | Я хочу́ ко́фе. | вода́ | Я хочу́ во́ду.
+D.ru | Я хочу́ ко́фе. | ры́ба | Я хочу́ ры́бу.
+D.ru | У меня́ есть ка́рта. | он | У него́ есть ка́рта.
+D.ru | У меня́ есть ка́рта. | мы | У нас есть ка́рта.
+D.ru | У меня́ есть ка́рта. | make it negative | У меня́ нет ка́рты.
+D.ru | Мне ну́жен чай. | вода́ | Мне нужна́ вода́.
+M | Good evening. Do you have a reservation? | Say no, and ask for a table for two. | Buenas noches. ¿Tiene reserva? | No. ¿Tiene una mesa para dos? | Bonsoir. Vous avez une réservation ? | Non. Avez-vous une table pour deux ? | До́брый ве́чер. У вас зака́зан сто́лик? | Нет. У вас есть сто́лик на двои́х?
+M | Yes, by the window. What would you like to drink? | Ask for water without ice. | Sí, junto a la ventana. ¿Qué desea beber? | Quisiera agua sin hielo, por favor. | Oui, près de la fenêtre. Que voulez-vous boire ? | Je voudrais de l'eau sans glaçons, s'il vous plaît. | Да, у окна́. Что бу́дете пить? | Во́ду без льда, пожа́луйста.
+M | And to eat? We have good fish today. | Ask what they recommend, and say you don't eat meat. | ¿Y para comer? Hoy tenemos buen pescado. | ¿Qué me recomienda? No como carne. | Et pour manger ? Nous avons du bon poisson aujourd'hui. | Que me conseillez-vous ? Je ne mange pas de viande. | А что бу́дете есть? Сего́дня у нас хоро́шая ры́ба. | Что вы посове́туете? Я не ем мя́со.
+M | Then the fish with vegetables. Anything else? | Say that's all, thank you. | Entonces, el pescado con verduras. ¿Algo más? | Eso es todo, gracias. | Alors, le poisson avec des légumes. Autre chose ? | C'est tout, merci. | Тогда́ ры́ба с овоща́ми. Что́-нибудь ещё? | Э́то всё, спаси́бо.
+M | How was everything? | Say very good. Ask for the bill, and if you can pay by card. | ¿Qué tal todo? | Muy bien. La cuenta, por favor. ¿Puedo pagar con tarjeta? | Ça a été ? | Très bien. L'addition, s'il vous plaît. Je peux payer par carte ? | Всё понра́вилось? | Да, о́чень. Счёт, пожа́луйста. Мо́жно заплати́ть ка́ртой?
+T | Mark goes into a small café. | Marcos entra en un café pequeño. | Marc entre dans un petit café. | Марк захо́дит в ма́ленькое кафе́.
+T | He wants a hot tea and bread. | Quiere un té caliente y pan. | Il veut un thé chaud et du pain. | Он хо́чет горя́чий чай и хлеб.
+T | The tea is good, but it is expensive. | El té es bueno, pero es caro. | Le thé est bon, mais il est cher. | Чай хоро́ший, но дорого́й.
+T | Mark has a card, but he doesn't have cash. | Marcos tiene tarjeta, pero no tiene efectivo. | Marc a une carte, mais il n'a pas d'espèces. | У Ма́рка есть ка́рта, но нет нали́чных.
+T | A woman at the next table pays for him. | Una mujer de la mesa de al lado paga por él. | Une femme à la table d'à côté paie pour lui. | Же́нщина за сосе́дним столо́м пла́тит за него́.
+T | It is Anna. | Es Ana. | C'est Anne. | Э́то А́нна.
+# 3 | Finding the way | Ask directions, follow them, and move around a city.
+N.es | Estar says where something is: está cerca. Ser says what it is. Ir is irregular: voy, vas, va, vamos, van. A plus el becomes al.
+N.fr | Aller is irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont. À plus le becomes au, and de plus le becomes du. Il y a means there is.
+N.ru | Russian splits going: идти́ on foot, е́хать by vehicle. Where you are takes the prepositional (в го́роде). Where you are heading takes the accusative (в го́род).
+S | Where is the train station? | ¿Dónde está la estación de tren? | Où est la gare ? | Где вокза́л?
+S | Is it far from here? | ¿Está lejos de aquí? | C'est loin d'ici ? | Э́то далеко́ отсю́да?
+S | It's very close. | Está muy cerca. | C'est tout près. | Э́то совсе́м бли́зко.
+S | Go straight ahead, then turn left. | Siga todo recto y luego gire a la izquierda. | Allez tout droit, puis tournez à gauche. | Иди́те пря́мо, пото́м поверни́те нале́во.
+S | It's on the right, next to the bank. | Está a la derecha, al lado del banco. | C'est à droite, à côté de la banque. | Э́то спра́ва, ря́дом с ба́нком.
+S | I'm looking for this address. | Busco esta dirección. | Je cherche cette adresse. | Я ищу́ э́тот а́дрес.
+S | I'm going to the city centre. | Voy al centro. | Je vais au centre-ville. | Я е́ду в центр.
+S | Which bus goes to the airport? | ¿Qué autobús va al aeropuerto? | Quel bus va à l'aéroport ? | Како́й авто́бус идёт в аэропо́рт?
+S | One ticket, please. | Un billete, por favor. | Un billet, s'il vous plaît. | Оди́н биле́т, пожа́луйста.
+S | I'm lost. | Estoy perdido. | Je suis perdu. | Я заблуди́лся.
+S | Is there a pharmacy near here? | ¿Hay una farmacia cerca de aquí? | Il y a une pharmacie près d'ici ? | Здесь есть апте́ка побли́зости?
+S | Stop here, please. | Pare aquí, por favor. | Arrêtez-vous ici, s'il vous plaît. | Останови́те здесь, пожа́луйста.
+W | street | la calle | la rue | у́лица
+W | house | la casa | la maison | дом
+W | car | el coche | la voiture | маши́на
+W | train | el tren | le train | по́езд
+W | bus | el autobús | le bus | авто́бус
+W | underground, metro | el metro | le métro | метро́
+W | airport | el aeropuerto | l'aéroport | аэропо́рт
+W | bridge | el puente | le pont | мост
+W | square | la plaza | la place | пло́щадь
+W | river | el río | la rivière | река́
+W | map | el mapa | la carte | ка́рта
+W | entrance | la entrada | l'entrée | вход
+W | exit | la salida | la sortie | вы́ход
+W | here | aquí | ici | здесь
+W | there | allí | là-bas | там
+W | near | cerca | près | бли́зко
+W | far | lejos | loin | далеко́
+W | to go | ir | aller | идти́
+W | to look for | buscar | chercher | иска́ть
+W | to find | encontrar | trouver | найти́
+D.es | Voy al centro. | nosotros | Vamos al centro.
+D.es | Voy al centro. | ellos | Van al centro.
+D.es | Voy al centro. | la estación | Voy a la estación.
+D.es | Voy al centro. | el aeropuerto | Voy al aeropuerto.
+D.es | El banco está cerca. | los bancos | Los bancos están cerca.
+D.es | El banco está cerca. | lejos | El banco está lejos.
+D.es | Hay un banco aquí. | make it a question | ¿Hay un banco aquí?
+D.es | Estoy en el hotel. | ella | Está en el hotel.
+D.fr | Je vais au centre. | nous | Nous allons au centre.
+D.fr | Je vais au centre. | ils | Ils vont au centre.
+D.fr | Je vais au centre. | la gare | Je vais à la gare.
+D.fr | Je vais au centre. | l'hôtel | Je vais à l'hôtel.
+D.fr | Il y a une banque ici. | make it negative | Il n'y a pas de banque ici.
+D.fr | C'est à côté de la banque. | le café | C'est à côté du café.
+D.fr | La gare est loin. | près d'ici | La gare est près d'ici.
+D.fr | Je suis à l'hôtel. | nous | Nous sommes à l'hôtel.
+D.ru | Я иду́ в банк. | мы | Мы идём в банк.
+D.ru | Я иду́ в банк. | они́ | Они́ иду́т в банк.
+D.ru | Я иду́ в банк. | апте́ка | Я иду́ в апте́ку.
+D.ru | Я е́ду в центр. | он | Он е́дет в центр.
+D.ru | Я е́ду в центр. | вы, as a question | Вы е́дете в центр?
+D.ru | Я иду́ в го́род. | say you are already there | Я в го́роде.
+D.ru | Я иду́ в рестора́н. | say you are already there | Я в рестора́не.
+D.ru | Банк ря́дом. | ask if there is one nearby | Здесь есть банк ря́дом?
+M | Are you looking for something? | Say you are lost and looking for this address. | ¿Busca algo? | Sí, estoy perdido. Busco esta dirección. | Vous cherchez quelque chose ? | Oui, je suis perdu. Je cherche cette adresse. | Вы что́-то и́щете? | Да, я заблуди́лся. Я ищу́ э́тот а́дрес.
+M | Ah, I know that street. It's near the river. | Ask if it is far from here. | Ah, conozco esa calle. Está cerca del río. | ¿Está lejos de aquí? | Ah, je connais cette rue. C'est près de la rivière. | C'est loin d'ici ? | А, я зна́ю э́ту у́лицу. Она́ у реки́. | Э́то далеко́ отсю́да?
+M | Ten minutes on foot. Go straight, then turn left after the bridge. | Repeat it back: straight, then left after the bridge. | Diez minutos a pie. Siga recto y gire a la izquierda después del puente. | Todo recto y luego a la izquierda después del puente. | Dix minutes à pied. Allez tout droit, puis tournez à gauche après le pont. | Tout droit, puis à gauche après le pont. | Де́сять мину́т пешко́м. Иди́те пря́мо и поверни́те нале́во по́сле моста́. | Пря́мо, пото́м нале́во по́сле моста́.
+M | Exactly. Or you can take the bus. | Ask which bus goes there. | Exacto. O puede tomar el autobús. | ¿Qué autobús va allí? | Exactement. Ou vous pouvez prendre le bus. | Quel bus va là-bas ? | То́чно. И́ли мо́жно пое́хать на авто́бусе. | Како́й авто́бус идёт туда́?
+M | Number seven. The stop is right there. | Thank them and say goodbye. | El número siete. La parada está ahí mismo. | Muchas gracias. Adiós. | Le numéro sept. L'arrêt est juste là. | Merci beaucoup. Au revoir. | Седьмо́й. Остано́вка вон там. | Большо́е спаси́бо. До свида́ния.
+T | Anna is waiting near the old bridge. | Ana espera cerca del puente viejo. | Anne attend près du vieux pont. | А́нна ждёт у ста́рого моста́.
+T | Mark takes the metro, but he gets off too early. | Marcos toma el metro, pero baja demasiado pronto. | Marc prend le métro, mais il descend trop tôt. | Марк е́дет на метро́, но выхо́дит сли́шком ра́но.
+T | He doesn't know this street. | No conoce esta calle. | Il ne connaît pas cette rue. | Он не зна́ет э́ту у́лицу.
+T | He asks a man where the river is. | Le pregunta a un hombre dónde está el río. | Il demande à un homme où est la rivière. | Он спра́шивает мужчи́ну, где река́.
+T | It's not far: straight ahead and to the right. | No está lejos: todo recto y a la derecha. | Ce n'est pas loin : tout droit et à droite. | Э́то недалеко́: пря́мо и напра́во.
+T | Anna sees him and smiles. | Ana lo ve y sonríe. | Anne le voit et sourit. | А́нна ви́дит его́ и улыба́ется.

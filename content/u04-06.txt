@@ -1,0 +1,213 @@
+# 4 | Times and numbers | Set a time, change it, and get numbers right the first time.
+N.es | Time uses ser: es la una, son las dos. Days take el for on: el lunes. At a time is a las: a las ocho.
+N.fr | Time uses il est: il est huit heures. Days need no word for on: lundi. Seventy is sixty-ten, eighty is four-twenties, ninety is four-twenty-ten.
+N.ru | Numbers change the noun: оди́н час, два часа́, пять часо́в. On a day takes в and the accusative: в сре́ду. At a time is also в: в во́семь.
+S | What time is it? | ¿Qué hora es? | Quelle heure est-il ? | Кото́рый час?
+S | It's half past eight. | Son las ocho y media. | Il est huit heures et demie. | Сейча́с полови́на девя́того.
+S | What time shall we meet? | ¿A qué hora nos vemos? | On se retrouve à quelle heure ? | Во ско́лько встреча́емся?
+S | Let's meet at seven. | Nos vemos a las siete. | On se retrouve à sept heures. | Встре́тимся в семь.
+S | I'm free on Wednesday. | Estoy libre el miércoles. | Je suis libre mercredi. | Я свобо́ден в сре́ду.
+S | I can't on Friday. | El viernes no puedo. | Je ne peux pas vendredi. | Я не могу́ в пя́тницу.
+S | I'll be ten minutes late. | Llegaré diez minutos tarde. | J'aurai dix minutes de retard. | Я опозда́ю на де́сять мину́т.
+S | When does it open? | ¿A qué hora abre? | Ça ouvre à quelle heure ? | Когда́ открыва́ется?
+S | The train leaves in twenty minutes. | El tren sale en veinte minutos. | Le train part dans vingt minutes. | По́езд отправля́ется че́рез два́дцать мину́т.
+S | What's your phone number? | ¿Cuál es su número de teléfono? | Quel est votre numéro de téléphone ? | Како́й у вас но́мер телефо́на?
+S | Let's do it another day. | Mejor otro día. | Plutôt un autre jour. | Дава́йте в друго́й день.
+S | Agreed. | De acuerdo. | D'accord. | Договори́лись.
+W | one | uno | un | оди́н
+W | two | dos | deux | два
+W | three | tres | trois | три
+W | four | cuatro | quatre | четы́ре
+W | five | cinco | cinq | пять
+W | ten | diez | dix | де́сять
+W | hundred | cien | cent | сто
+W | day | el día | le jour | день
+W | week | la semana | la semaine | неде́ля
+W | month | el mes | le mois | ме́сяц
+W | year | el año | l'année | год
+W | today | hoy | aujourd'hui | сего́дня
+W | tomorrow | mañana | demain | за́втра
+W | now | ahora | maintenant | сейча́с
+W | later | más tarde | plus tard | по́зже
+W | always | siempre | toujours | всегда́
+W | never | nunca | jamais | никогда́
+W | morning | la mañana | le matin | у́тро
+W | evening | la tarde | le soir | ве́чер
+W | night | la noche | la nuit | ночь
+D.es | Son las dos. | one o'clock | Es la una.
+D.es | Son las dos. | half past two | Son las dos y media.
+D.es | Estoy libre el lunes. | martes | Estoy libre el martes.
+D.es | Estoy libre el lunes. | nosotros | Estamos libres el lunes.
+D.es | Puedo el jueves. | make it negative | No puedo el jueves.
+D.es | Puedo el jueves. | usted, as a question | ¿Puede usted el jueves?
+D.es | El tren sale a las nueve. | los trenes | Los trenes salen a las nueve.
+D.es | Nos vemos a las siete. | las diez | Nos vemos a las diez.
+D.fr | Il est deux heures. | one o'clock | Il est une heure.
+D.fr | Il est deux heures. | half past two | Il est deux heures et demie.
+D.fr | Je suis libre lundi. | mardi | Je suis libre mardi.
+D.fr | Je suis libre lundi. | nous | Nous sommes libres lundi.
+D.fr | Je peux jeudi. | make it negative | Je ne peux pas jeudi.
+D.fr | Je peux jeudi. | vous, as a question | Vous pouvez jeudi ?
+D.fr | Le train part à neuf heures. | les trains | Les trains partent à neuf heures.
+D.fr | Je peux venir. | nous | Nous pouvons venir.
+D.ru | Я могу́ в четве́рг. | make it negative | Я не могу́ в четве́рг.
+D.ru | Я могу́ в четве́рг. | вы, as a question | Вы мо́жете в четве́рг?
+D.ru | Я могу́ в четве́рг. | пя́тница | Я могу́ в пя́тницу.
+D.ru | оди́н час | два | два часа́
+D.ru | оди́н час | пять | пять часо́в
+D.ru | одна́ мину́та | де́сять | де́сять мину́т
+D.ru | Встре́тимся в семь. | де́вять | Встре́тимся в де́вять.
+D.ru | Я свобо́ден. | она́ | Она́ свобо́дна.
+M | Hello, it's about our meeting. Can you do Friday? | Say you can't on Friday, but you're free on Wednesday. | Hola, es por nuestra reunión. ¿Puede el viernes? | El viernes no puedo, pero estoy libre el miércoles. | Bonjour, c'est pour notre réunion. Vous pouvez vendredi ? | Je ne peux pas vendredi, mais je suis libre mercredi. | Здра́вствуйте, я насчёт на́шей встре́чи. Вы мо́жете в пя́тницу? | Я не могу́ в пя́тницу, но я свобо́ден в сре́ду.
+M | Wednesday is fine. In the morning or in the evening? | Say in the evening, and suggest seven. | El miércoles está bien. ¿Por la mañana o por la tarde? | Por la tarde. ¿Nos vemos a las siete? | Mercredi, c'est bien. Le matin ou le soir ? | Le soir. On se retrouve à sept heures ? | В сре́ду хорошо́. У́тром и́ли ве́чером? | Ве́чером. Встре́тимся в семь?
+M | Seven is a little early for me. Half past eight? | Agree, and ask where. | Las siete es un poco pronto para mí. ¿A las ocho y media? | De acuerdo. ¿Dónde? | Sept heures, c'est un peu tôt pour moi. Huit heures et demie ? | D'accord. Où ? | В семь для меня́ ранова́то. В полови́не девя́того? | Договори́лись. Где?
+M | At the restaurant by the old bridge. It closes at eleven. | Ask for their phone number. | En el restaurante del puente viejo. Cierra a las once. | Bien. ¿Cuál es su número de teléfono? | Au restaurant du vieux pont. Il ferme à onze heures. | Très bien. Quel est votre numéro de téléphone ? | В рестора́не у ста́рого моста́. Он закрыва́ется в оди́ннадцать. | Хорошо́. Како́й у вас но́мер телефо́на?
+M | I'll send it to you now. Don't be late! | Warn them you may be ten minutes late. | Se lo mando ahora. ¡No llegue tarde! | Quizás llegaré diez minutos tarde. | Je vous l'envoie maintenant. Ne soyez pas en retard ! | J'aurai peut-être dix minutes de retard. | Сейча́с отпра́влю. Не опа́здывайте! | Мо́жет быть, я опозда́ю на де́сять мину́т.
+T | The meeting is on Wednesday at half past eight. | La reunión es el miércoles a las ocho y media. | La réunion est mercredi à huit heures et demie. | Встре́ча в сре́ду, в полови́не девя́того.
+T | Mark arrives early, at eight. | Marcos llega temprano, a las ocho. | Marc arrive tôt, à huit heures. | Марк прихо́дит ра́но, в во́семь.
+T | He waits for twenty minutes, then thirty. | Espera veinte minutos, luego treinta. | Il attend vingt minutes, puis trente. | Он ждёт два́дцать мину́т, пото́м три́дцать.
+T | At nine his phone rings. | A las nueve suena su teléfono. | À neuf heures, son téléphone sonne. | В де́вять звони́т его́ телефо́н.
+T | Anna says: not today, tomorrow. | Ana dice: hoy no, mañana. | Anne dit : pas aujourd'hui, demain. | А́нна говори́т: не сего́дня, за́втра.
+T | Mark never asks why. | Marcos nunca pregunta por qué. | Marc ne demande jamais pourquoi. | Марк никогда́ не спра́шивает почему́.
+# 5 | A place to stay | Check in, describe a problem with a room, and get it fixed.
+N.es | No funciona says something doesn't work. Possessives agree with the thing owned: mi maleta, mis maletas. Me falta means I'm missing something.
+N.fr | Ne marche pas says something doesn't work. Possessives agree with the thing owned: mon sac, ma valise, mes bagages. Il manque means something is missing.
+N.ru | Не рабо́тает says something doesn't work. My agrees with the noun: мой но́мер, моя́ су́мка, моё окно́, мои́ ве́щи. Possession also uses у меня́ в но́мере: in my room.
+S | I have a reservation. | Tengo una reserva. | J'ai une réservation. | У меня́ заброни́рован но́мер.
+S | I'm staying for three nights. | Me quedo tres noches. | Je reste trois nuits. | Я остаю́сь на три но́чи.
+S | Here is my passport. | Aquí está mi pasaporte. | Voici mon passeport. | Вот мой па́спорт.
+S | What floor is it on? | ¿En qué piso está? | C'est à quel étage ? | На како́м э́то этаже́?
+S | Is breakfast included? | ¿El desayuno está incluido? | Le petit déjeuner est compris ? | За́втрак включён?
+S | What's the wifi password? | ¿Cuál es la contraseña del wifi? | Quel est le mot de passe du wifi ? | Како́й паро́ль от вайфа́я?
+S | The shower doesn't work. | La ducha no funciona. | La douche ne marche pas. | Душ не рабо́тает.
+S | There is no hot water. | No hay agua caliente. | Il n'y a pas d'eau chaude. | Нет горя́чей воды́.
+S | The room is very noisy. | La habitación es muy ruidosa. | La chambre est très bruyante. | В но́мере о́чень шу́мно.
+S | Can I change rooms? | ¿Puedo cambiar de habitación? | Je peux changer de chambre ? | Мо́жно поменя́ть но́мер?
+S | Can I leave my suitcase here? | ¿Puedo dejar mi maleta aquí? | Je peux laisser ma valise ici ? | Мо́жно оста́вить здесь чемода́н?
+S | I lost my key. | He perdido la llave. | J'ai perdu ma clé. | Я потеря́л ключ.
+W | room | la habitación | la chambre | ко́мната
+W | door | la puerta | la porte | дверь
+W | window | la ventana | la fenêtre | окно́
+W | bed | la cama | le lit | крова́ть
+W | key | la llave | la clé | ключ
+W | bathroom | el baño | la salle de bains | ва́нная
+W | towel | la toalla | la serviette | полоте́нце
+W | light | la luz | la lumière | свет
+W | floor (of a building) | el piso | l'étage | эта́ж
+W | lift, elevator | el ascensor | l'ascenseur | лифт
+W | bag | el bolso | le sac | су́мка
+W | open | abierto | ouvert | откры́тый
+W | closed | cerrado | fermé | закры́тый
+W | new | nuevo | nouveau | но́вый
+W | old | viejo | vieux | ста́рый
+W | clean | limpio | propre | чи́стый
+W | quiet | tranquilo | calme | ти́хий
+W | to open | abrir | ouvrir | откры́ть
+W | to close | cerrar | fermer | закры́ть
+W | to sleep | dormir | dormir | спать
+D.es | La ducha no funciona. | el ascensor | El ascensor no funciona.
+D.es | La ducha no funciona. | las luces | Las luces no funcionan.
+D.es | mi maleta | llaves | mis llaves
+D.es | Aquí está mi llave. | nuestra | Aquí está nuestra llave.
+D.es | La puerta está abierta. | las ventanas | Las ventanas están abiertas.
+D.es | La puerta está abierta. | say the opposite | La puerta está cerrada.
+D.es | Hay agua caliente. | make it negative | No hay agua caliente.
+D.es | Me quedo tres noches. | nosotros | Nos quedamos tres noches.
+D.fr | La douche ne marche pas. | l'ascenseur | L'ascenseur ne marche pas.
+D.fr | La douche ne marche pas. | les lumières | Les lumières ne marchent pas.
+D.fr | ma valise | clés | mes clés
+D.fr | ma valise | sac | mon sac
+D.fr | La porte est ouverte. | les fenêtres | Les fenêtres sont ouvertes.
+D.fr | La porte est ouverte. | say the opposite | La porte est fermée.
+D.fr | Il y a de l'eau chaude. | make it negative | Il n'y a pas d'eau chaude.
+D.fr | Je reste trois nuits. | nous | Nous restons trois nuits.
+D.ru | Душ не рабо́тает. | лифт | Лифт не рабо́тает.
+D.ru | Душ не рабо́тает. | телефо́ны | Телефо́ны не рабо́тают.
+D.ru | мой ключ | су́мка | моя́ су́мка
+D.ru | мой ключ | окно́ | моё окно́
+D.ru | мой ключ | ве́щи | мои́ ве́щи
+D.ru | Дверь откры́та. | окно́ | Окно́ откры́то.
+D.ru | Дверь откры́та. | say the opposite | Дверь закры́та.
+D.ru | Есть горя́чая вода́. | make it negative | Нет горя́чей воды́.
+M | Welcome. Can I help you? | Say you have a reservation for three nights. | Bienvenido. ¿En qué puedo ayudarle? | Tengo una reserva para tres noches. | Bienvenue. Je peux vous aider ? | J'ai une réservation pour trois nuits. | Добро́ пожа́ловать. Чем могу́ помо́чь? | У меня́ заброни́рован но́мер на три но́чи.
+M | Your passport, please. | Hand it over, and ask if breakfast is included. | Su pasaporte, por favor. | Aquí está mi pasaporte. ¿El desayuno está incluido? | Votre passeport, s'il vous plaît. | Voici mon passeport. Le petit déjeuner est compris ? | Ваш па́спорт, пожа́луйста. | Вот мой па́спорт. За́втрак включён?
+M | Yes, from seven to ten. Here is the key: room four hundred and twelve. | Ask what floor it is on. | Sí, de siete a diez. Aquí tiene la llave: habitación cuatrocientos doce. | ¿En qué piso está? | Oui, de sept heures à dix heures. Voici la clé : chambre quatre cent douze. | C'est à quel étage ? | Да, с семи́ до десяти́. Вот ключ: но́мер четы́реста двена́дцать. | На како́м э́то этаже́?
+M | Reception, good evening. Is there a problem? | Say there is no hot water and the room is very noisy. | Recepción, buenas noches. ¿Hay algún problema? | No hay agua caliente y la habitación es muy ruidosa. | Réception, bonsoir. Il y a un problème ? | Il n'y a pas d'eau chaude et la chambre est très bruyante. | Реце́пция, до́брый ве́чер. У вас пробле́ма? | Нет горя́чей воды́, и в но́мере о́чень шу́мно.
+M | I'm very sorry. What can we do for you? | Ask to change rooms. | Lo siento mucho. ¿Qué podemos hacer por usted? | ¿Puedo cambiar de habitación? | Je suis vraiment désolé. Que pouvons-nous faire pour vous ? | Je peux changer de chambre ? | Прости́те, пожа́луйста. Что мы мо́жем для вас сде́лать? | Мо́жно поменя́ть но́мер?
+T | The hotel is old but clean. | El hotel es viejo, pero limpio. | L'hôtel est vieux mais propre. | Гости́ница ста́рая, но чи́стая.
+T | Mark's room is on the fourth floor. | La habitación de Marcos está en el cuarto piso. | La chambre de Marc est au quatrième étage. | Но́мер Ма́рка на четвёртом этаже́.
+T | The lift doesn't work. | El ascensor no funciona. | L'ascenseur ne marche pas. | Лифт не рабо́тает.
+T | The door of his room is open. | La puerta de su habitación está abierta. | La porte de sa chambre est ouverte. | Дверь его́ но́мера откры́та.
+T | His suitcase is on the bed, but his computer isn't there. | Su maleta está en la cama, pero su ordenador no está. | Sa valise est sur le lit, mais son ordinateur n'est pas là. | Его́ чемода́н на крова́ти, но компью́тера там нет.
+T | On the table there is a letter without a name. | En la mesa hay una carta sin nombre. | Sur la table, il y a une lettre sans nom. | На столе́ лежи́т письмо́ без и́мени.
+# 6 | People | Describe someone, talk about family, and notice what others say about themselves.
+N.es | Adjectives agree and usually follow the noun: una mujer alta. People you know take the personal a: conozco a Ana. Saber is to know a fact, conocer to know a person.
+N.fr | Adjectives agree and usually follow the noun, but petit, grand, jeune and vieux come first. Savoir is to know a fact, connaître to know a person.
+N.ru | Adjectives agree with the noun: высо́кий мужчи́на, высо́кая же́нщина. A person who is the object takes the accusative: я зна́ю А́нну. Age uses the dative: мне три́дцать лет.
+S | Do you have family here? | ¿Tiene familia aquí? | Vous avez de la famille ici ? | У вас здесь есть семья́?
+S | I have a brother and two sisters. | Tengo un hermano y dos hermanas. | J'ai un frère et deux sœurs. | У меня́ есть брат и две сестры́.
+S | I'm thirty years old. | Tengo treinta años. | J'ai trente ans. | Мне три́дцать лет.
+S | I'm not married. | No estoy casado. | Je ne suis pas marié. | Я не жена́т.
+S | What does he look like? | ¿Cómo es él? | Il est comment ? | Как он вы́глядит?
+S | He's tall and has short hair. | Es alto y tiene el pelo corto. | Il est grand et il a les cheveux courts. | Он высо́кий, с коро́ткими волоса́ми.
+S | She's wearing a black coat. | Lleva un abrigo negro. | Elle porte un manteau noir. | Она́ в чёрном пальто́.
+S | Do you know that man? | ¿Conoce a ese hombre? | Vous connaissez cet homme ? | Вы зна́ете э́того мужчи́ну?
+S | I know her from work. | La conozco del trabajo. | Je la connais du travail. | Я зна́ю её по рабо́те.
+S | He's very friendly. | Es muy simpático. | Il est très sympathique. | Он о́чень прия́тный челове́к.
+S | We've been friends for a long time. | Somos amigos desde hace mucho tiempo. | Nous sommes amis depuis longtemps. | Мы давно́ дру́жим.
+S | I don't know who that is. | No sé quién es. | Je ne sais pas qui c'est. | Я не зна́ю, кто э́то.
+W | man | el hombre | l'homme | мужчи́на
+W | woman | la mujer | la femme | же́нщина
+W | child | el niño | l'enfant | ребёнок
+W | mother | la madre | la mère | мать
+W | father | el padre | le père | оте́ц
+W | brother | el hermano | le frère | брат
+W | sister | la hermana | la sœur | сестра́
+W | wife | la esposa | l'épouse | жена́
+W | husband | el marido | le mari | муж
+W | name | el nombre | le nom | и́мя
+W | eyes | los ojos | les yeux | глаза́
+W | face | la cara | le visage | лицо́
+W | hand | la mano | la main | рука́
+W | young | joven | jeune | молодо́й
+W | tall | alto | grand | высо́кий
+W | black | negro | noir | чёрный
+W | white | blanco | blanc | бе́лый
+W | red | rojo | rouge | кра́сный
+W | to know (a fact) | saber | savoir | знать
+W | to see | ver | voir | ви́деть
+D.es | un hombre alto | una mujer | una mujer alta
+D.es | un hombre alto | dos hombres | dos hombres altos
+D.es | Conozco a Ana. | make it negative | No conozco a Ana.
+D.es | Conozco a Ana. | replace Ana with her | La conozco.
+D.es | Conozco a Pablo. | replace Pablo with him | Lo conozco.
+D.es | Tengo treinta años. | ella | Ella tiene treinta años.
+D.es | Sé quién es. | make it negative | No sé quién es.
+D.es | Mi hermano es simpático. | mis hermanas | Mis hermanas son simpáticas.
+D.fr | un grand homme | une femme | une grande femme
+D.fr | un manteau noir | une voiture | une voiture noire
+D.fr | Je connais Anne. | make it negative | Je ne connais pas Anne.
+D.fr | Je connais Anne. | replace Anne with her | Je la connais.
+D.fr | Je connais Paul. | replace Paul with him | Je le connais.
+D.fr | J'ai trente ans. | elle | Elle a trente ans.
+D.fr | Je sais qui c'est. | make it negative | Je ne sais pas qui c'est.
+D.fr | Mon frère est sympathique. | mes sœurs | Mes sœurs sont sympathiques.
+D.ru | высо́кий мужчи́на | же́нщина | высо́кая же́нщина
+D.ru | чёрный чемода́н | су́мка | чёрная су́мка
+D.ru | Я зна́ю А́нну. | make it negative | Я не зна́ю А́нну.
+D.ru | Я зна́ю А́нну. | replace А́нна with her | Я зна́ю её.
+D.ru | Я зна́ю Ма́рка. | replace Марк with him | Я зна́ю его́.
+D.ru | Мне три́дцать лет. | она́ | Ей три́дцать лет.
+D.ru | Мне три́дцать лет. | он | Ему́ три́дцать лет.
+D.ru | Э́то мой брат. | сестра́ | Э́то моя́ сестра́.
+M | Do you see that man by the door? Do you know him? | Say you don't know who that is, and ask what he does here. | ¿Ve a ese hombre junto a la puerta? ¿Lo conoce? | No sé quién es. ¿Qué hace aquí? | Vous voyez cet homme près de la porte ? Vous le connaissez ? | Je ne sais pas qui c'est. Que fait-il ici ? | Ви́дите того́ мужчи́ну у две́ри? Вы его́ зна́ете? | Я не зна́ю, кто э́то. Что он здесь де́лает?
+M | That's Victor. He works with my sister. | Ask if they have family here. | Es Víctor. Trabaja con mi hermana. | ¿Tiene familia aquí? | C'est Victor. Il travaille avec ma sœur. | Vous avez de la famille ici ? | Э́то Ви́ктор. Он рабо́тает с мое́й сестро́й. | У вас здесь есть семья́?
+M | Yes, my sister and my parents. And you? | Say you have a brother and two sisters, in the United States. | Sí, mi hermana y mis padres. ¿Y usted? | Tengo un hermano y dos hermanas, en Estados Unidos. | Oui, ma sœur et mes parents. Et vous ? | J'ai un frère et deux sœurs, aux États-Unis. | Да, сестра́ и роди́тели. А у вас? | У меня́ брат и две сестры́, в США.
+M | A big family! Are you married? | Say you are not married. | ¡Una familia grande! ¿Está casado? | No, no estoy casado. | Une grande famille ! Vous êtes marié ? | Non, je ne suis pas marié. | Больша́я семья́! Вы жена́ты? | Нет, я не жена́т.
+M | My sister is coming now. She's the one in the black coat. | Say she looks very friendly, and that you'd like to meet her. | Ahora viene mi hermana. Es la del abrigo negro. | Parece muy simpática. Me gustaría conocerla. | Ma sœur arrive. C'est celle au manteau noir. | Elle a l'air très sympathique. J'aimerais la rencontrer. | А вот и моя́ сестра́. Она́ в чёрном пальто́. | Она́ ка́жется о́чень прия́тной. Я хоте́л бы с ней познако́миться.
+T | Anna has an old photo. | Ana tiene una foto vieja. | Anne a une vieille photo. | У А́нны есть ста́рая фотогра́фия.
+T | In the photo there are two men and a child. | En la foto hay dos hombres y un niño. | Sur la photo, il y a deux hommes et un enfant. | На фотогра́фии дво́е мужчи́н и ребёнок.
+T | The tall man is her father. | El hombre alto es su padre. | Le grand homme est son père. | Высо́кий мужчи́на — её оте́ц.
+T | She doesn't know the other man. | No conoce al otro hombre. | Elle ne connaît pas l'autre homme. | Друго́го мужчи́ну она́ не зна́ет.
+T | He has dark eyes and a white coat. | Tiene los ojos oscuros y un abrigo blanco. | Il a les yeux sombres et un manteau blanc. | У него́ тёмные глаза́ и бе́лое пальто́.
+T | Mark looks at the photo and says nothing. | Marcos mira la foto y no dice nada. | Marc regarde la photo et ne dit rien. | Марк смо́трит на фотогра́фию и ничего́ не говори́т.

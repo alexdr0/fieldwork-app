@@ -1,0 +1,461 @@
+{
+ "es": [
+  {
+   "id": "r",
+   "name": "r and rr",
+   "tip": "One tap of the tongue for r. Several for rr.",
+   "pairs": [
+    [
+     "pero",
+     "perro"
+    ],
+    [
+     "caro",
+     "carro"
+    ],
+    [
+     "coro",
+     "corro"
+    ],
+    [
+     "cero",
+     "cerro"
+    ],
+    [
+     "ahora",
+     "ahorra"
+    ],
+    [
+     "moral",
+     "morral"
+    ]
+   ]
+  },
+  {
+   "id": "rd",
+   "name": "r and d",
+   "tip": "Spanish d between vowels is soft, close to the th in this. Spanish r is a tap, close to the tt in American butter.",
+   "pairs": [
+    [
+     "cara",
+     "cada"
+    ],
+    [
+     "moro",
+     "modo"
+    ],
+    [
+     "mira",
+     "mida"
+    ],
+    [
+     "toro",
+     "todo"
+    ],
+    [
+     "lira",
+     "lida"
+    ],
+    [
+     "muro",
+     "mudo"
+    ]
+   ]
+  },
+  {
+   "id": "stress",
+   "name": "stress at the end",
+   "tip": "Stress alone separates I speak from he spoke.",
+   "pairs": [
+    [
+     "hablo",
+     "habló"
+    ],
+    [
+     "canto",
+     "cantó"
+    ],
+    [
+     "trabajo",
+     "trabajó"
+    ],
+    [
+     "llamo",
+     "llamó"
+    ],
+    [
+     "compro",
+     "compró"
+    ],
+    [
+     "espero",
+     "esperó"
+    ]
+   ]
+  },
+  {
+   "id": "n",
+   "name": "n and ñ",
+   "tip": "For ñ, press the middle of your tongue to the roof of your mouth, as in canyon.",
+   "pairs": [
+    [
+     "cana",
+     "caña"
+    ],
+    [
+     "una",
+     "uña"
+    ],
+    [
+     "mono",
+     "moño"
+    ],
+    [
+     "sonar",
+     "soñar"
+    ],
+    [
+     "pena",
+     "peña"
+    ],
+    [
+     "cuna",
+     "cuña"
+    ]
+   ]
+  },
+  {
+   "id": "ei",
+   "name": "e and ei",
+   "tip": "Keep the Spanish e pure. English speakers tend to add a glide.",
+   "pairs": [
+    [
+     "pena",
+     "peina"
+    ],
+    [
+     "reno",
+     "reino"
+    ],
+    [
+     "vente",
+     "veinte"
+    ],
+    [
+     "le",
+     "ley"
+    ],
+    [
+     "ves",
+     "veis"
+    ]
+   ]
+  }
+ ],
+ "fr": [
+  {
+   "id": "u",
+   "name": "ou and u",
+   "tip": "Say ee, hold your tongue still, and round your lips: that is u.",
+   "pairs": [
+    [
+     "tout",
+     "tu"
+    ],
+    [
+     "vous",
+     "vu"
+    ],
+    [
+     "roue",
+     "rue"
+    ],
+    [
+     "dessous",
+     "dessus"
+    ],
+    [
+     "pour",
+     "pur"
+    ],
+    [
+     "sourd",
+     "sûr"
+    ]
+   ]
+  },
+  {
+   "id": "nas",
+   "name": "an and on",
+   "tip": "Both go through the nose. For on, round your lips.",
+   "pairs": [
+    [
+     "vent",
+     "vont"
+    ],
+    [
+     "blanc",
+     "blond"
+    ],
+    [
+     "temps",
+     "ton"
+    ],
+    [
+     "sans",
+     "son"
+    ],
+    [
+     "banc",
+     "bon"
+    ],
+    [
+     "lent",
+     "long"
+    ]
+   ]
+  },
+  {
+   "id": "in",
+   "name": "an and in",
+   "tip": "In is made further forward, with the lips spread.",
+   "pairs": [
+    [
+     "vent",
+     "vin"
+    ],
+    [
+     "banc",
+     "bain"
+    ],
+    [
+     "sang",
+     "saint"
+    ],
+    [
+     "temps",
+     "teint"
+    ],
+    [
+     "rang",
+     "rein"
+    ],
+    [
+     "pend",
+     "pain"
+    ]
+   ]
+  },
+  {
+   "id": "eu",
+   "name": "eu and ou",
+   "tip": "Both are rounded. Eu is made at the front of the mouth, ou at the back.",
+   "pairs": [
+    [
+     "deux",
+     "doux"
+    ],
+    [
+     "feu",
+     "fou"
+    ],
+    [
+     "peu",
+     "pou"
+    ],
+    [
+     "jeu",
+     "joue"
+    ],
+    [
+     "ceux",
+     "sous"
+    ],
+    [
+     "queue",
+     "cou"
+    ]
+   ]
+  },
+  {
+   "id": "sz",
+   "name": "s and z",
+   "tip": "One s between vowels is z. Two are s.",
+   "pairs": [
+    [
+     "poisson",
+     "poison"
+    ],
+    [
+     "dessert",
+     "désert"
+    ],
+    [
+     "coussin",
+     "cousin"
+    ],
+    [
+     "ils sont",
+     "ils ont"
+    ],
+    [
+     "casse",
+     "case"
+    ],
+    [
+     "douce",
+     "douze"
+    ]
+   ]
+  }
+ ],
+ "ru": [
+  {
+   "id": "y",
+   "name": "и and ы",
+   "tip": "For ы, say ee and pull your tongue back without rounding your lips.",
+   "pairs": [
+    [
+     "бить",
+     "быть"
+    ],
+    [
+     "мило",
+     "мыло"
+    ],
+    [
+     "вить",
+     "выть"
+    ],
+    [
+     "бил",
+     "был"
+    ],
+    [
+     "пил",
+     "пыл"
+    ],
+    [
+     "тик",
+     "тык"
+    ]
+   ]
+  },
+  {
+   "id": "soft",
+   "name": "hard and soft endings",
+   "tip": "The soft sign lifts the middle of the tongue, as if a tiny y followed.",
+   "pairs": [
+    [
+     "мат",
+     "мать"
+    ],
+    [
+     "брат",
+     "брать"
+    ],
+    [
+     "угол",
+     "уголь"
+    ],
+    [
+     "был",
+     "быль"
+    ],
+    [
+     "стал",
+     "сталь"
+    ],
+    [
+     "вес",
+     "весь"
+    ]
+   ]
+  },
+  {
+   "id": "softc",
+   "name": "hard and soft before a vowel",
+   "tip": "Listen for the small y-glide after the soft consonant.",
+   "pairs": [
+    [
+     "мал",
+     "мял"
+    ],
+    [
+     "лук",
+     "люк"
+    ],
+    [
+     "рад",
+     "ряд"
+    ],
+    [
+     "нос",
+     "нёс"
+    ],
+    [
+     "вол",
+     "вёл"
+    ],
+    [
+     "мол",
+     "мёл"
+    ]
+   ]
+  },
+  {
+   "id": "sh",
+   "name": "ш and щ",
+   "tip": "ш is low and dark. щ is long and bright, like fresh sheets.",
+   "pairs": [
+    [
+     "прошу",
+     "прощу"
+    ],
+    [
+     "пишу",
+     "пищу"
+    ],
+    [
+     "чаша",
+     "чаща"
+    ],
+    [
+     "шит",
+     "щит"
+    ]
+   ]
+  },
+  {
+   "id": "vz",
+   "name": "voiced and voiceless",
+   "tip": "Rest a hand on your throat. It buzzes for the voiced one.",
+   "pairs": [
+    [
+     "том",
+     "дом"
+    ],
+    [
+     "пить",
+     "бить"
+    ],
+    [
+     "кость",
+     "гость"
+    ],
+    [
+     "шар",
+     "жар"
+    ],
+    [
+     "фон",
+     "вон"
+    ],
+    [
+     "пар",
+     "бар"
+    ]
+   ]
+  }
+ ]
+}
