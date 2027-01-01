@@ -1,5 +1,6 @@
 /* Walks every station in every language in a real browser, then checks offline use. Needs a running `npm run preview`. */
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 const URL_ = process.env.URL ?? 'http://127.0.0.1:4173', SHOTS = process.env.SHOTS
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] })
@@ -72,7 +73,7 @@ async function offline() {
   const p = await page(M); await enter(p, 'Spanish'); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForTimeout(800)
   await begin(p); await p.waitForTimeout(1200)
   await p.context().setOffline(true); await p.reload(); await p.getByRole('button', { name: /Next lesson/ }).waitFor()
-  const src = await p.evaluate(async () => { const c = await caches.open('audio-v1'); const k = (await c.keys())[0]?.url; if (!k) return null; const r = await fetch(k, { headers: { range: 'bytes=0-1' } }); return [r.status, r.headers.get('content-range'), (await r.arrayBuffer()).byteLength] })
+  const src = await p.evaluate(async () => { const c = await caches.open('audio-v2'); const k = (await c.keys())[0]?.url; if (!k) return null; const r = await fetch(k, { headers: { range: 'bytes=0-1' } }); return [r.status, r.headers.get('content-range'), (await r.arrayBuffer()).byteLength] })
   assert(src, 'audio cached'); assert.equal(src[0], 206); assert.equal(src[2], 2)
   console.log('offline ok', src[1]); await p.context().close()
 }
@@ -102,6 +103,27 @@ async function kinds() {
   for (const k of ['letter', 'drill', 'turn', 'line', 'talk', 'match']) assert(all.has(k), `no ${k} exercise`)
   console.log('kinds ok', [...all].join(' '))
 }
+/** With clips that never end, the sound must always belong to the question on screen. */
+async function sound() {
+  const dir = 'public/audio2/es/', one = readFileSync(dir + readdirSync(dir)[0])
+  await Promise.all([['Spanish', 2], ['Russian', 1]].map(async ([lang, n]) => {
+    const p = await page({ ...M, serviceWorkers: 'block' }); p.setDefaultTimeout(6000); await p.clock.install(); await p.route('**/audio2/**', r => r.fulfill({ contentType: 'audio/mpeg', body: one }))
+    await p.addInitScript(() => { window.__now = null; window.__n = 0; HTMLMediaElement.prototype.play = function () { window.__now = this.src; window.__n++; return new Promise(() => {}) }; HTMLMediaElement.prototype.pause = function () { window.__now = null } })
+    await p.reload(); await enter(p, lang)
+    await p.evaluate(([k, n]) => { const d = JSON.parse(localStorage['fieldwork.v1']); d.by[k].lesson = n; d.by[k].unit = 2; localStorage['fieldwork.v1'] = JSON.stringify(d) }, [lang.slice(0, 2) === 'Sp' ? 'es' : 'ru', n]); await p.reload()
+    await begin(p); const name = t => p.evaluate(t => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) h = Math.imul(h ^ b, 0x01000193) >>> 0; return h.toString(16).padStart(8, '0') }, t)
+    const bare = l => l.evaluate(e => { const c = e.querySelector('[lang]').cloneNode(true); c.querySelectorAll('.st').forEach(x => { x.textContent += '\u0301' }); return c.textContent })
+    let meets = 0, answers = 0; const kinds = new Set()
+    for (let i = 0; i < 150; i++) {
+      await p.clock.runFor(300); const kind = await p.locator('main.ex').getAttribute('data-kind'), now = await p.evaluate(() => window.__now), fb = await p.locator('.feedback .line').count()
+      if (!await p.locator('.feedback').count() && ['choose', 'build', 'say', 'match', 'note', 'talk'].includes(kind)) assert.equal(now, null, `${kind} opened with ${now} still playing`)
+      kinds.add(kind); if (kind === 'meet') { assert(now.includes(await name(await bare(p.locator('.bubble .t')))), `meet plays ${now}`); meets++ }
+      if (fb && ['choose', 'build', 'say', 'hear', 'dictate', 'drill'].includes(kind) && await p.locator('.feedback .line > .t').count()) { assert(now?.includes(await name(await bare(p.locator('.feedback .line > .t')))), `${kind} answer plays ${now}`); answers++ }
+      await step(p, ms => p.clock.runFor(ms))
+    }
+    assert(meets > 3 && answers > 5, `${lang} ${meets} ${answers} ${[...kinds]}`); console.log('sound ok', lang, meets, answers, [...kinds].join(' ')); await p.context().close()
+  }))
+}
 async function quiz() {
   const p = await page(M); p.setDefaultTimeout(6000); await p.locator('.choices button', { hasText: 'Russian' }).click(); await p.locator('.choices button', { hasText: 'Some' }).click()
   if (SHOTS) await p.screenshot({ animations: 'disabled', path: `${SHOTS}/quiz.png` })
@@ -121,7 +143,7 @@ async function ai() {
   await p.getByLabel('Language').selectOption('ru'); assert(await p.getByRole('radio', { name: /Browser/ }).isDisabled())
   console.log('ai ok'); await c.close()
 }
-const all = { whole, kinds, ai, quiz, typed, offline, Spanish: () => walk('Spanish'), French: () => walk('French'), Russian: () => walk('Russian') }, only = process.argv.slice(2)
+const all = { whole, kinds, sound, ai, quiz, typed, offline, Spanish: () => walk('Spanish'), French: () => walk('French'), Russian: () => walk('Russian') }, only = process.argv.slice(2)
 const r = await Promise.allSettled(Object.entries(all).filter(([k]) => !only.length || only.includes(k)).map(([, f]) => f()))
 await b.close()
 for (const x of r) if (x.status === 'rejected') errs.push(x.reason.message.slice(0, 600))

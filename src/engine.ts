@@ -1,4 +1,4 @@
-import { ALPHABET, bare, contrasts, course, earVoices, type Contrast, type Drill, type Item, type Lang, type Letter, type Line, type Turn } from './course'
+import { ALPHABET, bare, contrasts, course, earVoice, type Contrast, type Drill, type Item, type Lang, type Letter, type Line, type Turn } from './course'
 import { lesson, MINUTES } from './lessons'
 import { due, get, items, lettersLeft, unseen, type Challenge, type Station } from './store'
 
@@ -99,7 +99,8 @@ export function next(f: Flow, t: number): Ex | null {
     let r = f.rnd() * w.reduce((a, b) => a + b, 0), k = 0
     while (k < all.length - 1 && (r -= w[k]) > 0) k++
     f.lastEar = f.count
-    return { ...base('ear'), voice: Math.floor(f.rnd() * earVoices[f.l]), kind: 'ear', c: all[k], pair: all[k].pairs[Math.floor(f.rnd() * all[k].pairs.length)], a: f.rnd() < 0.5 ? 0 : 1 }
+    const pair = all[k].pairs[Math.floor(f.rnd() * all[k].pairs.length)], a = f.rnd() < 0.5 ? 0 : 1
+    return { ...base('ear'), voice: earVoice(f.l, pair[a], f.rnd()), kind: 'ear', c: all[k], pair, a }
   }
   const phrase = (k: Track): Ex => {
     const b = base(k.from === 'new' ? 'learn' : 'recall', k.why)

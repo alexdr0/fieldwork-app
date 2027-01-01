@@ -1,5 +1,5 @@
 /* App shell: network first, so a new version arrives on the next open. Hashed files and audio: cache first. */
-const SHELL = 'shell-v1', AUDIO = 'audio-v1'
+const SHELL = 'shell-v1', AUDIO = 'audio-v2'
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL), r = await fetch('/', { cache: 'no-cache' }), html = await r.clone().text()
   await c.put('/', r)
@@ -21,7 +21,7 @@ async function ranged(req, res) {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url)
   if (e.request.method !== 'GET' || u.origin !== location.origin || /^\/(api|auth)\//.test(u.pathname)) return
-  if (u.pathname.startsWith('/audio/')) e.respondWith((async () => {
+  if (u.pathname.startsWith('/audio2/')) e.respondWith((async () => {
     const c = await caches.open(AUDIO), hit = await c.match(u.pathname)
     if (hit) return ranged(e.request, hit)
     const r = await fetch(u.pathname)

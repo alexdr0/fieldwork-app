@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { anyVoice, canListen, play, stop, useListen, useRecorder } from './audio'
 
-import { ALPHABET, LANG, TOPICS, contrasts, course, earVoices, womanSpeaks, type Drill, type Item, type Lang, type Letter } from './course'
+import { ALPHABET, LANG, TOPICS, contrasts, course, earVoice, womanSpeaks, type Drill, type Item, type Lang, type Letter } from './course'
 import { addMiss, due, get, grade, unseen, update, updateLang, useDB, type Mark, type Station } from './store'
 import { answered } from './game'
 import { profile } from './lessons'
@@ -48,7 +48,7 @@ export function Learn({ l, min, left, finish }: P) {
   const group = pool.slice(at, at + 3)
   const i = phase === 'meet' ? group[k] : retry[0]
   useEffect(() => { if (i && phase === 'meet') play(i.t, l, anyVoice()) }, [i, phase])
-  const next = () => { if (k + 1 < group.length) setK(k + 1); else { setRetry(shuffle(group)); setPhase('test') } }
+  const next = () => { stop(); if (k + 1 < group.length) setK(k + 1); else { setRetry(shuffle(group)); setPhase('test') } }
   useKeys(phase === 'meet' && i ? { Enter: next, Space: next, r: () => void play(i.t, l, anyVoice()) } : {})
   if (!i) return <Empty go={() => finish(t.current)}>{t.current.done ? `You met ${t.current.done} new phrases and words.` : 'You have met everything in the course. Bring new material in from a live conversation.'}</Empty>
   if (phase === 'meet') return <div className="stage">
@@ -81,7 +81,8 @@ export function Ear({ l, min, left, finish }: P) {
     let r = Math.random() * w.reduce((a, b) => a + b, 0), k = 0
     while (k < all.length - 1 && (r -= w[k]) > 0) k++
     const c = all[k], pair = c.pairs[Math.floor(Math.random() * c.pairs.length)]
-    return { c, pair, a: Math.random() < 0.5 ? 0 : 1, v: Math.floor(Math.random() * earVoices[l]) }
+    const a = Math.random() < 0.5 ? 0 : 1
+    return { c, pair, a, v: earVoice(l, pair[a], Math.random()) }
   }
   const [q, setQ] = useState(draw), [got, setGot] = useState<number | null>(null), [n, setN] = useState(0)
   useEffect(() => { play(q.pair[q.a], l, q.v) }, [q])
@@ -91,7 +92,7 @@ export function Ear({ l, min, left, finish }: P) {
     updateLang(l, p => { const e = p.ear[q.c.id] ?? { n: 0, ok: 0, last: [] }; p.ear[q.c.id] = { n: e.n + 1, ok: e.ok + +ok, last: [...e.last, +ok].slice(-20) } })
     if (!ok) play(q.pair[q.a], l, q.v)
   }
-  const next = () => { if (left() <= 0 || n + 1 >= Math.max(10, min * 14)) return finish(t.current); setGot(null); setQ(draw()); setN(n + 1) }
+  const next = () => { stop(); if (left() <= 0 || n + 1 >= Math.max(10, min * 14)) return finish(t.current); setGot(null); setQ(draw()); setN(n + 1) }
   useEffect(() => { if (got !== null && got === q.a) { const x = setTimeout(next, 650); return () => clearTimeout(x) } }, [got])
   useKeys({ '1': () => pick(0), '2': () => pick(1), r: () => void play(q.pair[q.a], l, q.v), ...(got !== null && got !== q.a ? { Enter: next, Space: next } : {}) })
   const last = useDB().by[l].ear[q.c.id]?.last ?? []
@@ -248,7 +249,7 @@ export function Letters({ l, left, min, finish }: P) {
   const [q, setQ] = useState(draw), [got, setGot] = useState<Letter | null>(null), [n, setN] = useState(0)
   const all = useDB().by[l].letters, known = ALPHABET.filter(a => (all[a.c] ?? 0) >= 2).length
   useEffect(() => { if (q.isNew && q.a.w) play(q.a.w, l, 0) }, [q])
-  const next = () => { if (left() <= 0 || n + 1 > min * 12 || known >= ALPHABET.length) return finish(t.current); setGot(null); setQ(draw()); setN(n + 1) }
+  const next = () => { stop(); if (left() <= 0 || n + 1 > min * 12 || known >= ALPHABET.length) return finish(t.current); setGot(null); setQ(draw()); setN(n + 1) }
   const meet = () => { updateLang(l, p => { p.letters[q.a.c] = 0 }); next() }
   const pick = (x: Letter) => {
     if (got) return; const ok = x === q.a; setGot(x); answered(ok, true); t.current.done++; if (ok) t.current.ok++

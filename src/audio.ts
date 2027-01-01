@@ -6,6 +6,15 @@ export function key(t: string) {
   for (const b of new TextEncoder().encode(t)) h = Math.imul(h ^ b, 0x01000193) >>> 0
   return h.toString(16).padStart(8, '0')
 }
+/** Raise the number whenever a clip is remade, here, in public/sw.js, vercel.json and scripts/make_audio.py: browsers keep clips for a year. */
+export const clip = (text: string, l: Lang, voice: number) => `/audio2/${l}/${key(text)}-${voice}.mp3`
+/** A man saying "I'm lost" says it differently from a woman in these languages. The course uses the man's form, so the man reads it. */
+const HIS: Record<Lang, RegExp> = {
+  es: /estoy .*(perdido|casado|ocupado|cansado|seguro)(?!\p{L})/iu,
+  fr: /je (me )?suis .*(perdu|désolé|occupé|fatigué|allé|venu|parti|arrivé|sûr)(?!\p{L})/iu,
+  ru: /(?<!\p{L})я .*\p{L}(л|лся|ёл|ден|сен|рен)(?!\p{L})/iu,
+}
+export const reader = (text: string, l: Lang, voice: number) => (voice === 0 && HIS[l].test(text.replace(/\u0301/g, '')) ? 1 : voice)
 let el: HTMLAudioElement | null = null
 let stopCurrent: (() => void) | null = null
 const subs = new Set<(t: string | null) => void>()
@@ -17,6 +26,8 @@ export function stop() { stopCurrent?.(); if ('speechSynthesis' in window) speec
 function fallback(text: string, l: Lang, rate: number) {
   return new Promise<void>(res => {
     if (!('speechSynthesis' in window)) return res()
+    // A voice for another language would read the line wrongly, so silence is better.
+    const have = speechSynthesis.getVoices(); if (have.length && !have.some(v => v.lang.toLowerCase().startsWith(l))) return res()
     const u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ''))
     u.lang = LANG[l].tag; u.rate = rate; u.onend = u.onerror = () => res()
     const t = setTimeout(res, 15000); stopCurrent = () => { clearTimeout(t); res() }
@@ -36,7 +47,7 @@ export async function play(text: string, l: Lang, voice = 0, rate = 1): Promise<
     a.onended = end
     const miss = () => { if (!done) fallback(text, l, rate).then(end) }
     a.onerror = miss
-    a.src = `/audio/${l}/${key(text)}-${voice}.mp3`
+    a.src = clip(text, l, reader(text, l, voice))
     a.playbackRate = rate; a.defaultPlaybackRate = rate
     a.play().catch(e => { if (e?.name === 'NotAllowedError' || e?.name === 'AbortError') end() })
   })

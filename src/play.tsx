@@ -59,7 +59,6 @@ function Say({ want, l, give, res, children, hint, timed, skip }: { want: string
   const go = () => {
     if (res) return
     mic.end(); const given = say ? (useMic ? mic.text : '') : txt
-    void play(want, l, 0)
     if (!given.trim()) return say ? give({ ok: true, checked: false, show: want }) : skip()
     const v = check(given, want, l); give({ ok: v !== 'wrong', checked: true, show: want, given, close: v === 'close', mark: v === 'wrong' ? 'miss' : v === 'close' ? 'hard' : 'good', note: timed ? `${((performance.now() - t0.current) / 1000).toFixed(1)} seconds` : undefined })
   }
@@ -141,6 +140,7 @@ export function Lesson({ l, unit, n, quit, again }: { l: Lang; unit: number; n: 
   }
   /** Books the answer, then shows the next exercise. */
   const book = (r: Result) => {
+    stop() // the last phrase must not run on into the next question
     const took = now.current - from.current; from.current = now.current
     const mark: Mark = r.mark ?? (r.ok ? 'good' : 'miss'), tested = !['meet', 'note', 'talk', 'match'].includes(ex.kind) && !(ex.kind === 'letter' && ex.fresh)
     const was = 'item' in ex && ex.kind !== 'meet' ? flow.met.has(ex.item.id) : true, card = 'item' in ex ? get().by[l].cards[ex.item.id] : undefined
@@ -164,7 +164,8 @@ export function Lesson({ l, unit, n, quit, again }: { l: Lang; unit: number; n: 
   const give = (r: Result) => {
     if (res) return
     if (['meet', 'note'].includes(ex.kind) || (ex.kind === 'letter' && ex.fresh)) { buzz(); return book(r) }
-    if (r.checked) { answered(r.ok, true); buzz(r.ok ? 1 : 2); if (r.show && ex.kind !== 'hear' && ex.kind !== 'dictate') void play(r.show, l, ex.voice) }
+    if (r.show && ex.kind !== 'hear' && ex.kind !== 'dictate') void play(r.show, l, ex.kind === 'turn' ? (womanSpeaks(unit) ? 1 : 0) : ex.voice)
+    if (r.checked) { answered(r.ok, true); buzz(r.ok ? 1 : 2) }
     setRes(r)
     const c = run.combo + 1; if (r.checked && r.ok && c % 5 === 0) setBanner({ n: flow.count, text: `${c} in a row` })
   }

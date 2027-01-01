@@ -159,5 +159,5 @@ function You({ quiz }: { quiz: () => void }) {
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { replace(parse(await f.text())); setMsg('Progress imported.') } catch { setMsg('That file isn’t a Fieldwork export.') } }} />
       {msg && <p role="status">{msg}</p>}</section>
     <section className="measure"><h2>Offline</h2><Offline key={set.lang} l={set.lang} /></section>
-    <section className="measure"><h2>Credits</h2><p>Voices are synthetic, made with Piper from openly published recordings: Sharvard, DaveFX, Ald and OpenSLR 61 for Spanish, SIWIS and UPMC for French, and Irina, Dmitri and Denis for Russian. Word frequencies come from the OpenSubtitles lists by Hermit Dave (CC BY-SA 4.0). Fieldwork is independent and has no connection to the CIA, the State Department or any other agency.</p></section></>
+    <section className="measure"><h2>Credits</h2><p>Voices are synthetic, made with Supertonic 3. Word frequencies come from the OpenSubtitles lists by Hermit Dave (CC BY-SA 4.0). Fieldwork is independent and has no connection to the CIA, the State Department or any other agency.</p></section></>
 }

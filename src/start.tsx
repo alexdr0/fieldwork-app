@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { SignIn } from './account'
-import { play } from './audio'
+import { play, stop } from './audio'
 import { hasCloud, useCloud } from './cloud'
 import { LANG, LANGS, course, type Lang } from './course'
 import { Guide } from './guide'
@@ -13,7 +13,7 @@ export function PlacementQuiz({ l, done, skip }: { l: Lang; done: (unit: number)
   const [z, setZ] = useState(newQuiz), [q, setQ] = useState(() => question(l, newQuiz())), [end, setEnd] = useState(0)
   useEffect(() => { if (q.ear && !end) play(q.ask.t, l, z.n % 4 ? 1 : 0) }, [q, end])
   const pick = (id: string | null) => {
-    const n = answerQuiz(z, id === q.ask.id, q.ask.id)
+    stop(); const n = answerQuiz(z, id === q.ask.id, q.ask.id)
     if (quizOver(n)) return setEnd(placed(n))
     setZ(n); setQ(question(l, n))
   }

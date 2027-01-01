@@ -11,10 +11,10 @@ describe('course', () => {
     const missing: string[] = []
     for (const l of C.LANGS) {
       const t = C.course(l).flatMap(u => [...u.items.map(x => x.t), ...u.story.map(x => x.t), ...u.drills.flatMap(d => [d.base, d.ans]), ...u.mission.flatMap(m => [m.p, m.a])])
-      for (const x of t) for (const v of [0, 1]) if (!existsSync(`public/audio/${l}/${A.key(x)}-${v}.mp3`)) missing.push(`${l} ${x}`)
-      for (const c of C.contrasts(l)) for (const w of c.pairs.flat()) for (let v = 0; v < C.earVoices[l]; v++) if (!existsSync(`public/audio/${l}/${A.key(w)}-${v}.mp3`)) missing.push(`${l} ${w} ${v}`)
+      for (const x of t) for (const v of [0, 1]) if (!existsSync(`public/audio2/${l}/${A.key(x)}-${v}.mp3`)) missing.push(`${l} ${x}`)
+      for (const c of C.contrasts(l)) for (const w of c.pairs.flat()) for (let v = 0; v < C.earVoices[l]; v++) if (!existsSync(`public/audio2/${l}/${A.key(w)}-${v}.mp3`)) missing.push(`${l} ${w} ${v}`)
     }
-    for (const a of C.ALPHABET) if (a.w && !existsSync(`public/audio/ru/${A.key(a.w)}-0.mp3`)) missing.push('letter ' + a.w)
+    for (const a of C.ALPHABET) if (a.w && !existsSync(`public/audio2/ru/${A.key(a.w)}-0.mp3`)) missing.push('letter ' + a.w)
     expect(missing).toEqual([])
   })
   it('has all 33 letters, each shown in its example word', () => {
@@ -153,5 +153,13 @@ describe('two devices', async () => {
     S.updateLang('es', p => { p.unit = 5; p.moved = 10 }); const a = copy(); S.updateLang('es', p => { p.unit = 2; p.moved = 20 }); const b = copy()
     expect(merge(a, b).by.es.unit).toBe(2); expect(merge(b, a).by.es.unit).toBe(2)
     const e = { ...S.empty(), epoch: 99 }; expect(merge(b, S.parse(JSON.stringify(e))).by.es.unit).toBe(1); expect(merge(e, b).by.es.unit).toBe(1)
+  })
+})
+describe('voices', () => {
+  it('has the man read lines worded for a man', () => {
+    expect(A.reader('Sí, estoy perdido. Busco esta dirección.', 'es', 0)).toBe(1); expect(A.reader('Estoy libre el lunes.', 'es', 0)).toBe(0)
+    expect(A.reader('Je suis allé au marché.', 'fr', 0)).toBe(1); expect(A.reader('Je suis libre mardi.', 'fr', 0)).toBe(0)
+    expect(A.reader('Я заблуди́лся.', 'ru', 0)).toBe(1); expect(A.reader('Не зна́ю. Я звони́ла ему́ три ра́за.', 'ru', 0)).toBe(0); expect(A.reader('Я не могу́ в пя́тницу.', 'ru', 0)).toBe(0)
+    expect(A.reader('Я не уве́рен.', 'ru', 0)).toBe(1); expect(A.reader('Я свобо́ден.', 'ru', 0)).toBe(1)
   })
 })

@@ -1,5 +1,6 @@
 import raw from './data/course.json'
 import ears from '../content/ears.json'
+import skip from '../content/ears-skip.json'
 import freqs from './data/freq.json'
 
 export type Lang = 'es' | 'fr' | 'ru'
@@ -35,7 +36,9 @@ export function course(l: Lang): Unit[] {
 }
 export type Contrast = { id: string; name: string; tip: string; pairs: [string, string][] }
 export const contrasts = (l: Lang) => (ears as any)[l] as Contrast[]
-export const earVoices: Record<Lang, number> = { es: 5, fr: 3, ru: 3 }
+export const earVoices: Record<Lang, number> = { es: 5, fr: 5, ru: 5 }
+/** A random ear-training voice, leaving out recordings too close to the other word of the pair. */
+export const earVoice = (l: Lang, w: string, r: number) => { const v = Array.from({ length: earVoices[l] }, (_, i) => i).filter(i => !(skip as any)[l]?.[w]?.includes(i)); return v[Math.floor(r * v.length)] }
 /** Missions where the other person is a woman. The text agrees with this. */
 export const womanSpeaks = (unit: number) => [1, 3, 8, 9, 11].includes(unit)
 

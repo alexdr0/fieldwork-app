@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { LANG, course, contrasts, earVoices, type Lang } from './course'
-import { key } from './audio'
+import { clip } from './audio'
 import { hours, useDB } from './store'
 
 const ua = navigator.userAgent
@@ -21,16 +21,16 @@ export function Offline({ l }: { l: Lang }) {
   const go = async () => {
     const t = new Set<string>()
     for (const u of course(l)) { u.items.forEach(x => t.add(x.t)); u.story.forEach(x => t.add(x.t)); u.drills.forEach(d => { t.add(d.base); t.add(d.ans) }); u.mission.forEach(m => { t.add(m.p); t.add(m.a) }) }
-    const urls = [...t].flatMap(x => [0, 1].map(v => `/audio/${l}/${key(x)}-${v}.mp3`))
-    for (const c of contrasts(l)) for (const w of c.pairs.flat()) for (let v = 0; v < earVoices[l]; v++) urls.push(`/audio/${l}/${key(w)}-${v}.mp3`)
+    const urls = [...t].flatMap(x => [0, 1].map(v => clip(x, l, v)))
+    for (const c of contrasts(l)) for (const w of c.pairs.flat()) for (let v = 0; v < earVoices[l]; v++) urls.push(clip(w, l, v))
     setMsg(''); setN(0); let done = 0, bad = 0
     try {
-      const c = await caches.open('audio-v1'), q = [...new Set(urls)], total = q.length
+      const c = await caches.open('audio-v2'), q = [...new Set(urls)], total = q.length
       await Promise.all(Array.from({ length: 6 }, async () => { for (let u; (u = q.pop());) { try { if (!(await c.match(u))) { const r = await fetch(u); if (r.status !== 200) throw 0; await c.put(u, r) } } catch { bad++ } setN(Math.round(++done / total * 100)) } }))
       setMsg(bad ? `${bad} recordings didn’t download. Try again on a better connection.` : `${LANG[l].name} is ready to use offline.`)
     } catch { setMsg('This browser has no space to store the recordings.') }
     setN(-1)
   }
-  return <><p>Recordings you have heard are kept for offline use. To have all of {LANG[l].name} ready, download it now, about 14 MB.</p>
+  return <><p>Recordings you have heard are kept for offline use. To have all of {LANG[l].name} ready, download it now, about 20 MB.</p>
     <div className="controls"><button className="plain" disabled={n >= 0} onClick={go}>{n >= 0 ? `Downloading, ${n}%` : `Download ${LANG[l].name}`}</button></div>{msg && <p role="status">{msg}</p>}</>
 }

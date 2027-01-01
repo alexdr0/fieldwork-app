@@ -57,10 +57,10 @@ npm run content                                    # checks the text, writes src
 python scripts/make_audio.py MODELS_DIR            # records only the missing clips
 ```
 
-`MODELS_DIR` holds the unpacked `vits-piper-*` folders from the sherpa-onnx releases. Russian is written with stress marks. The voice engine gets some stresses wrong; `FIX` in `make_audio.py` corrects them.
+`MODELS_DIR` holds two unpacked sherpa-onnx releases, named at the top of `make_audio.py`: the voices and a speech recogniser. Every clip is transcribed and scored against its text, and retaken up to six times if it doesn't match. Scores go to `scripts/audio-check.N.tsv`. Russian is written with stress marks, and the voice follows them. Browsers keep clips for a year, so raise the number in `audio2` wherever `src/audio.ts` lists it when you remake a clip that has already shipped.
 
 All colours, key shading and type are at the top of `src/style.css`.
 
 ## Credits
 
-Voices are synthetic, made with [Piper](https://github.com/rhasspy/piper): Sharvard (CC BY 3.0), DaveFX (CC0), Ald (Unlicense), Daniela (CC BY-SA 4.0), SIWIS (CC BY 4.0), UPMC (CC BY-SA 4.0), Denis and Dmitri (CC0), and Irina, whose licence is not stated. Check that one before selling this. Word frequencies come from OpenSubtitles through [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). Scheduling is [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs).
+Voices are synthetic, made with [Supertonic 3](https://github.com/supertone-inc/supertonic) (code MIT, model OpenRAIL-M: read its use terms before selling this). Word frequencies come from OpenSubtitles through [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). Scheduling is [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs).
