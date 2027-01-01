@@ -1,0 +1,215 @@
+# 16 | In the kitchen | Explain a recipe, say how much, and talk about what you can and can't eat.
+N.es | Recipes and general rules use se: se corta la cebolla, se añade sal. Quantities take de: un kilo de patatas, un poco de sal. Primero, luego and al final keep the order clear.
+N.fr | Quantities take de, without an article: un kilo de pommes de terre, un peu de sel. Without a quantity use du, de la or des: du sel, de la farine. D'abord, ensuite and à la fin keep the order clear.
+N.ru | After a quantity comes the genitive: килогра́мм карто́шки, немно́го со́ли. Instructions use the imperative, usually perfective: доба́вьте, наре́жьте. Снача́ла, пото́м and в конце́ keep the order clear.
+S | What are we having for dinner? | ¿Qué cenamos? | Qu'est-ce qu'on mange ce soir ? | Что у нас на у́жин?
+S | First you cut the onion. | Primero se corta la cebolla. | D'abord, on coupe l'oignon. | Снача́ла наре́жьте лук.
+S | Then add a little salt. | Luego se añade un poco de sal. | Ensuite, on ajoute un peu de sel. | Пото́м доба́вьте немно́го со́ли.
+S | Cook it for twenty minutes. | Cocínelo durante veinte minutos. | Faites cuire pendant vingt minutes. | Вари́те два́дцать мину́т.
+S | I need a kilo of potatoes. | Necesito un kilo de patatas. | J'ai besoin d'un kilo de pommes de terre. | Мне ну́жен килогра́мм карто́шки.
+S | It smells delicious. | Huele muy bien. | Ça sent très bon. | О́чень вку́сно па́хнет.
+S | The soup needs more salt. | A la sopa le falta sal. | La soupe manque de sel. | В су́пе не хвата́ет со́ли.
+S | Do you want some more? | ¿Quiere un poco más? | Vous en voulez encore ? | Хоти́те ещё?
+S | I'm full, thank you. | Estoy lleno, gracias. | Je n'ai plus faim, merci. | Я нае́лся, спаси́бо.
+S | My grandmother taught me how to cook it. | Mi abuela me enseñó a prepararlo. | C'est ma grand-mère qui m'a appris à le faire. | Меня́ научи́ла э́то гото́вить ба́бушка.
+S | I've never tasted anything like it. | Nunca he probado nada igual. | Je n'ai jamais rien goûté de pareil. | Я никогда́ не про́бовал ничего́ подо́бного.
+S | Be careful, it's hot. | Cuidado, quema. | Attention, c'est chaud. | Осторо́жно, горячо́.
+W | breakfast | el desayuno | le petit-déjeuner | за́втрак
+W | lunch | la comida | le déjeuner | обе́д
+W | dinner | la cena | le dîner | у́жин
+W | salt | la sal | le sel | соль
+W | sugar | el azúcar | le sucre | са́хар
+W | egg | el huevo | l'œuf | яйцо́
+W | cheese | el queso | le fromage | сыр
+W | chicken | el pollo | le poulet | ку́рица
+W | rice | el arroz | le riz | рис
+W | potato | la patata | la pomme de terre | карто́шка
+W | onion | la cebolla | l'oignon | лук
+W | apple | la manzana | la pomme | я́блоко
+W | wine | el vino | le vin | вино́
+W | butter | la mantequilla | le beurre | ма́сло
+W | grandmother | la abuela | la grand-mère | ба́бушка
+W | sweet | dulce | sucré | сла́дкий
+W | fresh | fresco | frais | све́жий
+W | to cook | cocinar | cuisiner | гото́вить
+W | to cut | cortar | couper | ре́зать
+W | to add | añadir | ajouter | доба́вить
+D.es | Corto la cebolla. | se | Se corta la cebolla.
+D.es | Añado sal. | se | Se añade sal.
+D.es | Cocino los huevos. | se | Se cocinan los huevos.
+D.es | Necesito patatas. | un kilo | Necesito un kilo de patatas.
+D.es | Quiero azúcar. | un poco | Quiero un poco de azúcar.
+D.es | He probado esto. | nunca | Nunca he probado esto.
+D.es | La sopa necesita sal. | a la sopa le falta | A la sopa le falta sal.
+D.es | Mi abuela cocina. | me enseñó a | Mi abuela me enseñó a cocinar.
+D.fr | Je coupe l'oignon. | on | On coupe l'oignon.
+D.fr | J'ajoute du sel. | un peu | J'ajoute un peu de sel.
+D.fr | Je veux du sucre. | un kilo | Je veux un kilo de sucre.
+D.fr | Je voudrais du fromage. | make it negative | Je ne voudrais pas de fromage.
+D.fr | Je veux encore du riz. | use en | J'en veux encore.
+D.fr | J'ai déjà goûté ça. | ne ... jamais | Je n'ai jamais goûté ça.
+D.fr | Il n'y a pas assez de sel dans la soupe. | la soupe manque de | La soupe manque de sel.
+D.fr | Ma grand-mère cuisine. | m'a appris à | Ma grand-mère m'a appris à cuisiner.
+D.ru | Я ре́жу лук. | tell someone to do it | Наре́жьте лук.
+D.ru | Я добавля́ю соль. | tell someone to do it | Доба́вьте соль.
+D.ru | Мне нужна́ карто́шка. | килогра́мм | Мне ну́жен килогра́мм карто́шки.
+D.ru | Доба́вьте са́хар. | немно́го | Доба́вьте немно́го са́хара.
+D.ru | В су́пе есть соль. | не хвата́ет | В су́пе не хвата́ет со́ли.
+D.ru | Я про́бовал э́то. | никогда́ | Я никогда́ э́того не про́бовал.
+D.ru | Ба́бушка гото́вит. | меня́ научи́ла | Ба́бушка научи́ла меня́ гото́вить.
+D.ru | Хоти́те чай? | ещё | Хоти́те ещё ча́ю?
+M | You're early! Dinner isn't ready yet. | Say it smells delicious. | ¡Llega pronto! La cena todavía no está lista. | Huele muy bien. | Vous êtes en avance ! Le dîner n'est pas encore prêt. | Ça sent très bon. | Вы ра́но! У́жин ещё не гото́в. | О́чень вку́сно па́хнет.
+M | You can help me. Taste the soup. What is it missing? | Say it needs more salt. | Puede ayudarme. Pruebe la sopa. ¿Qué le falta? | A la sopa le falta sal. | Vous pouvez m'aider. Goûtez la soupe. Qu'est-ce qui manque ? | La soupe manque de sel. | Мо́жете мне помо́чь. Попро́буйте суп. Чего́ не хвата́ет? | В су́пе не хвата́ет со́ли.
+M | You're right. So, what do you think of my fish? | Say you've never tasted anything like it. | Tiene razón. Bueno, ¿qué le parece mi pescado? | Nunca he probado nada igual. | Vous avez raison. Alors, que pensez-vous de mon poisson ? | Je n'ai jamais rien goûté de pareil. | Вы пра́вы. Ну, как вам моя́ ры́ба? | Я никогда́ не про́бовал ничего́ подо́бного.
+M | Really? It's a very old recipe. Who cooks in your family? | Say your grandmother taught you how to cook it. | ¿De verdad? Es una receta muy antigua. ¿Quién cocina en su familia? | Mi abuela me enseñó a prepararlo. | Vraiment ? C'est une très vieille recette. Qui cuisine dans votre famille ? | C'est ma grand-mère qui m'a appris à le faire. | Пра́вда? Э́то о́чень стари́нный реце́пт. Кто гото́вит в ва́шей семье́? | Меня́ научи́ла э́то гото́вить ба́бушка.
+M | Then you understand! There's still half a fish left. | Say you're full. | ¡Entonces usted lo entiende! Todavía queda medio pescado. | Estoy lleno, gracias. | Alors vous comprenez ! Il reste encore la moitié du poisson. | Je n'ai plus faim, merci. | Тогда́ вы меня́ понима́ете! Оста́лось ещё полры́бы. | Я нае́лся, спаси́бо.
+T | The shop owner sees that Anna is cold and offers her tea. | El dueño de la tienda ve que Ana tiene frío y le ofrece té. | Le patron du magasin voit qu'Anne a froid et lui offre du thé. | Хозя́ин магази́на ви́дит, что А́нне хо́лодно, и предлага́ет ей ча́ю.
+T | While the water boils, he talks about the old man. | Mientras hierve el agua, habla del hombre mayor. | Pendant que l'eau chauffe, il parle du vieil homme. | Пока́ вода́ закипа́ет, он расска́зывает о старике́.
+T | He used to have a restaurant by the port. | Antes tenía un restaurante junto al puerto. | Avant, il avait un restaurant près du port. | Ра́ньше у него́ был рестора́н у по́рта.
+T | Every Sunday Anna's father ate there, always at the same table. | Todos los domingos el padre de Ana comía allí, siempre en la misma mesa. | Tous les dimanches, le père d'Anne y mangeait, toujours à la même table. | Ка́ждое воскресе́нье оте́ц А́нны обе́дал там, всегда́ за одни́м и тем же сто́ликом.
+T | He always ordered food for two, but he ate alone. | Siempre pedía comida para dos, pero comía solo. | Il commandait toujours pour deux, mais il mangeait seul. | Он всегда́ зака́зывал на двои́х, но ел оди́н.
+T | The other plate came back to the kitchen untouched. | El otro plato volvía intacto a la cocina. | L'autre assiette revenait intacte à la cuisine. | Втора́я таре́лка возвраща́лась на ку́хню нетро́нутой.
+
+# 17 | When I was a child | Talk about how things used to be, and the day something changed.
+N.es | The imperfect paints the background: vivía, jugaba, era. The preterite moves the story: un día vi, entonces decidí. Antes + imperfect is used to. Acordarse de is to remember.
+N.fr | The imparfait paints the background: je vivais, je jouais, c'était. The passé composé moves the story: un jour j'ai vu, alors j'ai décidé. Avant + imparfait is used to. Se souvenir de is to remember.
+N.ru | The imperfective past paints the background and habits: я жил, я игра́л. The perfective past moves the story: одна́жды я уви́дел, я реши́л. Ра́ньше + imperfective past is used to.
+S | When I was a child, we lived by the sea. | Cuando era niño, vivíamos junto al mar. | Quand j'étais petit, nous habitions au bord de la mer. | Когда́ я был ма́леньким, мы жи́ли у мо́ря.
+S | I used to play football every day. | Antes jugaba al fútbol todos los días. | Avant, je jouais au football tous les jours. | Ра́ньше я ка́ждый день игра́л в футбо́л.
+S | My parents worked a lot. | Mis padres trabajaban mucho. | Mes parents travaillaient beaucoup. | Мои́ роди́тели мно́го рабо́тали.
+S | At school I didn't like mathematics. | En el colegio no me gustaban las matemáticas. | À l'école, je n'aimais pas les mathématiques. | В шко́ле я не люби́л матема́тику.
+S | One day everything changed. | Un día todo cambió. | Un jour, tout a changé. | Одна́жды всё измени́лось.
+S | We moved when I was ten years old. | Nos mudamos cuando yo tenía diez años. | Nous avons déménagé quand j'avais dix ans. | Мы перее́хали, когда́ мне бы́ло де́сять лет.
+S | I still remember that house. | Todavía me acuerdo de esa casa. | Je me souviens encore de cette maison. | Я до сих пор по́мню э́тот дом.
+S | Were you a good student? | ¿Era buen estudiante? | Vous étiez bon élève ? | Вы хорошо́ учи́лись?
+S | What did you dream of becoming? | ¿Qué soñaba con ser? | Que rêviez-vous de devenir ? | Кем вы мечта́ли стать?
+S | I wanted to be a pilot. | Quería ser piloto. | Je voulais être pilote. | Я хоте́л стать лётчиком.
+S | I miss those times. | Echo de menos aquellos tiempos. | Cette époque me manque. | Я скуча́ю по тем времена́м.
+S | Time flies. | El tiempo vuela. | Le temps passe vite. | Вре́мя лети́т.
+W | school | la escuela | l'école | шко́ла
+W | teacher | el profesor | le professeur | учи́тель
+W | student | el estudiante | l'étudiant | студе́нт
+W | parents | los padres | les parents | роди́тели
+W | grandfather | el abuelo | le grand-père | де́душка
+W | boy | el chico | le garçon | ма́льчик
+W | girl | la chica | la fille | де́вочка
+W | son | el hijo | le fils | сын
+W | daughter | la hija | la fille (de quelqu'un) | дочь
+W | birthday | el cumpleaños | l'anniversaire | день рожде́ния
+W | game | el juego | le jeu | игра́
+W | dog | el perro | le chien | соба́ка
+W | cat | el gato | le chat | ко́шка
+W | memory | el recuerdo | le souvenir | воспомина́ние
+W | happy | feliz | heureux | счастли́вый
+W | sad | triste | triste | гру́стный
+W | to play | jugar | jouer | игра́ть
+W | to grow up | crecer | grandir | расти́
+W | to dream | soñar | rêver | мечта́ть
+W | to learn | aprender | apprendre | учи́ться
+D.es | Vivo junto al mar. | antes | Antes vivía junto al mar.
+D.es | Juego con mi perro. | antes | Antes jugaba con mi perro.
+D.es | Mis padres trabajan mucho. | antes | Antes mis padres trabajaban mucho.
+D.es | No me gusta la escuela. | antes | Antes no me gustaba la escuela.
+D.es | Todo cambia. | un día | Un día todo cambió.
+D.es | Nos mudamos a la ciudad. | cuando yo tenía diez años | Nos mudamos a la ciudad cuando yo tenía diez años.
+D.es | Recuerdo esa casa. | me acuerdo de | Me acuerdo de esa casa.
+D.es | Soy médico. | quería ser | Quería ser médico.
+D.fr | J'habite au bord de la mer. | avant | Avant, j'habitais au bord de la mer.
+D.fr | Je joue avec mon chien. | avant | Avant, je jouais avec mon chien.
+D.fr | Mes parents travaillent beaucoup. | avant | Avant, mes parents travaillaient beaucoup.
+D.fr | Je n'aime pas l'école. | avant | Avant, je n'aimais pas l'école.
+D.fr | Tout change. | un jour | Un jour, tout a changé.
+D.fr | Nous déménageons. | quand j'avais dix ans | Nous avons déménagé quand j'avais dix ans.
+D.fr | Je n'ai pas oublié cette maison. | je me souviens de | Je me souviens de cette maison.
+D.fr | Je suis médecin. | je voulais être | Je voulais être médecin.
+D.ru | Я живу́ у мо́ря. | ра́ньше | Ра́ньше я жил у мо́ря.
+D.ru | Я игра́ю с соба́кой. | ра́ньше | Ра́ньше я игра́л с соба́кой.
+D.ru | Мои́ роди́тели мно́го рабо́тают. | ра́ньше | Ра́ньше мои́ роди́тели мно́го рабо́тали.
+D.ru | Я не люблю́ шко́лу. | ра́ньше | Ра́ньше я не люби́л шко́лу.
+D.ru | Всё меня́ется. | одна́жды | Одна́жды всё измени́лось.
+D.ru | Мы переезжа́ем. | когда́ мне бы́ло де́сять лет | Мы перее́хали, когда́ мне бы́ло де́сять лет.
+D.ru | Я врач. | я хоте́л стать | Я хоте́л стать врачо́м.
+D.ru | Я не забы́л э́тот дом. | до сих пор по́мню | Я до сих пор по́мню э́тот дом.
+M | Is that you in the photo? You haven't changed. Where was it? | Say that when you were a child, you lived by the sea. | ¿Es usted en la foto? No ha cambiado. ¿Dónde fue? | Cuando era niño, vivíamos junto al mar. | C'est vous sur la photo ? Vous n'avez pas changé. C'était où ? | Quand j'étais petit, nous habitions au bord de la mer. | Э́то вы на фотогра́фии? Вы не измени́лись. Где э́то? | Когда́ я был ма́леньким, мы жи́ли у мо́ря.
+M | How wonderful! And what did you do all day? | Say you used to play football every day. | ¡Qué maravilla! ¿Y qué hacía todo el día? | Antes jugaba al fútbol todos los días. | Quelle chance ! Et que faisiez-vous toute la journée ? | Avant, je jouais au football tous les jours. | Как здо́рово! А что вы де́лали це́лыми дня́ми? | Ра́ньше я ка́ждый день игра́л в футбо́л.
+M | I was the serious one: books, mathematics, more books. | Say that at school you didn't like mathematics. | Yo era la seria: libros, matemáticas y más libros. | En el colegio no me gustaban las matemáticas. | Moi, j'étais la sérieuse : des livres, des maths, encore des livres. | À l'école, je n'aimais pas les mathématiques. | А я была́ серьёзной: кни́ги, матема́тика, опя́ть кни́ги. | В шко́ле я не люби́л матема́тику.
+M | Why did you leave such a beautiful place? | Say you moved when you were ten. | ¿Por qué se fueron de un lugar tan bonito? | Nos mudamos cuando yo tenía diez años. | Pourquoi êtes-vous partis d'un si bel endroit ? | Nous avons déménagé quand j'avais dix ans. | Почему́ вы уе́хали из тако́го краси́вого ме́ста? | Мы перее́хали, когда́ мне бы́ло де́сять лет.
+M | And have you ever gone back? | Say you still remember that house. | ¿Y ha vuelto alguna vez? | Todavía me acuerdo de esa casa. | Et vous y êtes déjà retourné ? | Je me souviens encore de cette maison. | А вы когда́-нибудь туда́ возвраща́лись? | Я до сих пор по́мню э́тот дом.
+T | When Anna was little, her father told her the same story every night. | Cuando Ana era pequeña, su padre le contaba la misma historia todas las noches. | Quand Anne était petite, son père lui racontait la même histoire tous les soirs. | Когда́ А́нна была́ ма́ленькой, оте́ц ка́ждый ве́чер расска́зывал ей одну́ и ту же исто́рию.
+T | Two boys grew up in the same street and dreamed of the sea. | Dos chicos crecieron en la misma calle y soñaban con el mar. | Deux garçons ont grandi dans la même rue et rêvaient de la mer. | Два ма́льчика росли́ на одно́й у́лице и мечта́ли о мо́ре.
+T | One became a sailor, and the other learned to keep secrets. | Uno se hizo marinero y el otro aprendió a guardar secretos. | L'un est devenu marin, et l'autre a appris à garder des secrets. | Оди́н стал моряко́м, а друго́й научи́лся храни́ть секре́ты.
+T | One winter the sailor didn't come back. | Un invierno el marinero no volvió. | Un hiver, le marin n'est pas revenu. | Одна́жды зимо́й моря́к не верну́лся.
+T | Anna always asked what had happened to him. | Ana siempre preguntaba qué le había pasado. | Anne demandait toujours ce qui lui était arrivé. | А́нна всегда́ спра́шивала, что с ним случи́лось.
+T | Her father used to turn off the light and say: that's another story. | Su padre apagaba la luz y decía: esa es otra historia. | Son père éteignait la lumière et disait : ça, c'est une autre histoire. | Оте́ц выключа́л свет и говори́л: э́то уже́ друга́я исто́рия.
+
+# 18 | On the road | Missed trains, full hotels and changed plans: explain yourself and find another way.
+N.es | Ir is to go there, venir is to come here. Por is through or because of, para is toward or in order to: pasamos por Madrid, salgo para Madrid. Acabar de + infinitive is to have just done something.
+N.fr | Aller is to go there, venir is to come here, revenir to come back. En is for a country that is feminine, au for a masculine one, à for a city. Venir de + infinitive is to have just done something.
+N.ru | On foot идти́, by vehicle е́хать. One trip now: я е́ду. Regular trips: я е́зжу. Prefixes give direction: прие́хать arrive, уе́хать leave, перее́хать move. То́лько что + past is to have just done something.
+S | I've just missed my train. | Acabo de perder el tren. | Je viens de rater mon train. | Я то́лько что опозда́л на по́езд.
+S | When does the next one leave? | ¿Cuándo sale el próximo? | Quand part le prochain ? | Когда́ отправля́ется сле́дующий?
+S | My flight has been cancelled. | Han cancelado mi vuelo. | Mon vol a été annulé. | Мой рейс отмени́ли.
+S | My suitcase hasn't arrived. | Mi maleta no ha llegado. | Ma valise n'est pas arrivée. | Мой чемода́н не при́был.
+S | Do I have to change trains? | ¿Tengo que cambiar de tren? | Est-ce que je dois changer de train ? | Мне на́до де́лать переса́дку?
+S | A return ticket to the coast, please. | Un billete de ida y vuelta a la costa, por favor. | Un aller-retour pour la côte, s'il vous plaît. | Биле́т до побере́жья туда́ и обра́тно, пожа́луйста.
+S | How long does the trip take? | ¿Cuánto dura el viaje? | Combien de temps dure le voyage ? | Ско́лько дли́тся пое́здка?
+S | We drove through the mountains. | Pasamos en coche por las montañas. | Nous avons traversé les montagnes en voiture. | Мы е́хали на маши́не че́рез го́ры.
+S | I've run out of petrol. | Me he quedado sin gasolina. | Je suis en panne d'essence. | У меня́ ко́нчился бензи́н.
+S | Is this seat taken? | ¿Está ocupado este asiento? | Cette place est prise ? | Э́то ме́сто за́нято?
+S | We get off at the next stop. | Bajamos en la próxima parada. | Nous descendons au prochain arrêt. | Мы выхо́дим на сле́дующей остано́вке.
+S | It was worth it. | Valió la pena. | Ça valait la peine. | Э́то того́ сто́ило.
+W | plane | el avión | l'avion | самолёт
+W | flight | el vuelo | le vol | рейс
+W | ship, boat | el barco | le bateau | кора́бль
+W | ticket | el billete | le billet | биле́т
+W | border | la frontera | la frontière | грани́ца
+W | road | la carretera | la route | доро́га
+W | stop | la parada | l'arrêt | остано́вка
+W | mountain | la montaña | la montagne | гора́
+W | forest | el bosque | la forêt | лес
+W | island | la isla | l'île | о́стров
+W | village | el pueblo | le village | дере́вня
+W | driver | el conductor | le conducteur | води́тель
+W | suitcase | la maleta | la valise | чемода́н
+W | free, available | libre | libre | свобо́дный
+W | next | próximo | prochain | сле́дующий
+W | to travel | viajar | voyager | путеше́ствовать
+W | to drive | conducir | conduire | води́ть
+W | to fly | volar | voler | лете́ть
+W | to arrive | llegar | arriver | прие́хать
+W | to return | volver | revenir | верну́ться
+D.es | He perdido el tren. | acabo de | Acabo de perder el tren.
+D.es | He llegado. | acabo de | Acabo de llegar.
+D.es | Cancelaron el vuelo. | han | Han cancelado el vuelo.
+D.es | Voy a la isla. | un billete de ida y vuelta | Un billete de ida y vuelta a la isla.
+D.es | Bajamos aquí. | en la próxima parada | Bajamos en la próxima parada.
+D.es | Voy al pueblo. | vengo | Vengo del pueblo.
+D.es | No tengo gasolina. | me he quedado sin | Me he quedado sin gasolina.
+D.es | Viajamos en avión. | barco | Viajamos en barco.
+D.fr | J'ai raté le train. | je viens de | Je viens de rater le train.
+D.fr | Je suis arrivé. | je viens de | Je viens d'arriver.
+D.fr | On a annulé le vol. | le vol | Le vol a été annulé.
+D.fr | Je vais sur l'île. | un aller-retour | Un aller-retour pour l'île.
+D.fr | Nous descendons ici. | au prochain arrêt | Nous descendons au prochain arrêt.
+D.fr | Je vais au village. | je reviens | Je reviens du village.
+D.fr | Nous voyageons en avion. | bateau | Nous voyageons en bateau.
+D.fr | Cette place est libre. | make it a question | Est-ce que cette place est libre ?
+D.ru | Я прие́хал. | то́лько что | Я то́лько что прие́хал.
+D.ru | Я опозда́л на самолёт. | то́лько что | Я то́лько что опозда́л на самолёт.
+D.ru | Я е́ду на рабо́ту. | ка́ждый день | Я ка́ждый день е́зжу на рабо́ту.
+D.ru | Я иду́ в го́род. | на маши́не | Я е́ду в го́род на маши́не.
+D.ru | Мы выхо́дим здесь. | на сле́дующей остано́вке | Мы выхо́дим на сле́дующей остано́вке.
+D.ru | Мы е́дем на по́езде. | лете́ть на самолёте | Мы лети́м на самолёте.
+D.ru | Я е́ду в дере́вню. | из дере́вни | Я е́ду из дере́вни.
+D.ru | Э́то ме́сто свобо́дно. | за́нято | Э́то ме́сто за́нято.
+M | Ticket office. Where would you like to go? | Say you've just missed your train. | Taquilla. ¿Adónde quiere ir? | Acabo de perder el tren. | Guichet, bonjour. Où voulez-vous aller ? | Je viens de rater mon train. | Ка́сса. Куда́ вам ну́жно? | Я то́лько что опозда́л на по́езд.
+M | The one to the coast? Yes, today it left on time. That's rare. | Ask when the next one leaves. | ¿El de la costa? Sí, hoy ha salido a su hora. Es raro. | ¿Cuándo sale el próximo? | Celui pour la côte ? Oui, aujourd'hui, il est parti à l'heure. C'est rare. | Quand part le prochain ? | На побере́жье? Да, сего́дня он ушёл во́время. Э́то ре́дкость. | Когда́ отправля́ется сле́дующий?
+M | In three hours. Or there's another one in ten minutes, but it isn't direct. | Ask if you have to change trains. | Dentro de tres horas. O hay otro dentro de diez minutos, pero no es directo. | ¿Tengo que cambiar de tren? | Dans trois heures. Ou il y en a un autre dans dix minutes, mais il n'est pas direct. | Est-ce que je dois changer de train ? | Че́рез три часа́. Есть ещё оди́н че́рез де́сять мину́т, но не прямо́й. | Мне на́до де́лать переса́дку?
+M | Yes, once. It goes through the mountains, it's a beautiful route. | Ask how long the trip takes. | Sí, una vez. Pasa por las montañas, es un recorrido precioso. | ¿Cuánto dura el viaje? | Oui, une fois. Il passe par les montagnes, c'est un très beau trajet. | Combien de temps dure le voyage ? | Да, оди́н раз. Он идёт че́рез го́ры, о́чень краси́вый маршру́т. | Ско́лько дли́тся пое́здка?
+M | Five hours. Hurry up, platform two! | Ask for a return ticket to the coast. | Cinco horas. ¡Dese prisa, vía dos! | Un billete de ida y vuelta a la costa, por favor. | Cinq heures. Dépêchez-vous, voie deux ! | Un aller-retour pour la côte, s'il vous plaît. | Пять часо́в. Поторопи́тесь, второ́й путь! | Биле́т до побере́жья туда́ и обра́тно, пожа́луйста.
+T | The old man buys a ticket to the island, one way. | El hombre mayor compra un billete a la isla, solo de ida. | Le vieil homme achète un aller simple pour l'île. | Стари́к покупа́ет биле́т на о́стров, то́лько туда́.
+T | Anna has five minutes to decide. | Ana tiene cinco minutos para decidirse. | Anne a cinq minutes pour se décider. | У А́нны есть пять мину́т, что́бы реши́ть.
+T | She gets on the ship without a suitcase. | Sube al barco sin maleta. | Elle monte sur le bateau sans valise. | Она́ сади́тся на кора́бль без чемода́на.
+T | It is windy, and there is nobody on deck except the two of them. | Hace viento y en cubierta no hay nadie más que ellos dos. | Il y a du vent, et il n'y a personne sur le pont à part eux deux. | Ду́ет ве́тер, и на па́лубе никого́ нет, кро́ме них двои́х.
+T | You walk like your father, the old man says without turning round. | Camina usted como su padre, dice el hombre mayor sin volverse. | Vous marchez comme votre père, dit le vieil homme sans se retourner. | Вы хо́дите, как ваш оте́ц, говори́т стари́к, не обора́чиваясь.
+T | Anna can't say a word. | Ana no puede decir ni una palabra. | Anne ne peut pas dire un mot. | А́нна не мо́жет сказа́ть ни сло́ва.

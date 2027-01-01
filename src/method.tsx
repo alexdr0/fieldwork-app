@@ -1,3 +1,4 @@
+import { UNITS } from './lessons'
 type Ev = { h: string; why: string; app: string; src: [string, string][] }
 const FSI = 'https://csclub.uwaterloo.ca/~rfburger/fsi-gurt-1999-07.pdf'
 const E: Ev[] = [
@@ -21,6 +22,6 @@ export function Method() {
     <h2>What you do here</h2>
     <dl className="evidence">{E.map(e => <div key={e.h}><dt>{e.h}</dt><dd><p>{e.why}</p><p><b>{e.app}</b></p><p className="refs">{e.src.map(([n, u]) => <a key={u} href={u}>{n}</a>)}</p></dd></div>)}</dl>
     <h2>Where it stops</h2>
-    <p>The course covers 12 beginner units in each language. That is enough to handle travel, small talk and simple stories, not professional work. The combination of methods has not been tested as a whole. To go further, keep the daily recall and drills, and spend the rest of your time with people, live role-play, and things you enjoy reading and hearing.</p>
+    <p>The course covers {UNITS} units in each language. That is enough to handle travel, small talk and simple stories, not professional work. The combination of methods has not been tested as a whole. To go further, keep the daily recall and drills, and spend the rest of your time with people, live role-play, and things you enjoy reading and hearing.</p>
   </article>
 }

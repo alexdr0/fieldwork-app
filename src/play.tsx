@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { canListen, play, stop, useListen } from './audio'
+import { play, stop } from './audio'
+import { useHear, warm, way } from './ears'
+import { EarOffer, Hearing } from './hearing'
+import { ENOUGH, gist } from './scenes'
 import { check, marks, toCyrillic, toLatin } from './check'
 import { LANG, bare, course, womanSpeaks, type Item, type Lang } from './course'
 import { answer, LENGTH, next, open, verdict, type Ex, type Verdict, type Zone } from './engine'
@@ -52,21 +55,29 @@ function Build({ ex, l, give, res, skip }: Props<'build' | 'dictate'>) {
     <div className="bank" data-letters={word || undefined} lang={l}>{ex.tiles.map((w, i) => <button key={i} type="button" className="tile" aria-hidden={put.includes(i) || undefined} disabled={put.includes(i) || !!res} data-used={put.includes(i) || undefined} onClick={() => add(i)}>{w}</button>)}</div>
     <Foot><button className="quiet" onClick={skip}>I don’t know</button><button className="main" disabled={!put.length} onClick={go}>Check</button></Foot></>
 }
-function Say({ want, l, give, res, children, hint, timed, skip }: { want: string; l: Lang; give: (r: Result) => void; res: Result | null; children: ReactNode; hint?: string; timed?: boolean; skip: () => void }) {
-  const { set } = useDB(), say = set.input === 'say', mic = useListen(l), useMic = say && set.mic && canListen, [txt, setTxt] = useState(''), inp = useRef<HTMLInputElement>(null), t0 = useRef(performance.now())
-  useEffect(() => { if (useMic) mic.start() }, [useMic])
+function Say({ want, l, give, res, children, hint, timed, loose, skip }: { want: string; l: Lang; give: (r: Result) => void; res: Result | null; children: ReactNode; hint?: string; timed?: boolean; loose?: boolean; skip: () => void }) {
+  const { set } = useDB(), say = set.input === 'say', ear = useHear(l, [want], t => judge(t, true)), useMic = say && set.mic && !!way(l), tries = useRef(0), [again, setAgain] = useState(''), [txt, setTxt] = useState(''), inp = useRef<HTMLInputElement>(null), t0 = useRef(performance.now())
+  useEffect(() => { if (useMic && !res) ear.start() }, [useMic])
   useEffect(() => { if (!say) inp.current?.focus({ preventScroll: true }) }, [say])
+  const judge = (given: string, spoken: boolean) => {
+    if (res) return
+    if (!given.trim()) { if (spoken) setAgain('Nothing came through. Try again, a little louder.'); return }
+    let v = check(given, want, l); if (v === 'wrong' && loose && gist(given, want, l) >= ENOUGH) v = 'close'
+    // One free retry when it was spoken: the first miss is often the microphone, not the learner.
+    if (v === 'wrong' && spoken && !tries.current++) { setAgain(`It sounded like “${given}”. Say it once more.`); return ear.start() }
+    give({ ok: v !== 'wrong', checked: true, show: want, given, close: v === 'close', mark: v === 'wrong' ? 'miss' : v === 'close' ? 'hard' : 'good', note: timed ? `${((performance.now() - t0.current) / 1000).toFixed(1)} seconds` : undefined })
+  }
   const go = () => {
     if (res) return
-    mic.end(); const given = say ? (useMic ? mic.text : '') : txt
-    if (!given.trim()) return say ? give({ ok: true, checked: false, show: want }) : skip()
-    const v = check(given, want, l); give({ ok: v !== 'wrong', checked: true, show: want, given, close: v === 'close', mark: v === 'wrong' ? 'miss' : v === 'close' ? 'hard' : 'good', note: timed ? `${((performance.now() - t0.current) / 1000).toFixed(1)} seconds` : undefined })
+    if (useMic && (ear.state === 'on' || ear.state === 'think')) return ear.finish()
+    if (say) { ear.cancel(); return give({ ok: true, checked: false, show: want }) }
+    return txt.trim() ? judge(txt, false) : skip()
   }
   useKeys(res ? {} : say ? { Space: go, Enter: go } : {})
   return <>{children}
-    {say ? <div className="center talk">{useMic ? <p className="heard" aria-live="polite"><Lamp c={mic.on ? 'on' : 'off'} />{mic.text || (mic.on ? 'Listening' : 'Microphone off')}</p> : <p className="note">{hint ?? 'Say it aloud, then check yourself.'}</p>}{mic.err && <p className="note">{mic.err}</p>}</div>
+    {say ? <div className="center talk">{useMic ? <><Hearing ear={ear} />{again && !res && <p className="note">{again}</p>}{ear.state === 'off' && !res && <button type="button" className="plain" onClick={ear.start}>Listen again</button>}</> : <p className="note">{hint ?? 'Say it aloud, then check yourself.'}</p>}{ear.err && <p className="note">{ear.err}</p>}{set.mic && <EarOffer l={l} need />}</div>
       : <form id="typed" onSubmit={e => { e.preventDefault(); go() }}><input ref={inp} value={txt} disabled={!!res} onChange={e => setTxt(e.target.value)} lang={l} aria-label={`Your answer in ${LANG[l].name}`} autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} enterKeyHint="done" placeholder={l === 'ru' ? 'Type in Cyrillic, or as it sounds: privet' : `Type in ${LANG[l].name}`} />{l === 'ru' && /[a-z]/i.test(txt) && <p className="heard" lang="ru">{toCyrillic(txt)}</p>}</form>}
-    <Foot><button className="quiet" onClick={() => update(d => { d.set.input = say ? 'type' : 'say' })}>{say ? 'Type instead' : 'Speak instead'}</button><button className="main" onClick={go}>{say ? 'I’ve said it' : txt.trim() ? 'Check' : 'Show me'}</button></Foot></>
+    <Foot><button className="quiet" onClick={() => update(d => { d.set.input = say ? 'type' : 'say' })}>{say ? 'Type instead' : 'Speak instead'}</button><button className="main" onClick={go}>{say ? (useMic && ear.state === 'on' ? 'Done talking' : useMic ? 'Check it myself' : 'I’ve said it') : txt.trim() ? 'Check' : 'Show me'}</button></Foot></>
 }
 function Match({ ex, l, give }: Props<'match'>) {
   const [a] = useState(() => [...ex.pairs].sort(() => Math.random() - 0.5)), [pick, setPick] = useState<[0 | 1, string] | null>(null), [done, setDone] = useState<string[]>([]), [bad, setBad] = useState<string[]>([]), slips = useRef(0)
@@ -100,7 +111,7 @@ function TurnEx({ ex, l, give, res, skip }: Props<'turn'>) {
   useEffect(() => { void play(m.p, l, v) }, [])
   const top = <><p className="ask">Mission, {ex.at + 1} of {ex.of}</p><Says mood={res ? (res.ok ? 'happy' : 'sad') : 'talk'}><span className="row tight"><Speaker text={m.p} l={l} voice={v} size="s" label="Hear it again" /><button type="button" className="quiet" onClick={() => play(m.p, l, v, 0.72)}>Slower</button>{!read && <button type="button" className="quiet" onClick={() => setRead(true)}>Show the words</button>}</span>{(read || res) && <><T l={l}>{m.p}</T><p className="meaning">{m.en}</p></>}</Says><p className="task">{m.intent}</p></>
   if (ex.opts) return <>{top}<Choices opts={ex.opts} right={m.a} id={w => w} face={w => <T l={l}>{w}</T>} res={res} pick={w => give({ ok: w === m.a, checked: true, show: m.a })} wide /></>
-  return <Say want={m.a} l={l} give={r => give({ ...r, note: 'Your own wording counts if it does the job.' })} res={res} hint="Answer in your own words." skip={skip}>{top}</Say>
+  return <Say want={m.a} l={l} give={r => give({ ...r, note: 'Your own wording counts if it does the job.' })}  res={res} loose hint="Answer in your own words." skip={skip}>{top}</Say>
 }
 function LineEx({ ex, l, give, res }: Props<'line'>) {
   const [read, setRead] = useState(!ex.blind); useEffect(() => { void play(ex.line.t, l, 0) }, [])
@@ -124,7 +135,8 @@ const PRAISE = ['Nice.', 'That’s it.', 'Spot on.', 'Exactly.', 'Well done.']
 export function Lesson({ l, unit, n, quit, again }: { l: Lang; unit: number; n: number; quit: () => void; again: () => void }) {
   const [flow] = useState(() => open(l, unit, n)), t0 = useRef(Date.now()), [ex, setEx] = useState<Ex | null>(() => next(flow, 0)), [res, setRes] = useState<Result | null>(null), [sec, setSec] = useState(0)
   const [banner, setBanner] = useState<{ n: number; text: string; zone?: Zone } | null>(null), [end, setEnd] = useState<null | { v: Verdict; opened: boolean; sec: number }>(null), [leaving, setLeaving] = useState(false)
-  const now = useRef(0), from = useRef(0), touch = useRef(Date.now()), { set } = useDB(), run = useRun(), pts0 = useRef(get().game.points), title = lesson(l, unit, n).name
+  useEffect(() => warm(l), [l])
+  const now = useRef(0), from = useRef(0), touch = useRef(Date.now()), { set } = useDB(), run = useRun(), pts0 = useRef(get().game.points), title = lesson(l, unit, n).name, at = flow.unit
   useEffect(() => {
     const on = () => { touch.current = Date.now() }; addEventListener('pointerdown', on); addEventListener('keydown', on)
     const x = setInterval(() => { if (!document.hidden && Date.now() - touch.current < 130_000) { now.current++; setSec(now.current) } }, 1000)
@@ -151,8 +163,8 @@ export function Lesson({ l, unit, n, quit, again }: { l: Lang; unit: number; n: 
       if (!was && !r.ok) { flow.met.add(ex.item.id); if (!flow.known.includes(ex.item)) flow.known.push(ex.item) }
     }
     if (ex.kind === 'drill') updateLang(l, p => { const d = ex.drill, x = p.drills[d.id] ?? { n: 0, ok: 0, ms: 0 }, ms = Math.min(20000, took * 1000); p.drills[d.id] = { n: x.n + 1, ok: x.ok + +r.ok, ms: r.ok && !ex.opts ? Math.round(x.ms ? x.ms * 0.6 + ms * 0.4 : ms) : x.ms || 4500 }; if (!r.ok) addMiss(p, `${bare(d.base)} (${bare(d.cue)})`, d.ans) })
-    if (ex.kind === 'turn') updateLang(l, p => { if (!r.ok) addMiss(p, ex.turn.intent, ex.turn.a); if (!flow.turns.length) p.missions[unit] = (p.missions[unit] ?? 0) + 1 })
-    if (ex.kind === 'line' && !flow.lines.length) updateLang(l, p => { p.stories[unit] = (p.stories[unit] ?? 0) + 1 })
+    if (ex.kind === 'turn') updateLang(l, p => { if (!r.ok) addMiss(p, ex.turn.intent, ex.turn.a); if (!flow.turns.length) p.missions[at] = (p.missions[at] ?? 0) + 1 })
+    if (ex.kind === 'line' && !flow.lines.length) updateLang(l, p => { p.stories[at] = (p.stories[at] ?? 0) + 1 })
     const count = ex.bucket === 'learn' ? +!!o.firstPass : +tested
     logTime(l, ex.bucket, t0.current, took, count, r.ok ? count : 0)
     // Say so when it steps back, when that is over, and the first time it moves ahead. More than that is noise.
@@ -164,7 +176,7 @@ export function Lesson({ l, unit, n, quit, again }: { l: Lang; unit: number; n: 
   const give = (r: Result) => {
     if (res) return
     if (['meet', 'note'].includes(ex.kind) || (ex.kind === 'letter' && ex.fresh)) { buzz(); return book(r) }
-    if (r.show && ex.kind !== 'hear' && ex.kind !== 'dictate') void play(r.show, l, ex.kind === 'turn' ? (womanSpeaks(unit) ? 1 : 0) : ex.voice)
+    if (r.show && ex.kind !== 'hear' && ex.kind !== 'dictate') void play(r.show, l, ex.kind === 'turn' ? (womanSpeaks(at) ? 1 : 0) : ex.voice)
     if (r.checked) { answered(r.ok, true); buzz(r.ok ? 1 : 2) }
     setRes(r)
     const c = run.combo + 1; if (r.checked && r.ok && c % 5 === 0) setBanner({ n: flow.count, text: `${c} in a row` })
@@ -182,7 +194,7 @@ export function Lesson({ l, unit, n, quit, again }: { l: Lang; unit: number; n: 
       {ex.kind === 'say' && <Say want={ex.item.t} {...P} give={r => give({ ...r, en: ex.item.en })}><p className="ask">Say this in {LANG[l].name}</p><Says mood={res ? (res.ok ? 'happy' : 'sad') : 'idle'}><b className="say">{ex.item.en}</b></Says></Say>}
       {ex.kind === 'match' && <Match ex={ex} {...P} />}{ex.kind === 'ear' && <EarEx ex={ex} {...P} />}{ex.kind === 'note' && <Note ex={ex} {...P} />}{ex.kind === 'drill' && <DrillEx ex={ex} {...P} />}
       {ex.kind === 'turn' && <TurnEx ex={ex} {...P} />}{ex.kind === 'line' && <LineEx ex={ex} {...P} />}{ex.kind === 'letter' && <LetterEx ex={ex} {...P} />}
-      {ex.kind === 'talk' && <Fluency l={l} unit={unit} min={2.25} left={() => 1} finish={() => book({ ok: true, checked: false })} />}
+      {ex.kind === 'talk' && <Fluency l={l} unit={at} min={2.25} left={() => 1} finish={() => book({ ok: true, checked: false })} />}
     </main>
     {res && <Feedback res={res} l={l} go={book} />}
     {leaving && <Sheet label="End lesson" close={() => setLeaving(false)}><Says mood="sad"><b className="say">Stop here?</b><p>{left < 60 ? 'Less than a minute to go.' : `${Math.ceil(left / 60)} minutes to go.`} Phrases you’ve met are saved, but the lesson won’t count.</p></Says><button className="main" onClick={() => setLeaving(false)}>Keep going</button><button className="quiet" onClick={quit}>End lesson</button></Sheet>}

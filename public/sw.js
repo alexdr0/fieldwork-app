@@ -1,5 +1,5 @@
 /* App shell: network first, so a new version arrives on the next open. Hashed files and audio: cache first. */
-const SHELL = 'shell-v1', AUDIO = 'audio-v2'
+const SHELL = 'shell-v1', AUDIO = 'audio-v2', EARS = 'ears-v1'
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL), r = await fetch('/', { cache: 'no-cache' }), html = await r.clone().text()
   await c.put('/', r)
@@ -7,7 +7,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   await self.skipWaiting()
 })()))
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== SHELL && k !== AUDIO) await caches.delete(k)
+  for (const k of await caches.keys()) if (k !== SHELL && k !== AUDIO && k !== EARS) await caches.delete(k)
   await self.clients.claim()
 })()))
 /* Safari asks for audio in byte ranges and rejects a plain 200, so cut the range from the stored file. */

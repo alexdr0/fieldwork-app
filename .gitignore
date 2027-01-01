@@ -3,3 +3,4 @@ dist
 .vercel
 __pycache__
 scripts/audio-*.tsv
+public/ears

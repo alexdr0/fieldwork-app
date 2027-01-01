@@ -40,7 +40,7 @@ export const earVoices: Record<Lang, number> = { es: 5, fr: 5, ru: 5 }
 /** A random ear-training voice, leaving out recordings too close to the other word of the pair. */
 export const earVoice = (l: Lang, w: string, r: number) => { const v = Array.from({ length: earVoices[l] }, (_, i) => i).filter(i => !(skip as any)[l]?.[w]?.includes(i)); return v[Math.floor(r * v.length)] }
 /** Missions where the other person is a woman. The text agrees with this. */
-export const womanSpeaks = (unit: number) => [1, 3, 8, 9, 11].includes(unit)
+export const womanSpeaks = (unit: number) => [1, 3, 8, 9, 11, 14, 15, 16, 17].includes(unit)
 
 export const bare = (s: string) => s.replace(/\u0301/g, '')
 const freq = freqs as Record<Lang, Record<string, number>>
@@ -77,3 +77,18 @@ export const ALPHABET: Letter[] = ([
   ['Ж ж', 's as in pleasure', 'жена́', 'zhena'], ['Ц ц', 'ts as in cats', 'оте́ц', 'otyets'], ['Ч ч', 'ch as in chat', 'чай', 'chay'], ['Ш ш', 'sh as in shop, darker', 'хорошо́', 'khorosho'], ['Щ щ', 'long soft sh, as in fresh sheets', 'пло́щадь', 'ploshchad’'],
   ['Ь ь', 'no sound: softens the letter before', 'ночь', 'noch’'], ['Ъ ъ', 'no sound: a tiny pause', '', ''],
 ] as string[][]).map(([c, s, w, wt]) => ({ c, s, w, wt }))
+
+const alone: Partial<Record<Lang, Map<string, number>>> = {}
+/** From unit 13 on, only phrases are recorded by both voices. Everything else has one reader, listed here. Must match solo() in scripts/make_audio.py. */
+export function solo(l: Lang) {
+  let m = alone[l]; if (m) return m
+  m = alone[l] = new Map(); const both = new Set<string>()
+  for (const u of course(l)) {
+    if (u.id < 13) { for (const t of [...u.items, ...u.story].map(x => x.t).concat(u.drills.flatMap(d => [d.base, d.ans]), u.mission.flatMap(x => [x.p, x.a]))) both.add(t); continue }
+    const v = womanSpeaks(u.id) ? 0 : 1, one = (t: string, n: number) => { if (!both.has(t) && !m.has(t)) m.set(t, n) }
+    for (const x of u.items) if (x.k === 's') { both.add(x.t); m.delete(x.t) }
+    u.items.forEach((x, i) => x.k === 'w' && one(x.t, i % 2)); for (const d of u.drills) { one(d.base, 0); one(d.ans, 1) }
+    for (const x of u.mission) { one(x.p, v); one(x.a, 1 - v) } for (const x of u.story) one(x.t, 0)
+  }
+  return m
+}

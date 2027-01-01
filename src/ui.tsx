@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { anyVoice, canListen, play, stop, useListen, usePlaying } from './audio'
+import { anyVoice, play, stop, usePlaying } from './audio'
+import { useHear, way } from './ears'
+import { Hearing } from './hearing'
 import { check, marks, norm, toCyrillic, toLatin, type Verdict } from './check'
 import { LANG, type Lang } from './course'
 import { answered } from './game'
@@ -51,27 +53,28 @@ export function Answer({ l, want, onShow, onMark, timed, hint }: { l: Lang; want
   const say = set.input === 'say'
   const [txt, setTxt] = useState(''), [res, setRes] = useState<Answered | null>(null)
   const t0 = useRef(performance.now()), inp = useRef<HTMLInputElement>(null), id = useId()
-  const mic = useListen(l)
-  const useMic = say && set.mic && canListen
+  const ear = useHear(l, [want], t => reveal(t))
+  const useMic = say && set.mic && !!way(l)
   useEffect(() => { if (!say) inp.current?.focus({ preventScroll: true }) }, [say])
-  useEffect(() => { if (useMic) mic.start() }, [useMic])
-  const reveal = () => {
+  useEffect(() => { if (useMic) ear.start() }, [useMic])
+  const press = () => (useMic && ear.state === 'on' ? ear.finish() : reveal())
+  const reveal = (heard = '') => {
     if (res) return
-    const given = say ? (useMic ? mic.text : '') : txt
-    mic.end()
+    const given = say ? heard : txt
+    ear.cancel()
     const a = { given, verdict: given.trim() ? check(given, want, l) : say ? null : 'wrong' as Verdict, ms: performance.now() - t0.current }
     setRes(a); onShow?.(a); play(want, l, anyVoice())
   }
   const mark = (m: Mark) => { if (!res) return; stop(); if (res.verdict) answered(res.verdict !== 'wrong', true); else answered(true, false); onMark(m, res) }
   const best: Mark = res?.verdict === 'wrong' ? 'miss' : res?.verdict === 'close' ? 'hard' : 'good'
-  useKeys(res ? { '1': () => mark('miss'), '2': () => mark('hard'), '3': () => mark('good'), Enter: () => mark(best), Space: () => mark(best), r: () => void play(want, l, anyVoice()) } : say ? { Space: reveal, Enter: reveal } : {})
+  useKeys(res ? { '1': () => mark('miss'), '2': () => mark('hard'), '3': () => mark('good'), Enter: () => mark(best), Space: () => mark(best), r: () => void play(want, l, anyVoice()) } : say ? { Space: press, Enter: press } : {})
   const next = useRef<HTMLButtonElement>(null)
   useEffect(() => { if (res) next.current?.focus({ preventScroll: true }) }, [res])
   if (!res) return <div className="answer">
     {say ? <>
-      {useMic && <p className="heard" aria-live="polite"><Lamp c={mic.on ? 'on' : 'off'} />{mic.text || (mic.on ? 'Listening' : 'Microphone off')}</p>}
-      {mic.err && <p className="note">{mic.err}</p>}
-      <button type="button" className="main" onClick={reveal}>I’ve said it</button>
+      {useMic && <Hearing ear={ear} />}
+      {ear.err && <p className="note">{ear.err}</p>}
+      <button type="button" className="main" onClick={press}>{useMic && ear.state === 'on' ? 'Done talking' : 'I’ve said it'}</button>
       <p className="note">{hint ?? 'Say it aloud first. If nothing comes, guess, then check.'}</p>
     </> : <form onSubmit={e => { e.preventDefault(); reveal() }}>
       <label htmlFor={id} className="sr">Your answer in {LANG[l].name}</label>

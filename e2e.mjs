@@ -1,5 +1,6 @@
 /* Walks every station in every language in a real browser, then checks offline use. Needs a running `npm run preview`. */
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 const URL_ = process.env.URL ?? 'http://127.0.0.1:4173', SHOTS = process.env.SHOTS
@@ -143,7 +144,34 @@ async function ai() {
   await p.getByLabel('Language').selectOption('ru'); assert(await p.getByRole('radio', { name: /Browser/ }).isDisabled())
   console.log('ai ok'); await c.close()
 }
-const all = { whole, kinds, sound, ai, quiz, typed, offline, Spanish: () => walk('Spanish'), French: () => walk('French'), Russian: () => walk('Russian') }, only = process.argv.slice(2)
+/** Downloads the speech model in the app, then talks to a scenario through a fake microphone that plays a recording. */
+async function hear() {
+  const course = JSON.parse(readFileSync('src/data/course.json', 'utf8')), hash = t => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) h = Math.imul(h ^ b, 0x01000193) >>> 0; return h.toString(16).padStart(8, '0') }
+  for (const [lang, l, want] of [['Spanish', 'es', /alex/i], ['Russian', 'ru', /алекс/i]]) {
+    const line = course[0].items[1][l], wav = `/tmp/mic-${l}.wav`
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `public/audio2/${l}/${hash(line)}-1.mp3`, '-af', 'adelay=900,apad=pad_dur=3', '-ar', '48000', '-ac', '1', wav])
+    const own = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`] })
+    const c = await own.newContext({ baseURL: URL_, permissions: ['microphone'], ...M }), p = await c.newPage(); p.setDefaultTimeout(30000); p.on('pageerror', e => errs.push(e.message)); await p.goto('/'); await enter(p, lang)
+    await p.goto('/#/you'); await btn(p, 'Download it').click(); await p.getByText(/speech model for .* is on this device/).waitFor()
+    await p.goto('/#/practice'); await p.locator('.scenes button').first().click(); if (SHOTS) await p.screenshot({ path: `${SHOTS}/scene-intro-${l}.png` }); await btn(p, 'Start talking').click()
+    await p.locator('.hearing[data-state=on]').waitFor(); await p.waitForTimeout(700); if (SHOTS) await p.screenshot({ path: `${SHOTS}/scene-on-${l}.png` })
+    await p.locator('.chat .user').first().waitFor(); assert.match(await p.locator('.chat .user').first().innerText(), want); assert.equal(await p.locator('.chat .user').first().getAttribute('data-ok'), 'true')
+    await p.locator('main[data-turn="1"]').waitFor() // it understood, and the conversation moved on
+    await p.locator('.chat .user[data-ok=false]').first().waitFor(); if (SHOTS) await p.screenshot({ path: `${SHOTS}/scene-lost-${l}.png` }) // the same words again are the wrong answer here
+    console.log('hear ok', lang, (await p.locator('.chat .user').first().innerText()).split('\n')[0]); await own.close()
+  }
+}
+/** A whole scenario by typing, which passes the unit. */
+async function scene() {
+  const S = JSON.parse(readFileSync('src/data/scenes.json', 'utf8'))[0], p = await page(M); p.setDefaultTimeout(9000); await enter(p, 'French')
+  await p.evaluate(() => { const k = 'fieldwork.v1', d = JSON.parse(localStorage.getItem(k)); d.set.input = 'type'; localStorage.setItem(k, JSON.stringify(d)) }); await p.reload()
+  await btn(p, /^Scenario: .*Pass unit 1/).click(); await btn(p, 'Start talking').click()
+  for (let i = 0; i < S.turns.length; i++) { const box = p.locator(`main[data-turn="${i}"]:not([data-busy])`); await box.waitFor({ timeout: 20000 }); if (!i) { await p.locator('.dock input').fill('le chat est noir'); await btn(p, 'Say it').click(); await p.locator('.chat .user[data-ok=false]').waitFor(); await p.locator('.chat .assistant').nth(1).waitFor(); await box.waitFor({ timeout: 20000 }) } await p.locator('.dock input').fill(S.turns[i].a.at(-1).fr.at(-1)); await btn(p, 'Say it').click() }
+  await p.getByText('They understood you').waitFor({ timeout: 20000 }); if (SHOTS) await p.screenshot({ path: `${SHOTS}/scene-end.png` })
+  await btn(p, /Pass unit 1/).click(); await p.locator('.stretch', { hasText: 'Unit 2' }).locator('[data-now]').waitFor(); if (SHOTS) await p.screenshot({ path: `${SHOTS}/path-2.png` })
+  await p.goto('/#/practice'); if (SHOTS) await p.screenshot({ path: `${SHOTS}/practice.png`, fullPage: true }); await btn(p, 'Start the mix').click(); await p.locator('.lesson .ex').waitFor(); console.log('scene ok'); await p.context().close()
+}
+const all = { hear, scene, whole, kinds, sound, ai, quiz, typed, offline, Spanish: () => walk('Spanish'), French: () => walk('French'), Russian: () => walk('Russian') }, only = process.argv.slice(2)
 const r = await Promise.allSettled(Object.entries(all).filter(([k]) => !only.length || only.includes(k)).map(([, f]) => f()))
 await b.close()
 for (const x of r) if (x.status === 'rejected') errs.push(x.reason.message.slice(0, 600))

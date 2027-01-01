@@ -59,8 +59,18 @@ python scripts/make_audio.py MODELS_DIR            # records only the missing cl
 
 `MODELS_DIR` holds two unpacked sherpa-onnx releases, named at the top of `make_audio.py`: the voices and a speech recogniser. Every clip is transcribed and scored against its text, and retaken up to six times if it doesn't match. Scores go to `scripts/audio-check.N.tsv`. Russian is written with stress marks, and the voice follows them. Browsers keep clips for a year, so raise the number in `audio2` wherever `src/audio.ts` lists it when you remake a clip that has already shipped.
 
+## Scenarios and listening
+
+`content/scenes-*.txt` holds one scenario per unit: `P` lines are the partner, `A` lines are the replies the learner can give, each with other wordings that also count. `src/scenes.ts` decides whether a reply came across by weighing its rarer words. Getting through with at most one line shown passes the unit.
+
+Safari gives Home Screen apps no speech recognition, so the app runs its own in `src/ears` (ONNX Runtime in a worker). The model is downloaded once per language family, from `/ears`. `scripts/fetch-ears.mjs` fetches it from the sherpa-onnx releases at build time, checks its hash and splits it into parts; `public/ears` is not in git. No sound leaves the device.
+
+`content/draft/` holds units that are written but not recorded yet. The builder ignores them.
+
+From unit 13 on, only phrases are recorded in both voices, to keep the download small. `solo()` in `src/course.ts` and `scripts/make_audio.py` must agree on the rest.
+
 All colours, key shading and type are at the top of `src/style.css`.
 
 ## Credits
 
-Voices are synthetic, made with [Supertonic 3](https://github.com/supertone-inc/supertonic) (code MIT, model OpenRAIL-M: read its use terms before selling this). Word frequencies come from OpenSubtitles through [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). Scheduling is [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs).
+Voices are synthetic, made with [Supertonic 3](https://github.com/supertone-inc/supertonic) (code MIT, model OpenRAIL-M: read its use terms before selling this). Word frequencies come from OpenSubtitles through [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0). Speech recognition: NVIDIA's multilingual FastConformer (en, de, es, fr), published under the [NGC terms of use](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/stt_multilingual_fastconformer_hybrid_large_pc_blend_eu), so check them before selling this; and [Vosk small streaming ru](https://huggingface.co/alphacep/vosk-model-small-streaming-ru) (Apache 2.0). Scheduling is [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs).

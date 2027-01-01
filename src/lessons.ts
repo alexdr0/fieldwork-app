@@ -4,6 +4,9 @@ import { createEmptyCard, fsrs, Rating } from 'ts-fsrs'
 
 /** Every lesson is ten minutes. Each unit is six of them, in an order that goes from hearing to using. */
 export const MINUTES = 10, PER_UNIT = 6
+/** Practice that never runs out: everything met so far, cut fresh each time. It doesn't move the plan. */
+export const MIX = 9
+export const UNITS = course('es').length
 export const SYLLABUS: { name: string; what: string; legs: [Station, number][] }[] = [
   { name: 'Hear it and say it', what: 'First phrases, and the sounds that trip up English speakers.', legs: [['recall', 1], ['learn', 7], ['ear', 2]] },
   { name: 'Build it up', what: 'More phrases, and a first go at changing them.', legs: [['recall', 2], ['learn', 6], ['drill', 2]] },
@@ -13,6 +16,7 @@ export const SYLLABUS: { name: string; what: string; legs: [Station, number][] }
   { name: 'Talk without stopping', what: 'One topic, three times, each time faster.', legs: [['recall', 3], ['drill', 2], ['fluency', 5]] },
   { name: 'Close the gaps', what: 'Whatever is left from this unit, and what you find hardest.', legs: [['recall', 3], ['learn', 4], ['drill', 3]] },
 ]
+const MIXED: (typeof SYLLABUS)[number] = { name: 'Daily mix', what: 'Old phrases, patterns, sounds and a scene from anywhere in your units so far.', legs: [['recall', 4], ['drill', 2], ['ear', 1], ['mission', 2], ['story', 1]] }
 const rate = (a: number, b: number) => (b ? a / b : 0)
 /** What the app has measured about this learner, from the last few weeks. Undefined until there is enough to go on. */
 export function profile(l: Lang, p: PerLang = get().by[l], log: DB['log'] = get().log) {
@@ -31,7 +35,7 @@ export function profile(l: Lang, p: PerLang = get().by[l], log: DB['log'] = get(
 export type Lesson = { unit: number; n: number; name: string; what: string; legs: Leg[]; why: string[] }
 /** The same lesson is cut differently for each learner. `why` says what was changed, in words the learner can check. */
 export function lesson(l: Lang, unit?: number, n?: number, db: DB = get()): Lesson {
-  const p = db.by[l], u = unit ?? p.unit, k = Math.min(6, n ?? p.lesson), S = SYLLABUS[k], f = profile(l, p, db.log), why: string[] = []
+  const p = db.by[l], u = unit ?? p.unit, k = n === MIX ? MIX : Math.min(6, n ?? p.lesson), S = k === MIX ? MIXED : SYLLABUS[k], f = profile(l, p, db.log), why: string[] = []
   const m = new Map<Station, number>(S.legs), add = (s: Station, x: number) => m.set(s, (m.get(s) ?? 0) + x)
   // Mission, story and fluency have a natural length, so time is only moved between the others.
   const take = (s: Station, x: number, keep = 1) => { const y = Math.max(0, Math.min(x, (m.get(s) ?? 0) - keep)); if (y) add(s, -y); return y }
@@ -73,12 +77,12 @@ export function complete(l: Lang, unit: number, n: number, sec: number, at = Dat
     p.moved = at
     if (v === 'again') { if (!twice) return; if (n > 0) p.lesson = n - 1; else if (unit > 1) { p.unit--; p.lesson = PER_UNIT - 1 } }
     else if (n < PER_UNIT - 1) p.lesson = v === 'skip' && n < 2 ? n + 2 : n + 1
-    else if (p.unit < 12 && unitProgress(l, unit, p) >= 0.85) { p.unit++; p.lesson = 0; opened = true }
+    else if (p.unit < UNITS && unitProgress(l, unit, p) >= 0.85) { p.unit++; p.lesson = 0; opened = true }
     else p.lesson = PER_UNIT
   })
   return opened
 }
-export const lessonsLeft = (p: PerLang) => Math.max(0, (12 - p.unit) * PER_UNIT + Math.max(p.unit === 12 ? 0 : 1, PER_UNIT - p.lesson))
+export const lessonsLeft = (p: PerLang) => Math.max(0, (UNITS - p.unit) * PER_UNIT + Math.max(p.unit === UNITS ? 0 : 1, PER_UNIT - p.lesson))
 
 /* ---- pace ---- */
 const mid = (t: number, add = 0) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + add).getTime() }
@@ -98,7 +102,7 @@ export const paceWords = (x: Pace) => !x.began ? 'Starts with your first lesson'
 /* ---- placement ---- */
 export type Q = { unit: number; ear: boolean; ask: Item; opts: Item[] }
 export type Quiz = { lo: number; hi: number; at: number; ok: number; bad: number; n: number; used: string[] }
-export const newQuiz = (): Quiz => ({ lo: 0, hi: 13, at: 4, ok: 0, bad: 0, n: 0, used: [] })
+export const newQuiz = (): Quiz => ({ lo: 0, hi: UNITS + 1, at: Math.ceil(UNITS / 4), ok: 0, bad: 0, n: 0, used: [] })
 const mix = <X,>(a: X[], r: () => number) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
 /** Alternates hearing a phrase with having to pick the right one, which shows a little of what you can produce. */
 export function question(l: Lang, z: Quiz, r = Math.random): Q {
@@ -115,7 +119,7 @@ export function answerQuiz(z: Quiz, ok: boolean, id: string): Quiz {
   return q
 }
 export const quizOver = (z: Quiz) => z.hi - z.lo <= 1
-export const placed = (z: Quiz) => Math.min(12, z.lo + 1)
+export const placed = (z: Quiz) => Math.min(UNITS, z.lo + 1)
 /** Starts the learner at a unit. Everything before it goes into recall over the next days, so the guess gets checked. */
 export function place(l: Lang, unit: number, now = Date.now()) {
   const F = fsrs({ enable_fuzz: false }), old = course(l).slice(0, unit - 1).flatMap(u => u.items)

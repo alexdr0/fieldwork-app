@@ -12,7 +12,7 @@ function lang(a: PerLang, b: PerLang): PerLang {
     unit: pos.unit, lesson: pos.lesson, moved: pos.moved, start: starts.length ? Math.min(...starts) : 0,
     placed: (b.placed?.at ?? 0) > (a.placed?.at ?? 0) ? b.placed : a.placed,
     cards: maps(a.cards, b.cards, newer), drills: maps(a.drills, b.drills, (x, y) => (y.n > x.n ? y : x)), ear: maps(a.ear, b.ear, (x, y) => (y.n > x.n ? y : x)),
-    missions: maps(a.missions as any, b.missions as any, most), stories: maps(a.stories as any, b.stories as any, most), letters: maps(a.letters, b.letters, most),
+    scenes: maps((a.scenes ?? {}) as any, (b.scenes ?? {}) as any, most), missions: maps(a.missions as any, b.missions as any, most), stories: maps(a.stories as any, b.stories as any, most), letters: maps(a.letters, b.letters, most),
     misses: byAt(a.misses, b.misses, x => x.t).reverse().slice(0, 40), custom: [...a.custom, ...b.custom.filter(x => !a.custom.some(y => y.t === x.t))],
     form: (b.form?.at ?? 0) > (a.form?.at ?? 0) ? b.form : a.form,
     fluency: byAt(a.fluency, b.fluency, x => String(x.at)).slice(-60), done: byAt(a.done, b.done, x => String(x.at)),

@@ -27,7 +27,25 @@ for u in units:
       nv=sum(ch.lower() in V for ch in w)
       if w.lower() not in('нибудь','было','обо','ее','анна') and nv+('ё' in w.lower())>1 and A not in w and 'ё' not in w.lower(): err.append(f"unit {u['id']} no stress: {w}")
       if w.count(A)>1: err.append('double stress '+w)
+# Scenarios: partner lines (P) and one to three things you could say back (A). "a / b" are wordings that count; the first is the model answer.
+scenes=[]
+for f in sorted(glob.glob(H+'/scenes-*.txt')):
+  for n,line in enumerate(open(f,encoding='utf8'),1):
+    line=line.rstrip('\n')
+    if not line: continue
+    if line.startswith('# '):
+      i,t,g,w=[x.strip() for x in line[2:].split('|')]; scenes.append(dict(id=int(i),title=t,setting=g,woman=w=='w',turns=[])); continue
+    k,*p=[x.strip() for x in line.split(' | ')]
+    if k=='P' and len(p)==4: scenes[-1]['turns'].append(dict(en=p[0],**dict(zip(L,p[1:])),a=[]))
+    elif k=='A' and len(p) in (4,8): scenes[-1]['turns'][-1]['a'].append(dict(intent=p[0],**{l:[x.strip() for x in p[1+j].split(' / ')] for j,l in enumerate(L)},**({'r':dict(en=p[4],**dict(zip(L,p[5:])))} if len(p)==8 else {})))
+    else: err.append(f'{f}:{n} bad line')
+    for w in re.findall(r"[А-Яа-яЁё\u0301]+",line):
+      if sum(c.lower() in V for c in w)>1 and A not in w and 'ё' not in w.lower() and w.lower() not in('нибудь','было','обо','ее','анна'): err.append(f'{f}:{n} no stress: {w}')
+      if w.count(A)>1: err.append('double stress '+w)
+for s in scenes:
+  if not 4<=len(s['turns'])<=7 or any(not 1<=len(t['a'])<=3 for t in s['turns']): err.append(f"scene {s['id']} shape")
 if err: print('\n'.join(dict.fromkeys(err))); sys.exit(1)
 os.makedirs(H+'/../src/data',exist_ok=True)
 json.dump(units,open(H+'/../src/data/course.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
-print(len(units),'units',sum(len(u['items']) for u in units),'items')
+json.dump(scenes,open(H+'/../src/data/scenes.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+print(len(scenes),'scenes',len(units),'units',sum(len(u['items']) for u in units),'items')

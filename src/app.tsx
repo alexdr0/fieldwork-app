@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { canListen, stop, unlock } from './audio'
+import { stop, unlock } from './audio'
+import { wakeMic } from './ears'
+import { EarSetting } from './hearing'
+import { ScenePlay, SceneList } from './scene'
 import { LANG, LANGS, type Lang } from './course'
 import { Friends, Profile, RecoveryCode } from './account'
 import { erase, hasCloud, useCloud } from './cloud'
 import { Customize } from './customize'
 import { Meter, PRIZES, Reels, Standing, resetRun, stationDone, wake } from './game'
 import { Offline } from './install'
-import { MINUTES, topUp } from './lessons'
+import { MINUTES, MIX, topUp } from './lessons'
 import { Explain, Live } from './live'
 import { Method } from './method'
 import { Ic, type ICON } from './native'
@@ -25,7 +28,7 @@ const SUB = { method: 'Method', friends: 'Friends', customize: 'Customize' } as 
 type Page = keyof typeof TABS | keyof typeof SUB
 const readHash = (): Page => { const h = location.hash.slice(2); return h in TABS || h in SUB ? (h as Page) : 'learn' }
 
-type Active = { l: Lang; unit: number; n: number; key: number } | { l: Lang; unit: number; s: Station; key: number }
+type Active = { l: Lang; unit: number; n: number; key: number } | { l: Lang; unit: number; s: Station; key: number } | { l: Lang; scene: number; key: number }
 export function App() {
   const db = useDB(), l = db.set.lang, cloud = useCloud()
   const [page, setPage] = useState<Page>(readHash), [run, setRun] = useState<Active | null>(null), [quiz, setQuiz] = useState(false), [move, setMove] = useState<'push' | 'pop' | ''>(''), spot = useRef<Record<string, number>>({}), was = useRef(page)
@@ -37,12 +40,14 @@ export function App() {
     addEventListener('popstate', pop); addEventListener('hashchange', f); return () => { removeEventListener('popstate', pop); removeEventListener('hashchange', f) }
   }, [])
   useEffect(() => { document.title = run ? 'Lesson | Fieldwork' : page === 'learn' ? 'Fieldwork: Spanish, French and Russian' : `${{ ...TABS, ...SUB }[page]} | Fieldwork` }, [page, run])
-  const ready = () => { unlock(); wake(); resetRun(); scrollTo(0, 0) }
+  const ready = () => { unlock(); wakeMic(); wake(); resetRun(); scrollTo(0, 0) }
   const go = (unit = get().by[l].unit, n = get().by[l].lesson) => { ready(); setRun({ l, unit, n, key: Date.now() }) }
+  const scene = (id: number) => { ready(); setRun({ l, scene: id, key: Date.now() }) }
   useEffect(() => { document.body.classList.toggle('in', !!run || quiz || !db.set.ready || !!cloud.code) }, [run, quiz, db.set.ready, cloud.code])
   if (cloud.code) return <RecoveryCode />
   if (!db.set.ready) return <Welcome />
   if (run && 'n' in run) return <Lesson key={run.key} l={run.l} unit={run.unit} n={run.n} quit={() => setRun(null)} again={() => go()} />
+  if (run && 'scene' in run) return <ScenePlay key={run.key} l={run.l} id={run.scene} quit={to => { setRun(null); if (to) location.hash = '#/learn' }} />
   if (run) return <Session key={run.key} l={run.l} unit={run.unit} s={run.s} quit={() => setRun(null)} />
   if (quiz) return <main className="welcome"><PlacementQuiz l={l} done={() => { setQuiz(false); location.hash = '#/learn' }} skip={() => setQuiz(false)} /></main>
   const sub = page in SUB, tab = sub ? 'you' : page
@@ -51,8 +56,8 @@ export function App() {
     {sub && <div className="bar"><a href="#/you"><Ic n="back" />You</a><b>{SUB[page as keyof typeof SUB]}</b><span /></div>}
     {saveFailed && <p className="alert" role="alert">This browser isn’t saving your progress. Leave private browsing, or export a copy under You before you close the page.</p>}
     <main key={page} className={`page ${move}`}>
-      {page === 'learn' && <Path go={go} />}
-      {page === 'practice' && <Practice go={s => { ready(); setRun({ l, unit: get().by[l].unit, s, key: Date.now() }) }} />}
+      {page === 'learn' && <Path go={go} scene={scene} />}
+      {page === 'practice' && <Practice mix={() => go(get().by[l].unit, MIX)} scene={scene} go={s => { ready(); setRun({ l, unit: get().by[l].unit, s, key: Date.now() }) }} />}
       {page === 'goals' && <Goals><Standing /></Goals>}
       {page === 'pace' && <PacePage languages={<Languages />} />}
       {page === 'method' && <Method />}
@@ -127,11 +132,13 @@ export function HandOff({ l, unit }: { l: Lang; unit: number }) {
   </div>
 }
 
-function Practice({ go }: { go: (s: Station) => void }) {
+function Practice({ go, mix, scene }: { go: (s: Station) => void; mix: () => void; scene: (id: number) => void }) {
   const { set, by } = useDB(), l = set.lang, p = by[l]
   const state: Partial<Record<Station, string>> = { recall: `${due(l).length} due`, letters: lettersLeft(p) ? `${lettersLeft(p)} letters left` : 'All letters known' }
   const list = (['recall', 'learn', 'ear', 'drill', 'mission', 'fluency', 'story', ...(l === 'ru' ? ['letters'] : [])] as Station[])
-  return <><div className="title"><h1>Practice</h1><Languages /></div><p className="lead">Ten minutes on one thing, from unit {p.unit}. This doesn’t move your plan.</p>
+  return <><div className="title"><h1>Practice</h1><Languages /></div><section className="mixcard"><div><h2>Daily mix</h2><p>Ten minutes from everything you’ve met so far, different every time. Do it as often as you like.</p></div><button className="main" onClick={mix}>Start the mix</button></section>
+    <h2>Scenarios</h2><p>Talk your way through a situation. The app listens and answers what you said. Get through a unit’s scenario and you can move past the unit.</p><SceneList go={scene} />
+    <h2>One skill</h2><p>Ten minutes on one thing, from unit {p.unit}. This doesn’t move your plan.</p>
     <ul className="stations">{list.map(s => <li key={s}><button onClick={() => go(s)}><b>{STATION[s].name}</b><span>{STATION[s].what}</span><small>{state[s]}</small></button></li>)}</ul>
     <h2>Live conversation</h2><LiveOrHandOff l={l} unit={p.unit} /></>
 }
@@ -149,7 +156,8 @@ function You({ quiz }: { quiz: () => void }) {
     <Reminder />
     <section className="measure"><h2>Your level</h2><p>{p.placed ? `The quiz put you at unit ${p.placed.unit} in ${LANG[set.lang].name} on ${new Date(p.placed.at).toLocaleDateString()}.` : `A two-minute quiz finds the right unit in ${LANG[set.lang].name}.`}</p><div className="controls"><button className="plain" onClick={quiz}>{p.placed ? 'Take the quiz again' : 'Take the quiz'}</button></div></section>
     <section className="measure"><h2>Answering</h2>
-      <Toggle on={set.mic && canListen} set={b => canListen && update(d => { d.set.mic = b })} note={canListen ? 'Your browser transcribes what you say and marks it. Chrome and Safari may send the sound to Google or Apple to do this.' : 'This browser can’t transcribe speech. Chrome, Edge and Safari can.'}>Check my speech with the microphone</Toggle>
+      <Toggle on={set.mic} set={b => update(d => { d.set.mic = b })} note="Fieldwork listens, marks what you said and moves on when you stop talking.">Listen to my answers</Toggle>
+      <EarSetting l={set.lang} /><p className="note">Without the download, Chrome and Safari do the listening and may send the sound to Google or Apple. That doesn’t work in a Home Screen app on iPhone.</p>
       <Toggle on={set.latin} set={b => update(d => { d.set.latin = b })} note="Turn this off as soon as you can read the alphabet. It slows you down after that.">Show Latin letters under Russian</Toggle></section>
     <section className="measure"><h2>Rewards</h2>
       <Toggle on={set.rewards} set={b => update(d => { d.set.rewards = b })} note="Points, runs, reels and streaks. Turn them off and the lessons stay the same.">Play for points</Toggle>
@@ -159,5 +167,5 @@ function You({ quiz }: { quiz: () => void }) {
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { replace(parse(await f.text())); setMsg('Progress imported.') } catch { setMsg('That file isn’t a Fieldwork export.') } }} />
       {msg && <p role="status">{msg}</p>}</section>
     <section className="measure"><h2>Offline</h2><Offline key={set.lang} l={set.lang} /></section>
-    <section className="measure"><h2>Credits</h2><p>Voices are synthetic, made with Supertonic 3. Word frequencies come from the OpenSubtitles lists by Hermit Dave (CC BY-SA 4.0). Fieldwork is independent and has no connection to the CIA, the State Department or any other agency.</p></section></>
+    <section className="measure"><h2>Credits</h2><p>Voices are synthetic, made with Supertonic 3. Word frequencies come from the OpenSubtitles lists by Hermit Dave (CC BY-SA 4.0). Listening uses NVIDIA’s FastConformer for Spanish and French and the Vosk small model for Russian (Apache 2.0). Fieldwork is independent and has no connection to the CIA, the State Department or any other agency.</p></section></>
 }

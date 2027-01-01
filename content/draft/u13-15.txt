@@ -1,0 +1,215 @@
+# 13 | Around the house | Share a home: who does what, what's broken, and what has to be bought.
+N.es | Object pronouns go before the verb (lo limpio) but stick to the end of a command or an infinitive: límpielo, voy a limpiarlo. Hay que + infinitive says what must be done, without saying by whom.
+N.fr | Object pronouns go before the verb: je le nettoie. In a command they follow it: nettoyez-le. Il faut + infinitive says what must be done, without saying by whom.
+N.ru | На́до and ну́жно + infinitive say what must be done; the person goes in the dative: мне на́до убра́ть. A finished job takes the perfective: я убра́л. A repeated one takes the imperfective: я убира́ю ка́ждую суббо́ту.
+S | Whose turn is it to wash the dishes? | ¿A quién le toca lavar los platos? | À qui le tour de faire la vaisselle ? | Чья о́чередь мыть посу́ду?
+S | I'll do it after dinner. | Lo hago después de la cena. | Je le ferai après le dîner. | Я сде́лаю э́то по́сле у́жина.
+S | We have to clean the kitchen. | Hay que limpiar la cocina. | Il faut nettoyer la cuisine. | На́до убра́ть ку́хню.
+S | The washing machine has stopped working. | La lavadora ha dejado de funcionar. | La machine à laver ne marche plus. | Стира́льная маши́на переста́ла рабо́тать.
+S | Did you take out the rubbish? | ¿Ha sacado la basura? | Vous avez sorti la poubelle ? | Вы вы́несли му́сор?
+S | Put it on the table, please. | Póngalo en la mesa, por favor. | Mettez-le sur la table, s'il vous plaît. | Положи́те э́то на стол, пожа́луйста.
+S | We've run out of milk. | Se nos ha acabado la leche. | Nous n'avons plus de lait. | У нас ко́нчилось молоко́.
+S | The neighbours are making noise again. | Los vecinos están haciendo ruido otra vez. | Les voisins font encore du bruit. | Сосе́ди опя́ть шумя́т.
+S | The rent is going up next year. | El alquiler sube el año que viene. | Le loyer augmente l'année prochaine. | В сле́дующем году́ аре́нда подорожа́ет.
+S | I'm looking for a flat with two rooms. | Busco un piso de dos habitaciones. | Je cherche un appartement de deux pièces. | Я ищу́ двухко́мнатную кварти́ру.
+S | Make yourself at home. | Está en su casa. | Faites comme chez vous. | Чу́вствуйте себя́ как до́ма.
+S | Could you turn off the light? | ¿Podría apagar la luz? | Pourriez-vous éteindre la lumière ? | Вы не могли́ бы вы́ключить свет?
+W | kitchen | la cocina | la cuisine | ку́хня
+W | table | la mesa | la table | стол
+W | chair | la silla | la chaise | стул
+W | plate | el plato | l'assiette | таре́лка
+W | glass | el vaso | le verre | стака́н
+W | knife | el cuchillo | le couteau | нож
+W | wall | la pared | le mur | стена́
+W | stairs | la escalera | l'escalier | ле́стница
+W | garden | el jardín | le jardin | сад
+W | neighbour | el vecino | le voisin | сосе́д
+W | flat, apartment | el piso | l'appartement | кварти́ра
+W | noise | el ruido | le bruit | шум
+W | dirty | sucio | sale | гря́зный
+W | empty | vacío | vide | пусто́й
+W | full | lleno | plein | по́лный
+W | to wash | lavar | laver | мыть
+W | to break | romper | casser | слома́ть
+W | to fix | arreglar | réparer | почини́ть
+W | to put | poner | mettre | положи́ть
+W | to throw away | tirar | jeter | вы́бросить
+D.es | Limpio la cocina. | use lo / la | La limpio.
+D.es | Tengo que lavar los platos. | use lo / la | Tengo que lavarlos.
+D.es | Ponga el vaso en la mesa. | use lo / la | Póngalo en la mesa.
+D.es | Saque la basura. | use lo / la | Sáquela.
+D.es | Limpiamos la casa. | hay que | Hay que limpiar la casa.
+D.es | Arreglamos la puerta. | hay que | Hay que arreglar la puerta.
+D.es | Apague la luz. | make it a polite question | ¿Podría apagar la luz?
+D.es | La lavadora funciona. | ha dejado de | La lavadora ha dejado de funcionar.
+D.fr | Je nettoie la cuisine. | use le / la | Je la nettoie.
+D.fr | Je dois laver les assiettes. | use le / la | Je dois les laver.
+D.fr | Mettez le verre sur la table. | use le / la | Mettez-le sur la table.
+D.fr | Sortez la poubelle. | use le / la | Sortez-la.
+D.fr | Nous nettoyons la maison. | il faut | Il faut nettoyer la maison.
+D.fr | Nous réparons la porte. | il faut | Il faut réparer la porte.
+D.fr | Éteignez la lumière. | make it a polite question | Pourriez-vous éteindre la lumière ?
+D.fr | La machine à laver marche. | ne ... plus | La machine à laver ne marche plus.
+D.ru | Я убира́ю ку́хню. | на́до | Мне на́до убра́ть ку́хню.
+D.ru | Он мо́ет посу́ду. | на́до | Ему́ на́до помы́ть посу́ду.
+D.ru | Мы чи́ним дверь. | на́до | Нам на́до почини́ть дверь.
+D.ru | Она́ выно́сит му́сор. | на́до | Ей на́до вы́нести му́сор.
+D.ru | Вы́ключите свет. | make it a polite question | Вы не могли́ бы вы́ключить свет?
+D.ru | Положи́те таре́лку на стол. | make it a polite question | Вы не могли́ бы положи́ть таре́лку на стол?
+D.ru | Молоко́ ко́нчилось. | у нас | У нас ко́нчилось молоко́.
+D.ru | Стира́льная маши́на рабо́тает. | переста́ла | Стира́льная маши́на переста́ла рабо́тать.
+M | I'm home! What a day. What's that smell in the kitchen? | Say you have to clean the kitchen. | ¡Ya estoy en casa! Qué día. ¿Qué es ese olor en la cocina? | Hay que limpiar la cocina. | Je suis rentré ! Quelle journée. C'est quoi, cette odeur dans la cuisine ? | Il faut nettoyer la cuisine. | Я до́ма! Ну и день. Чем э́то па́хнет на ку́хне? | На́до убра́ть ку́хню.
+M | I cleaned it on Monday. Today it isn't my turn. | Ask whose turn it is to wash the dishes. | Yo la limpié el lunes. Hoy no me toca a mí. | ¿A quién le toca lavar los platos? | Je l'ai nettoyée lundi. Aujourd'hui, ce n'est pas mon tour. | À qui le tour de faire la vaisselle ? | Я убира́л в понеде́льник. Сего́дня не моя́ о́чередь. | Чья о́чередь мыть посу́ду?
+M | Yours, I think. And my shirts are still in the machine. | Say the washing machine has stopped working. | A usted, creo. Y mis camisas siguen en la lavadora. | La lavadora ha dejado de funcionar. | À vous, je crois. Et mes chemises sont encore dans la machine. | La machine à laver ne marche plus. | Ва́ша, ка́жется. А мои́ руба́шки всё ещё в маши́не. | Стира́льная маши́на переста́ла рабо́тать.
+M | Again? All right, I'll call someone. Is there at least coffee with milk? | Say you've run out of milk. | ¿Otra vez? Bueno, llamaré a alguien. ¿Hay al menos café con leche? | Se nos ha acabado la leche. | Encore ? Bon, je vais appeler quelqu'un. Il y a au moins du café au lait ? | Nous n'avons plus de lait. | Опя́ть? Ла́дно, я кого́-нибудь вы́зову. Хотя́ бы ко́фе с молоко́м есть? | У нас ко́нчилось молоко́.
+M | I give up. I'm going to bed. And the dishes? | Say you'll do it after dinner. | Me rindo. Me voy a la cama. ¿Y los platos? | Lo hago después de la cena. | J'abandonne. Je vais me coucher. Et la vaisselle ? | Je le ferai après le dîner. | Сдаю́сь. Я пошёл спать. А посу́да? | Я сде́лаю э́то по́сле у́жина.
+T | Anna comes back to the house where she grew up. | Ana vuelve a la casa donde creció. | Anne revient dans la maison où elle a grandi. | А́нна возвраща́ется в дом, где она́ вы́росла.
+T | Nobody has lived here for three years. | Hace tres años que no vive nadie aquí. | Personne n'habite ici depuis trois ans. | Здесь уже́ три го́да никто́ не живёт.
+T | The kitchen is clean, and there is a glass on the table. | La cocina está limpia y hay un vaso en la mesa. | La cuisine est propre, et il y a un verre sur la table. | На ку́хне чи́сто, а на столе́ стои́т стака́н.
+T | The glass is still wet. | El vaso todavía está mojado. | Le verre est encore mouillé. | Стака́н ещё мо́крый.
+T | She asks the neighbour who has the other key. | Le pregunta al vecino quién tiene la otra llave. | Elle demande au voisin qui a l'autre clé. | Она́ спра́шивает сосе́да, у кого́ второ́й ключ.
+T | The neighbour closes the door without answering. | El vecino cierra la puerta sin contestar. | Le voisin ferme la porte sans répondre. | Сосе́д закрыва́ет дверь и ничего́ не отвеча́ет.
+
+# 14 | At the doctor's | Say what hurts and since when, follow instructions, and get what you need.
+N.es | Desde hace + time says how long something has been going on, with the verb in the present: me duele desde hace dos días. Tener que is a duty, debería is advice.
+N.fr | Depuis + time says how long something has been going on, with the verb in the present: j'ai mal depuis deux jours. Devoir in the present is a duty (vous devez), in the conditional it is advice (vous devriez).
+N.ru | Уже́ + time with the present says how long something has been going on: у меня́ уже́ два дня боли́т спина́. One thing боли́т, several боля́т. До́лжен is a duty, сто́ит is advice.
+S | What seems to be the problem? | ¿Qué le pasa? | Qu'est-ce qui ne va pas ? | На что жа́луетесь?
+S | My back has hurt for two days. | Me duele la espalda desde hace dos días. | J'ai mal au dos depuis deux jours. | У меня́ уже́ два дня боли́т спина́.
+S | I have a fever and a cough. | Tengo fiebre y tos. | J'ai de la fièvre et je tousse. | У меня́ температу́ра и ка́шель.
+S | I slept badly last night. | Anoche dormí mal. | J'ai mal dormi cette nuit. | Я пло́хо спал э́той но́чью.
+S | Take this three times a day after meals. | Tome esto tres veces al día después de comer. | Prenez ceci trois fois par jour après les repas. | Принима́йте э́то три ра́за в день по́сле еды́.
+S | You should rest for a few days. | Debería descansar unos días. | Vous devriez vous reposer quelques jours. | Вам сто́ит не́сколько дней отдохну́ть.
+S | Is it serious? | ¿Es grave? | C'est grave ? | Э́то серьёзно?
+S | I feel much better than yesterday. | Me siento mucho mejor que ayer. | Je me sens beaucoup mieux qu'hier. | Я чу́вствую себя́ гора́здо лу́чше, чем вчера́.
+S | I've caught a cold. | Me he resfriado. | J'ai attrapé un rhume. | Я простуди́лся.
+S | Do I need a prescription? | ¿Necesito una receta? | Il me faut une ordonnance ? | Мне ну́жен реце́пт?
+S | I'd like to make an appointment for Monday. | Quisiera pedir cita para el lunes. | Je voudrais prendre rendez-vous pour lundi. | Я хоте́л бы записа́ться на понеде́льник.
+S | Get well soon! | ¡Que se mejore! | Bon rétablissement ! | Выздора́вливайте!
+W | body | el cuerpo | le corps | те́ло
+W | back | la espalda | le dos | спина́
+W | arm | el brazo | le bras | рука́
+W | tooth | el diente | la dent | зуб
+W | throat | la garganta | la gorge | го́рло
+W | ear | la oreja | l'oreille | у́хо
+W | blood | la sangre | le sang | кровь
+W | health | la salud | la santé | здоро́вье
+W | fever, temperature | la fiebre | la fièvre | температу́ра
+W | tired | cansado | fatigué | уста́вший
+W | healthy | sano | en bonne santé | здоро́вый
+W | strong | fuerte | fort | си́льный
+W | weak | débil | faible | сла́бый
+W | dead | muerto | mort | мёртвый
+W | nurse | la enfermera | l'infirmière | медсестра́
+W | to hurt | doler | faire mal | боле́ть
+W | to rest | descansar | se reposer | отдыха́ть
+W | to breathe | respirar | respirer | дыша́ть
+W | to take | tomar | prendre | взять
+W | to smoke | fumar | fumer | кури́ть
+D.es | Me duele la cabeza. | desde hace dos días | Me duele la cabeza desde hace dos días.
+D.es | Tengo fiebre. | desde el lunes | Tengo fiebre desde el lunes.
+D.es | Descanse. | debería | Debería descansar.
+D.es | No fume. | debería | No debería fumar.
+D.es | Vaya al médico. | tiene que | Tiene que ir al médico.
+D.es | Me duele el diente. | los dientes | Me duelen los dientes.
+D.es | Me siento bien. | mejor que ayer | Me siento mejor que ayer.
+D.es | Duermo mal. | anoche | Anoche dormí mal.
+D.fr | J'ai mal à la tête. | depuis deux jours | J'ai mal à la tête depuis deux jours.
+D.fr | J'ai de la fièvre. | depuis lundi | J'ai de la fièvre depuis lundi.
+D.fr | Reposez-vous. | vous devriez | Vous devriez vous reposer.
+D.fr | Ne fumez pas. | vous devriez | Vous ne devriez pas fumer.
+D.fr | Allez chez le médecin. | vous devez | Vous devez aller chez le médecin.
+D.fr | J'ai mal à la gorge. | le dos | J'ai mal au dos.
+D.fr | Je me sens bien. | mieux qu'hier | Je me sens mieux qu'hier.
+D.fr | Je dors mal. | cette nuit | J'ai mal dormi cette nuit.
+D.ru | У меня́ боли́т голова́. | уже́ два дня | У меня́ уже́ два дня боли́т голова́.
+D.ru | У неё температу́ра. | с понеде́льника | У неё температу́ра с понеде́льника.
+D.ru | Отдохни́те. | вам сто́ит | Вам сто́ит отдохну́ть.
+D.ru | Не кури́те. | вам не сто́ит | Вам не сто́ит кури́ть.
+D.ru | Иди́те к врачу́. | вы должны́ | Вы должны́ пойти́ к врачу́.
+D.ru | У меня́ боли́т зуб. | зу́бы | У меня́ боля́т зу́бы.
+D.ru | Я чу́вствую себя́ хорошо́. | лу́чше, чем вчера́ | Я чу́вствую себя́ лу́чше, чем вчера́.
+D.ru | Я пло́хо сплю. | э́той но́чью | Я пло́хо спал э́той но́чью.
+M | Come in, sit down. What seems to be the problem? | Say your back has hurt for two days. | Pase, siéntese. ¿Qué le pasa? | Me duele la espalda desde hace dos días. | Entrez, asseyez-vous. Qu'est-ce qui ne va pas ? | J'ai mal au dos depuis deux jours. | Проходи́те, сади́тесь. На что жа́луетесь? | У меня́ уже́ два дня боли́т спина́.
+M | Do you have any other symptoms? | Say you have a fever and a cough. | ¿Tiene algún otro síntoma? | Tengo fiebre y tos. | Vous avez d'autres symptômes ? | J'ai de la fièvre et je tousse. | Есть други́е симпто́мы? | У меня́ температу́ра и ка́шель.
+M | Breathe in. And again. Hmm. | Ask if it's serious. | Respire. Otra vez. Mmm. | ¿Es grave? | Respirez. Encore une fois. Hum. | C'est grave ? | Вдохни́те. Ещё раз. Хм. | Э́то серьёзно?
+M | No, it's a cold. I'll give you something stronger for your back. | Ask if you need a prescription. | No, es un resfriado. Le daré algo más fuerte para la espalda. | ¿Necesito una receta? | Non, c'est un rhume. Je vais vous donner quelque chose de plus fort pour le dos. | Il me faut une ordonnance ? | Нет, э́то просту́да. Для спины́ я дам вам что́-нибудь посильне́е. | Мне ну́жен реце́пт?
+M | Yes, here it is. Come back if it doesn't get better this week. | Ask for an appointment for Monday. | Sí, aquí la tiene. Vuelva si no mejora esta semana. | Quisiera pedir cita para el lunes. | Oui, la voici. Revenez si ça ne va pas mieux cette semaine. | Je voudrais prendre rendez-vous pour lundi. | Да, вот он. Приходи́те, е́сли на э́той неде́ле не ста́нет лу́чше. | Я хоте́л бы записа́ться на понеде́льник.
+T | In the bathroom Anna finds medicine for the heart. | En el baño Ana encuentra una medicina para el corazón. | Dans la salle de bains, Anne trouve un médicament pour le cœur. | В ва́нной А́нна нахо́дит лека́рство от се́рдца.
+T | On the box is a name she doesn't know. | En la caja hay un nombre que no conoce. | Sur la boîte, il y a un nom qu'elle ne connaît pas. | На коро́бке и́мя, кото́рого она́ не зна́ет.
+T | At the pharmacy they tell her that an old man bought it. | En la farmacia le dicen que lo compró un hombre mayor. | À la pharmacie, on lui dit qu'un vieil homme l'a acheté. | В апте́ке ей говоря́т, что его́ купи́л пожило́й мужчи́на.
+T | He comes every month, always on the first Tuesday. | Viene todos los meses, siempre el primer martes. | Il vient tous les mois, toujours le premier mardi. | Он прихо́дит ка́ждый ме́сяц, всегда́ в пе́рвый вто́рник.
+T | He walks slowly and never takes off his hat. | Camina despacio y nunca se quita el sombrero. | Il marche lentement et n'enlève jamais son chapeau. | Он хо́дит ме́дленно и никогда́ не снима́ет шля́пу.
+T | Anna counts the days: the first Tuesday is tomorrow. | Ana cuenta los días: el primer martes es mañana. | Anne compte les jours : le premier mardi, c'est demain. | А́нна счита́ет дни: пе́рвый вто́рник уже́ за́втра.
+
+# 15 | Money well spent | Compare, try on, bargain, and take something back.
+N.es | Compare with más ... que and menos ... que; the best one is el mejor. Este is the one here, ese the one there. Quedarle a alguien is how clothes fit: me queda grande.
+N.fr | Compare with plus ... que and moins ... que; the best one is le meilleur. Celui-ci is this one, celui-là that one. Aller à quelqu'un is how clothes fit: ça me va.
+N.ru | Compare with a form in -ее or -е plus чем: деше́вле, чем тот. The most is са́мый: са́мый дешёвый. Э́тот is this one, тот that one. Мне идёт says something suits you.
+S | I'm just looking, thank you. | Solo estoy mirando, gracias. | Je regarde seulement, merci. | Я про́сто смотрю́, спаси́бо.
+S | Can I try this on? | ¿Puedo probarme esto? | Je peux l'essayer ? | Мо́жно э́то приме́рить?
+S | It's too big for me. | Me queda demasiado grande. | C'est trop grand pour moi. | Мне э́то велико́.
+S | Do you have it in a smaller size? | ¿Lo tiene en una talla más pequeña? | Vous l'avez dans une taille plus petite ? | У вас есть разме́р поме́ньше?
+S | This one is cheaper than that one. | Este es más barato que ese. | Celui-ci est moins cher que celui-là. | Э́тот деше́вле, чем тот.
+S | Can you give me a better price? | ¿Me puede hacer un precio mejor? | Vous pouvez me faire un meilleur prix ? | Вы мо́жете сде́лать мне ски́дку?
+S | I'd like to return this. | Quisiera devolver esto. | Je voudrais rendre ceci. | Я хоте́л бы э́то верну́ть.
+S | I bought it here last week. | Lo compré aquí la semana pasada. | Je l'ai acheté ici la semaine dernière. | Я купи́л э́то здесь на про́шлой неде́ле.
+S | Here is the receipt. | Aquí tiene el recibo. | Voici le ticket de caisse. | Вот чек.
+S | I want my money back. | Quiero que me devuelvan el dinero. | Je veux être remboursé. | Я хочу́ верну́ть свои́ де́ньги.
+S | I'll take the blue one. | Me llevo el azul. | Je prends le bleu. | Я возьму́ си́ний.
+S | It was a bargain. | Fue una ganga. | C'était une bonne affaire. | Э́то была́ вы́годная поку́пка.
+W | price | el precio | le prix | цена́
+W | size | la talla | la taille | разме́р
+W | clothes | la ropa | les vêtements | оде́жда
+W | shirt | la camisa | la chemise | руба́шка
+W | trousers | los pantalones | le pantalon | брю́ки
+W | dress | el vestido | la robe | пла́тье
+W | shoes | los zapatos | les chaussures | ту́фли
+W | hat | el sombrero | le chapeau | шля́па
+W | coat | el abrigo | le manteau | пальто́
+W | gift | el regalo | le cadeau | пода́рок
+W | blue | azul | bleu | си́ний
+W | green | verde | vert | зелёный
+W | yellow | amarillo | jaune | жёлтый
+W | cheap | barato | bon marché | дешёвый
+W | rich | rico | riche | бога́тый
+W | poor | pobre | pauvre | бе́дный
+W | to sell | vender | vendre | прода́ть
+W | to pay | pagar | payer | плати́ть
+W | to give back | devolver | rendre | верну́ть
+W | to try, to taste | probar | essayer | попро́бовать
+D.es | Este abrigo es barato. | que ese | Este abrigo es más barato que ese.
+D.es | Esta camisa es cara. | que esa | Esta camisa es más cara que esa.
+D.es | Es un buen precio. | el mejor | Es el mejor precio.
+D.es | Me queda grande. | pequeño | Me queda pequeño.
+D.es | ¿Tiene una talla grande? | más | ¿Tiene una talla más grande?
+D.es | Quiero devolver los zapatos. | use lo / la | Quiero devolverlos.
+D.es | Compro un regalo. | la semana pasada | Compré un regalo la semana pasada.
+D.es | Me llevo el verde. | la camisa | Me llevo la camisa verde.
+D.fr | Ce manteau est cher. | que celui-là | Ce manteau est plus cher que celui-là.
+D.fr | Cette robe est belle. | que celle-là | Cette robe est plus belle que celle-là.
+D.fr | C'est un bon prix. | le meilleur | C'est le meilleur prix.
+D.fr | C'est trop grand pour moi. | petit | C'est trop petit pour moi.
+D.fr | Vous avez une grande taille ? | plus | Vous avez une plus grande taille ?
+D.fr | Je veux rendre les chaussures. | use le / la | Je veux les rendre.
+D.fr | J'achète un cadeau. | la semaine dernière | J'ai acheté un cadeau la semaine dernière.
+D.fr | Je prends le vert. | la chemise | Je prends la chemise verte.
+D.ru | Э́то пальто́ дешёвое. | чем то | Э́то пальто́ деше́вле, чем то.
+D.ru | Э́та руба́шка дорога́я. | чем та | Э́та руба́шка доро́же, чем та.
+D.ru | Э́то дешёвый магази́н. | са́мый | Э́то са́мый дешёвый магази́н.
+D.ru | Мне э́то велико́. | мало́ | Мне э́то мало́.
+D.ru | У вас есть большо́й разме́р? | побо́льше | У вас есть разме́р побо́льше?
+D.ru | Я хочу́ верну́ть ту́фли. | их | Я хочу́ их верну́ть.
+D.ru | Я покупа́ю пода́рок. | на про́шлой неде́ле | Я купи́л пода́рок на про́шлой неде́ле.
+D.ru | Я возьму́ зелёный. | руба́шку | Я возьму́ зелёную руба́шку.
+M | Good afternoon. Can I help you with something? | Say you're just looking. | Buenas tardes. ¿Le puedo ayudar en algo? | Solo estoy mirando, gracias. | Bonjour. Je peux vous aider ? | Je regarde seulement, merci. | До́брый день. Вам помо́чь? | Я про́сто смотрю́, спаси́бо.
+M | That coat is the last one we have. It would look very good on you. | Ask to try it on. | Ese abrigo es el último que nos queda. Le quedaría muy bien. | ¿Puedo probarme esto? | Ce manteau est le dernier qui nous reste. Il vous irait très bien. | Je peux l'essayer ? | Э́то после́днее пальто́, кото́рое у нас оста́лось. Оно́ вам о́чень пойдёт. | Мо́жно э́то приме́рить?
+M | Well? How is it? | Say it's too big for you. | ¿Y bien? ¿Cómo le queda? | Me queda demasiado grande. | Alors ? Comment ça vous va ? | C'est trop grand pour moi. | Ну что? Как вам? | Мне э́то велико́.
+M | It's the fashion now. For you, one hundred and eighty. | Ask for a better price. | Ahora se lleva así. Para usted, ciento ochenta. | ¿Me puede hacer un precio mejor? | C'est la mode maintenant. Pour vous, cent quatre-vingts. | Vous pouvez me faire un meilleur prix ? | Сейча́с так но́сят. Для вас сто во́семьдесят. | Вы мо́жете сде́лать мне ски́дку?
+M | One hundred and fifty, and the blue hat as a gift. My last offer. | Say you'll take the blue one. | Ciento cincuenta, y el sombrero azul de regalo. Es mi última oferta. | Me llevo el azul. | Cent cinquante, et le chapeau bleu en cadeau. C'est ma dernière offre. | Je prends le bleu. | Сто пятьдеся́т, и си́няя шля́па в пода́рок. Э́то моё после́днее предложе́ние. | Я возьму́ си́ний.
+T | On Tuesday Anna waits across from the pharmacy. | El martes Ana espera enfrente de la farmacia. | Mardi, Anne attend en face de la pharmacie. | Во вто́рник А́нна ждёт напро́тив апте́ки.
+T | The old man comes out with a small bag. | El hombre mayor sale con una bolsa pequeña. | Le vieil homme sort avec un petit sac. | Пожило́й мужчи́на выхо́дит с ма́леньким паке́том.
+T | He goes into a shop that sells old watches. | Entra en una tienda que vende relojes antiguos. | Il entre dans un magasin qui vend de vieilles montres. | Он захо́дит в магази́н, где продаю́т стари́нные часы́.
+T | He doesn't want to buy anything; he wants to sell. | No quiere comprar nada, quiere vender. | Il ne veut rien acheter, il veut vendre. | Он ничего́ не хо́чет покупа́ть, он хо́чет прода́ть.
+T | Anna recognises the watch: it belonged to her father. | Ana reconoce el reloj: era de su padre. | Anne reconnaît la montre : c'était celle de son père. | А́нна узнаёт часы́: они́ принадлежа́ли её отцу́.
+T | The price is higher than she can pay. | El precio es más alto de lo que puede pagar. | Le prix est plus élevé que ce qu'elle peut payer. | Цена́ вы́ше, чем она́ мо́жет заплати́ть.

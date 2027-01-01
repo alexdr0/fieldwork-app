@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { LANG, type Lang } from './course'
+import { LANG, solo, type Lang } from './course'
 /** FNV-1a over UTF-8. Must match key() in scripts/make_audio.py. */
 export function key(t: string) {
   let h = 0x811c9dc5
@@ -14,7 +14,7 @@ const HIS: Record<Lang, RegExp> = {
   fr: /je (me )?suis .*(perdu|désolé|occupé|fatigué|allé|venu|parti|arrivé|sûr)(?!\p{L})/iu,
   ru: /(?<!\p{L})я .*\p{L}(л|лся|ёл|ден|сен|рен)(?!\p{L})/iu,
 }
-export const reader = (text: string, l: Lang, voice: number) => (voice === 0 && HIS[l].test(text.replace(/\u0301/g, '')) ? 1 : voice)
+export const reader = (text: string, l: Lang, voice: number) => solo(l).get(text) ?? (voice === 0 && HIS[l].test(text.replace(/\u0301/g, '')) ? 1 : voice)
 let el: HTMLAudioElement | null = null
 let stopCurrent: (() => void) | null = null
 const subs = new Set<(t: string | null) => void>()
@@ -34,9 +34,12 @@ function fallback(text: string, l: Lang, rate: number) {
     speechSynthesis.speak(u)
   })
 }
+let talking: Promise<void> | null = null
+/** Resolves when nothing is playing, so the microphone doesn't hear the app. */
+export async function idle() { while (talking) { const t = talking; await t; if (talking === t) talking = null } }
 /** Plays a line and resolves when it ends. Course lines are recordings; anything else uses the browser's voice. */
-export async function play(text: string, l: Lang, voice = 0, rate = 1): Promise<void> {
-  stop()
+export function play(text: string, l: Lang, voice = 0, rate = 1): Promise<void> { stop(); const t = sing(text, l, voice, rate); talking = t; return t }
+async function sing(text: string, l: Lang, voice: number, rate: number): Promise<void> {
   el ??= new Audio()
   const a = el
   tell(text)

@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { ask as askAI, canHelp, helper, helping, options, orKey, orReturn, orSignIn, orSignOut, setHelping, status as look, type Msg, type Option, type Status } from './ai'
 import { LANG, type Lang } from './course'
 import { addCustom, brief, parseDebrief, update, updateLang, useDB } from './store'
-import { useListen, canListen } from './audio'
+import { play } from './audio'
+import { useHear, wakeMic, way } from './ears'
+import { EarOffer, Hearing, MicButton } from './hearing'
 
 const json = (path: string) => helper(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
 const back = typeof location !== 'undefined' && location.search.includes('code=') ? orReturn() : Promise.resolve(null)
@@ -33,7 +35,7 @@ export function Live({ l, unit }: { l: Lang; unit: number }) {
 function Talk({ o, l, unit }: { o: Option; l: Lang; unit: number }) {
   const p = useDB().by[l]
   const [msgs, setMsgs] = useState<Msg[]>([]), [txt, setTxt] = useState(''), [busy, setBusy] = useState(false), [err, setErr] = useState(''), [load, setLoad] = useState(''), [found, setFound] = useState<{ en: string; t: string }[]>([]), [note, setNote] = useState('')
-  const sys = useRef(''), mic = useListen(l), ctl = useRef<AbortController | null>(null)
+  const sys = useRef(''), ear = useHear(l, [], t => t.trim() && send(t)), [voice, setVoice] = useState(false), vr = useRef(false), ctl = useRef<AbortController | null>(null)
   useEffect(() => () => ctl.current?.abort(), [])
   const keep = (f: { en: string; t: string }[]) => { const n = addCustom(l, f); updateLang(l, q => { q.misses = [...f.map(x => ({ at: Date.now(), cue: x.en, t: x.t })), ...q.misses].slice(0, 40) }); setFound([]); setNote(n ? `${n} added. They come up first under New.` : 'You already have these.') }
   const run = async (h: Msg[]) => {
@@ -45,18 +47,21 @@ function Talk({ o, l, unit }: { o: Option; l: Lang; unit: number }) {
       if (f.length) o.careful ? keep(f) : setFound(f)
     } catch (e: any) { if (c.signal.aborted) return; setErr(e.message || 'The reply failed.'); setMsgs(out ? [...h, { role: 'assistant', content: out }] : h) }
     setLoad(''); setBusy(false)
+    // Hands-free: read the reply aloud, then listen for yours.
+    if (vr.current && out && !c.signal.aborted) { await play(out.replace(/\([^)]*\)/g, ''), l, 0); if (vr.current && !c.signal.aborted) ear.start() }
   }
   const begin = () => { sys.current = brief(l, unit, p); setNote(''); setFound([]); run([{ role: 'user', content: 'Begin the scene.' }]) }
-  const send = (s: string) => { if (!s.trim() || busy) return; mic.end(); mic.clear(); setTxt(''); run([...msgs, { role: 'user', content: s.trim() }]) }
+  const send = (s: string) => { if (!s.trim() || busy) return; ear.cancel(); setTxt(''); run([...msgs, { role: 'user', content: s.trim() }]) }
   return <>
     {!o.careful && <p className="note">Small models keep a conversation going, but they make mistakes{l === 'ru' ? ', most of all in Russian' : ''}. Don’t learn new forms from them.</p>}
     {msgs.length > 1 || busy ? <ol className="chat" aria-live="polite">{msgs.slice(1).map((m, i) => <li key={i} className={m.role} lang={l}>{m.content || load || '…'}</li>)}</ol> : null}
     {err && <p className="alert" role="alert">{err}</p>}{note && <p role="status">{note}</p>}
     {found.length > 0 && <div className="controls"><button className="plain" onClick={() => keep(found)}>Add {found.length} {found.length === 1 ? 'correction' : 'corrections'} to my phrases</button></div>}
-    {msgs.length < 2 ? <button className="main" onClick={begin} disabled={busy}>Begin the scene</button> : <form onSubmit={e => { e.preventDefault(); send(mic.on ? mic.text : txt) }}>
-      <input aria-label={`Your line in ${LANG[l].name}`} lang={l} value={mic.on ? mic.text : txt} readOnly={mic.on} onChange={e => setTxt(e.target.value)} placeholder="Your line" />
-      {canListen && <button type="button" className="plain" onClick={() => { if (mic.on) { setTxt(mic.text); mic.end() } else mic.start() }}>{mic.on ? 'Stop' : 'Speak'}</button>}
+    {msgs.length < 2 ? <button className="main" onClick={begin} disabled={busy}>Begin the scene</button> : <form onSubmit={e => { e.preventDefault(); send(txt) }}>
+      <input aria-label={`Your line in ${LANG[l].name}`} lang={l} value={txt} onChange={e => setTxt(e.target.value)} placeholder="Your line" />
+      
       <button className="main" disabled={busy}>Send</button><button type="button" className="quiet" disabled={busy} onClick={() => send('stop')}>End and correct me</button></form>}
+    {msgs.length > 1 && (way(l) ? <div className="row"><MicButton ear={ear} /><Hearing ear={ear} /><button type="button" className="quiet" aria-pressed={voice} onClick={() => { wakeMic(); vr.current = !voice; setVoice(!voice); if (!voice && !busy) ear.start(); else ear.cancel() }}>{voice ? 'Stop hands-free' : 'Hands-free'}</button></div> : <EarOffer l={l} />)}{ear.err && <p className="note">{ear.err}</p>}
   </>
 }
 

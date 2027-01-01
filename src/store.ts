@@ -21,6 +21,8 @@ export type PerLang = {
   drills: Record<string, { n: number; ok: number; ms: number }>
   ear: Record<string, { n: number; ok: number; last: number[] }>
   missions: Record<number, number>
+  /** Best result for each scenario, in stars. */
+  scenes?: Record<number, number>
   stories: Record<number, number>
   letters: Record<string, number>
   misses: Miss[]
@@ -62,7 +64,7 @@ export function parse(s: string): DB {
   if (!LANGS.includes(db.set.lang)) db.set.lang = 'es'
   for (const l of LANGS) {
     const p = { ...fresh(), ...j.by[l] }
-    p.unit = Math.min(12, Math.max(1, Math.round(p.unit) || 1))
+    p.unit = Math.min(course('es').length, Math.max(1, Math.round(p.unit) || 1))
     for (const [id, c] of Object.entries(p.cards) as [string, any][]) {
       c.due = new Date(c.due); if (c.last_review) c.last_review = new Date(c.last_review)
       if (isNaN(+c.due) || !Number.isFinite(c.stability)) delete p.cards[id]
@@ -106,7 +108,7 @@ export function unseen(l: Lang, n: number, p = db.by[l]) {
   const all = items(l, p).filter(i => !p.cards[i.id])
   const own = all.filter(i => i.k === 'x')
   const out = [...own]
-  for (let u = p.unit; u <= 12 && out.length < n; u++) {
+  for (let u = p.unit; u <= course(l).length && out.length < n; u++) {
     const s = all.filter(i => i.unit === u && i.k === 's'), w = all.filter(i => i.unit === u && i.k === 'w')
     while (s.length || w.length) { out.push(...s.splice(0, 2), ...w.splice(0, 3)) }
   }
@@ -161,7 +163,7 @@ export const hours = (log: DB['log'], l: Lang) => log.filter(x => x.lang === l).
 export function brief(l: Lang, unit: number, p = db.by[l]) {
   const u = course(l)[unit - 1], n = LANG[l].name
   const miss = p.misses.slice(0, 5).map(m => `"${m.cue.slice(0, 60)}"`).join('; ')
-  return `You are my ${n} conversation partner. I have finished ${Math.max(0, unit - 1)} of 12 beginner units and I am on "${u.title}": ${u.goal}
+  return `You are my ${n} conversation partner. I have finished ${Math.max(0, unit - 1)} of ${course(l).length} units and I am on "${u.title}": ${u.goal}
 
 Play this scene with me in ${n}: you start, and your character wants something from me. Use short sentences and common words. One or two sentences per turn, then wait for me. If I make a mistake that matters, don't give me the answer. Ask me to try again with a hint, once, then move on. Use English only if I say "help".
 ${miss ? `Steer the scene so I have to say these, which I got wrong recently: ${miss}.\n` : ''}After about 12 turns, or when I say "stop", end with a list of my mistakes, one per line, in exactly this form:

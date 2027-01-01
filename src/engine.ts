@@ -1,5 +1,5 @@
 import { ALPHABET, bare, contrasts, course, earVoice, type Contrast, type Drill, type Item, type Lang, type Letter, type Line, type Turn } from './course'
-import { lesson, MINUTES } from './lessons'
+import { lesson, MINUTES, MIX } from './lessons'
 import { due, get, items, lettersLeft, unseen, type Challenge, type Station } from './store'
 
 /**
@@ -38,10 +38,12 @@ const mix = <X,>(a: X[], r: () => number) => { const b = [...a]; for (let i = b.
 const LEVEL = { easy: { cap: 3, back: 0.7, ahead: 0.94, run: 8 }, normal: { cap: 5, back: 0.62, ahead: 0.88, run: 6 }, hard: { cap: 7, back: 0.5, ahead: 0.82, run: 4 } } as const
 
 export function open(l: Lang, unit?: number, n?: number, rnd = Math.random): Flow {
-  const db = get(), p = db.by[l], x = lesson(l, unit, n), u = course(l)[x.unit - 1]
+  const db = get(), p = db.by[l], x0 = lesson(l, unit, n), mixed = x0.n === MIX,
+    // A mix takes its conversation and story from any unit you have been through.
+    x = mixed ? { ...x0, unit: 1 + Math.floor(rnd() * Math.min(p.unit, course(l).length)) } : x0, u = course(l)[x.unit - 1]
   const at = (i: Item) => p.cards[i.id]
   const known = items(l).filter(i => at(i))
-  const old = course(l).slice(0, x.unit - 1).flatMap(u => u.drills).filter(d => p.drills[d.id]).sort((a, b) => p.drills[b.id].ms - p.drills[a.id].ms).slice(0, 8)
+  const old = course(l).slice(0, (mixed ? p.unit : x.unit) - 1).flatMap(u => u.drills).filter(d => p.drills[d.id]).sort((a, b) => p.drills[b.id].ms - p.drills[a.id].ms).slice(0, mixed ? 24 : 8)
   const todo = u.drills.filter(d => !p.drills[d.id]?.ok), redo = u.drills.filter(d => p.drills[d.id]?.ok)
   const last = p.form && Date.now() - p.form.at < 3 * 864e5 ? p.form.v : 0.8
   return {
@@ -49,9 +51,9 @@ export function open(l: Lang, unit?: number, n?: number, rnd = Math.random): Flo
     // Yesterday's form carries over a little, so a lesson doesn't start from zero.
     count: 0, form: Math.min(0.86, Math.max(0.7, last)), run: 0, bad: 0, zone: 'hold', shifts: [],
     budget: Object.fromEntries(x.legs.map(g => [g.s, g.min * 60])), spent: {},
-    active: [], fresh: x.unit === p.unit ? unseen(l, 40) : u.items.filter(i => !at(i)), review: due(l), known,
-    easy: known.filter(i => i.unit <= x.unit).sort((a, b) => at(b).stability - at(a).stability).slice(0, 24),
-    drills: [...todo, ...mix([...redo, ...old], rnd)], noted: todo.length < u.drills.length, turns: [...u.mission], lines: [...u.story], talked: false,
+    active: [], fresh: mixed ? [] : x.unit === p.unit ? unseen(l, 40) : u.items.filter(i => !at(i)), review: due(l), known,
+    easy: (mixed ? mix(known, rnd) : known.filter(i => i.unit <= x.unit).sort((a, b) => at(b).stability - at(a).stability)).slice(0, mixed ? 60 : 24),
+    drills: [...todo, ...mix([...redo, ...old], rnd)], noted: mixed || todo.length < u.drills.length, turns: [...u.mission], lines: [...u.story], talked: false,
     lastMatch: 0, lastEar: 0, lastKind: '', lastLetter: '', first: { n: 0, ok: 0 }, met: new Set(), rnd,
   }
 }

@@ -4,7 +4,7 @@ import { play, stop } from './audio'
 import { hasCloud, useCloud } from './cloud'
 import { LANG, LANGS, course, type Lang } from './course'
 import { Guide } from './guide'
-import { answerQuiz, lessonsLeft, newQuiz, place, placed, question, quizOver } from './lessons'
+import { answerQuiz, lessonsLeft, newQuiz, UNITS, place, placed, question, quizOver } from './lessons'
 import { get, update, useDB } from './store'
 import { Dial, Speaker, T, useKeys } from './ui'
 
@@ -20,7 +20,7 @@ export function PlacementQuiz({ l, done, skip }: { l: Lang; done: (unit: number)
   useKeys(end ? {} : Object.fromEntries(q.opts.map((o, i) => [String(i + 1), () => pick(o.id)])))
   if (end) { const u = course(l)[end - 1]; return <div className="stage wide"><h1>{end === 1 ? 'Start from the beginning' : `Start at unit ${end}`}</h1>
     <p className="lead">{u.title}. {u.goal}</p>
-    <p>{end === 1 ? 'The first lessons will go quickly if you know some of this already.' : `Units 1 to ${end - 1} go into recall over the next few days. If you have lost some of it, you will find out there.`}{end === 12 && ' This is a beginner course, so you may be past most of it.'}</p>
+    <p>{end === 1 ? 'The first lessons will go quickly if you know some of this already.' : `Units 1 to ${end - 1} go into recall over the next few days. If you have lost some of it, you will find out there.`}{end === UNITS && ' That is the last unit, so you may be past most of this course.'}</p>
     <div className="marks"><button className="main" onClick={() => { place(l, end); done(end) }}>{end === 1 ? 'Continue' : `Start at unit ${end}`}</button>{end > 1 && <button className="plain" onClick={() => { place(l, 1); done(1) }}>Start from unit 1</button>}</div></div> }
   return <div className="stage wide" key={z.n}>
     <p className="ask">{q.ear ? 'What did you hear?' : `How do you say this in ${LANG[l].name}?`}</p>
