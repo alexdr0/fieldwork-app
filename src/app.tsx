@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { canListen, stop, unlock } from './audio'
 import { LANG, LANGS, course, type Lang } from './course'
+import { Friends, FriendsToday, Profile, RecoveryCode } from './account'
+import { erase, useCloud } from './cloud'
 import { Finishes, Meter, PRIZES, Reels, Standing, resetRun, stationDone, wake } from './game'
 import { InstallHint, Offline } from './install'
 import { MINUTES, SYLLABUS, complete, lesson, pace, paceWords, topUp } from './lessons'
@@ -10,10 +12,10 @@ import { PacePage } from './pace'
 import { Reminder } from './reminder'
 import { PlacementQuiz, Welcome } from './start'
 import { Run, type Tally } from './stations'
-import { STATION, addCustom, brief, due, empty, get, lettersLeft, parse, parseDebrief, replace, saveFailed, update, updateLang, useDB, type Leg, type Station } from './store'
+import { STATION, addCustom, brief, due, get, lettersLeft, parse, parseDebrief, replace, saveFailed, update, updateLang, useDB, type Leg, type Station } from './store'
 import { Dial, Lamp, Scale, Sound, Speaker, T, Toggle, Tx } from './ui'
 
-const PAGES = { today: 'Today', plan: 'Plan', practice: 'Practice', pace: 'Pace', you: 'You', method: 'Method' } as const
+const PAGES = { today: 'Today', plan: 'Plan', practice: 'Practice', pace: 'Pace', you: 'You', method: 'Method', friends: 'Friends' } as const
 type Page = keyof typeof PAGES
 const readHash = (): Page => { const h = location.hash.slice(2) as Page; return h in PAGES ? h : 'today' }
 const min1 = (n: number) => (n < 1 ? 'under 1 min' : `${Math.round(n)} min`)
@@ -21,7 +23,7 @@ const min1 = (n: number) => (n < 1 ? 'under 1 min' : `${Math.round(n)} min`)
 /** n is the lesson's place in its unit. Practice has none, and doesn't move the plan. */
 type Active = { l: Lang; legs: Leg[]; unit: number; n?: number; title: string }
 export function App() {
-  const db = useDB(), l = db.set.lang
+  const db = useDB(), l = db.set.lang, cloud = useCloud()
   const [page, setPage] = useState<Page>(readHash), [run, setRun] = useState<Active | null>(null), [quiz, setQuiz] = useState(false)
   useEffect(() => { const f = () => { setPage(readHash()); setRun(null); setQuiz(false); scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   useEffect(() => { document.title = run ? 'Lesson | Fieldwork' : page === 'today' ? 'Fieldwork: Spanish, French and Russian' : `${PAGES[page]} | Fieldwork` }, [page, run])
@@ -29,13 +31,14 @@ export function App() {
   const go = (unit?: number, n?: number) => { const x = lesson(l, unit, n); start({ legs: x.legs, unit: x.unit, n: x.n, title: x.name }) }
   const one = (s: Station, unit = get().by[l].unit) => start({ legs: [{ s, min: MINUTES }], unit, title: STATION[s].name })
   useEffect(() => { document.documentElement.dataset.finish = db.set.rewards ? db.game.finish : 'graphite' }, [db.game.finish, db.set.rewards])
-  useEffect(() => { document.body.classList.toggle('in', !!run || quiz || !db.set.ready) }, [run, quiz, db.set.ready])
+  useEffect(() => { document.body.classList.toggle('in', !!run || quiz || !db.set.ready || !!cloud.code) }, [run, quiz, db.set.ready, cloud.code])
+  if (cloud.code) return <RecoveryCode />
   if (!db.set.ready) return <Welcome />
   if (run) return <Session key={`${run.unit}.${run.n}.${run.title}`} {...run} quit={() => setRun(null)} />
   if (quiz) return <main className="welcome"><PlacementQuiz l={l} done={() => { setQuiz(false); location.hash = '#/plan' }} skip={() => setQuiz(false)} /></main>
   return <>
     <header><a href="#/today" className="brand">Fieldwork</a>
-      <nav aria-label="Main">{(Object.keys(PAGES) as Page[]).filter(p => p !== 'method').map(p => <a key={p} href={`#/${p}`} aria-current={p === page || (p === 'you' && page === 'method') ? 'page' : undefined}>{PAGES[p]}</a>)}</nav></header>
+      <nav aria-label="Main">{(Object.keys(PAGES) as Page[]).filter(p => p !== 'method' && p !== 'friends').map(p => <a key={p} href={`#/${p}`} aria-current={p === page || (p === 'you' && (page === 'method' || page === 'friends')) ? 'page' : undefined}>{PAGES[p]}</a>)}</nav></header>
     {saveFailed && <p className="alert" role="alert">This browser isn’t saving your progress. Leave private browsing, or export a copy under You before you close the page.</p>}
     <main>
       {page === 'today' && <><InstallHint /><Today go={go} /></>}
@@ -43,6 +46,7 @@ export function App() {
       {page === 'practice' && <Practice go={one} />}
       {page === 'pace' && <PacePage languages={<Languages />} />}
       {page === 'method' && <Method />}
+      {page === 'friends' && <Friends />}
       {page === 'you' && <You />}
     </main>
   </>
@@ -73,6 +77,7 @@ function Today({ go }: { go: (unit?: number, n?: number) => void }) {
     </section>
     <p className="paceline"><a href="#/pace"><Lamp c={!t.began ? 'off' : t.delta < 0 ? 'on' : 'ok'} />{paceWords(t)}</a></p>
     <Standing />
+    <FriendsToday />
   </>
 }
 
@@ -150,7 +155,7 @@ function Plan({ go, quiz }: { go: (unit: number, n: number) => void; quiz: () =>
       <button className="unit" aria-expanded={on} onClick={() => setOpen(on ? 0 : u.id)}><span className="n">{u.id}</span><span><b>{u.title}</b><small>{u.goal}</small></span><span className="pct"><Lamp c={cur ? 'on' : past ? 'ok' : 'off'} />{cur ? 'Now' : past ? 'Done' : ''}</span></button>
       {on && <div className="detail">
         <ol className="lessons">{SYLLABUS.slice(0, cur && p.lesson === 6 ? 7 : 6).map((x, n) => { const now = cur && n === p.lesson, ok = past || did.has(n) || (cur && n < p.lesson); return <li key={n}><button onClick={() => go(u.id, n)} aria-current={now || undefined}><Lamp c={now ? 'on' : ok ? 'ok' : 'off'} /><span><b>{x.name}</b><small>{x.what}</small></span><small>{now ? 'Next' : ok ? 'Again' : '10 min'}</small></button></li> })}</ol>
-        {!cur && <div className="controls"><button className="plain" onClick={() => updateLang(l, q => { q.unit = u.id; q.lesson = 0 })}>Make this my unit</button></div>}
+        {!cur && <div className="controls"><button className="plain" onClick={() => updateLang(l, q => { q.unit = u.id; q.lesson = 0; q.moved = Date.now() })}>Make this my unit</button></div>}
         <details className="aside"><summary>The pattern</summary><p><Tx>{u.note}</Tx></p></details>
         <details className="aside"><summary>All {u.items.length} phrases and words</summary><table className="vocab"><tbody>{u.items.map(x => <tr key={x.id}><td><Speaker text={x.t} l={l} size="s" label={`Play ${x.en}`} /></td><td><T l={l}>{x.t}</T></td><td>{x.en}</td></tr>)}</tbody></table></details>
       </div>}</li> })}</ol>
@@ -173,6 +178,7 @@ function You() {
   const { set } = useDB(), [msg, setMsg] = useState(''), file = useRef<HTMLInputElement>(null), [sure, setSure] = useState(false)
   const save = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(get())], { type: 'application/json' })); a.download = `fieldwork-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000) }
   return <><h1>You</h1>
+    <Profile />
     <section className="measure"><h2>Answering</h2>
       <Toggle on={set.mic && canListen} set={b => canListen && update(d => { d.set.mic = b })} note={canListen ? 'Your browser transcribes what you say and marks it. Chrome and Safari may send the sound to Google or Apple to do this.' : 'This browser can’t transcribe speech. Chrome, Edge and Safari can.'}>Check my speech with the microphone</Toggle>
       <Toggle on={set.latin} set={b => update(d => { d.set.latin = b })} note="Turn this off as soon as you can read the alphabet. It slows you down after that.">Show Latin letters under Russian</Toggle></section>
@@ -181,8 +187,8 @@ function You() {
       <Toggle on={set.sound} set={b => update(d => { d.set.sound = b })} note="The voices aren’t affected.">Reward sounds</Toggle>
       {set.rewards && <><Finishes /><details className="aside"><summary>How the reels pay</summary><table><tbody>{PRIZES.map(p => <tr key={p.id}><th scope="row">{p.what}</th><td className="num">{Math.round(p.p * 100)}%</td></tr>)}</tbody></table><p className="note">You earn a pull for every 12 answers and for the first station you finish each day. Every pull pays, and nothing can be lost or bought. About one answer in nine pays five times as much. Answers you mark yourself pay the same whatever you mark, so mark them honestly.</p></details></>}</section>
     <Reminder />
-    <section className="measure"><h2>Your data</h2><p>Progress is stored in this browser only. Export it to keep a copy or move to another device.</p>
-      <div className="controls"><button className="plain" onClick={save}>Export progress</button><button className="plain" onClick={() => file.current?.click()}>Import progress</button><button className="plain" onClick={() => (sure ? (replace(empty()), setSure(false), setMsg('Progress erased.')) : setSure(true))}>{sure ? 'Erase everything now' : 'Erase progress'}</button>{sure && <button className="quiet" onClick={() => setSure(false)}>Keep it</button>}</div>
+    <section className="measure"><h2>Your data</h2><p>{useCloud().name ? 'Your progress is on this device and in your account. You can also keep a copy as a file.' : 'Progress is stored on this device only. Export it to keep a copy.'}</p>
+      <div className="controls"><button className="plain" onClick={save}>Export progress</button><button className="plain" onClick={() => file.current?.click()}>Import progress</button><button className="plain" onClick={() => (sure ? (erase(), scrollTo(0, 0)) : setSure(true))}>{sure ? 'Erase everything now' : 'Erase progress'}</button>{sure && <button className="quiet" onClick={() => setSure(false)}>Keep it</button>}</div>
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { replace(parse(await f.text())); setMsg('Progress imported.') } catch { setMsg('That file isn’t a Fieldwork export.') } }} />
       {msg && <p role="status">{msg}</p>}</section>
     <section className="measure"><h2>Offline</h2><Offline key={set.lang} l={set.lang} /></section>

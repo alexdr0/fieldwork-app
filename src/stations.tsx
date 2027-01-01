@@ -271,7 +271,7 @@ export const SCREEN: Record<Exclude<Station, 'live'>, (p: P) => ReactNode> = { l
 /** Runs one station, keeps its time, and logs only minutes when the page was visible and in use. */
 export function Run({ s, l, min, unit, finish, tick }: { s: Exclude<Station, 'live'>; l: Lang; min: number; unit: number; finish: (t: Tally) => void; tick?: (sec: number) => void }) {
   const sec = useRef(0), logged = useRef(0), touch = useRef(Date.now()), [, r] = useState(0)
-  const flush = () => { const d = sec.current - logged.current; if (d >= 1) { logged.current = sec.current; const at = Date.now(); update(x => { const p = x.log.at(-1); if (p && p.lang === l && p.s === s && at - p.at < 90_000) x.log[x.log.length - 1] = { ...p, at, sec: p.sec + d }; else x.log.push({ at, lang: l, s, sec: d }) }) } }
+  const flush = () => { const d = sec.current - logged.current; if (d >= 1) { logged.current = sec.current; const at = Date.now(); update(x => { const p = x.log.at(-1); if (p && p.lang === l && p.s === s && at - p.at < 90_000) x.log[x.log.length - 1] = { ...p, at, sec: p.sec + d }; else x.log.push({ at, from: at, lang: l, s, sec: d }) }) } }
   useEffect(() => {
     const on = () => { touch.current = Date.now() }
     addEventListener('pointerdown', on); addEventListener('keydown', on)

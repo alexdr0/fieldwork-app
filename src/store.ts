@@ -30,11 +30,13 @@ export type PerLang = {
   lesson: number
   done: { at: number; unit: number; n: number; sec: number }[]
   start: number
+  /** When the position last changed, so two devices agree on the newer one. */
+  moved?: number
   placed?: { at: number; unit: number }
 }
-export type Settings = { lang: Lang; goal: number; ready: boolean; input: 'say' | 'type'; mic: boolean; latin: boolean; rewards: boolean; sound: boolean; ai: string }
+export type Settings = { lang: Lang; goal: number; ready: boolean; input: 'say' | 'type'; mic: boolean; latin: boolean; rewards: boolean; sound: boolean; ai: string; push?: string }
 export type Game = { points: number; pulls: number; charge: number; best: number; streak: number; day: number; savers: number; owned: string[]; finish: string }
-export type DB = { v: 1; set: Settings; game: Game; by: Record<Lang, PerLang>; log: { at: number; lang: Lang; s: Station; sec: number; n?: number; ok?: number }[] }
+export type DB = { v: 1; epoch?: number; set: Settings; game: Game; by: Record<Lang, PerLang>; log: { at: number; from?: number; lang: Lang; s: Station; sec: number; n?: number; ok?: number }[] }
 
 const fresh = (): PerLang => ({ unit: 1, cards: {}, drills: {}, ear: {}, missions: {}, stories: {}, letters: {}, misses: [], custom: [], fluency: [], lesson: 0, done: [], start: 0 })
 export const empty = (): DB => ({ v: 1, set: { lang: 'es', goal: 2, ready: false, input: 'say', mic: false, latin: true, rewards: true, sound: true, ai: '' }, game: { points: 0, pulls: 0, charge: 0, best: 0, streak: 0, day: 0, savers: 0, owned: ['graphite'], finish: 'graphite' }, by: { es: fresh(), fr: fresh(), ru: fresh() }, log: [] })
@@ -51,7 +53,7 @@ function cleanGame(g: any, e: Game): Game {
 export function parse(s: string): DB {
   const j = JSON.parse(s), e = empty()
   if (j?.v !== 1 || !j.by || !Array.isArray(j.log)) throw new Error('not a Fieldwork file')
-  const db: DB = { v: 1, set: { ...e.set, ...j.set }, game: cleanGame(j.game, e.game), by: e.by, log: j.log.filter((x: any) => LANGS.includes(x?.lang) && x.s in STATION && Number.isFinite(x.sec) && Number.isFinite(x.at)) }
+  const db: DB = { v: 1, ...(Number.isFinite(j.epoch) && { epoch: j.epoch }), set: { ...e.set, ...j.set }, game: cleanGame(j.game, e.game), by: e.by, log: j.log.filter((x: any) => LANGS.includes(x?.lang) && x.s in STATION && Number.isFinite(x.sec) && Number.isFinite(x.at)) }
   if (!LANGS.includes(db.set.lang)) db.set.lang = 'es'
   for (const l of LANGS) {
     const p = { ...fresh(), ...j.by[l] }
@@ -81,7 +83,8 @@ export function update(f: (d: DB) => void) {
 }
 export const updateLang = (l: Lang, f: (p: PerLang) => void) => update(d => { const p = structuredClone(d.by[l]); f(p); d.by[l] = p })
 export const get = () => db
-export const replace = (n: DB) => update(d => Object.assign(d, n))
+export const replace = (n: DB) => update(d => { delete d.epoch; Object.assign(d, n) })
+export const subscribe = (f: () => void) => { subs.add(f); return () => subs.delete(f) }
 export const useDB = () => useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f) }, () => db)
 // A second tab writes too: take its state rather than overwrite it later.
 if (typeof window !== 'undefined') window.addEventListener('storage', e => { if (e.key === K && e.newValue) try { db = parse(e.newValue); subs.forEach(x => x()) } catch {} })

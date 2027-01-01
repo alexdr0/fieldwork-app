@@ -39,3 +39,13 @@ self.addEventListener('fetch', e => {
     try { const r = await fetch(e.request); if (r.ok && u.pathname === '/') e.waitUntil(c.put('/', r.clone())); return r } catch { return (await c.match('/')) || Response.error() }
   })())
 })
+
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data.json() } catch {}
+  e.waitUntil(self.registration.showNotification('Fieldwork', { body: d.body || 'Your next lesson takes ten minutes.', tag: d.tag || 'daily', icon: '/icon-192.png', data: { url: d.url || '/#/today' } }))
+})
+self.addEventListener('notificationclick', e => {
+  e.notification.close()
+  const to = new URL(e.notification.data?.url || '/', location.origin)
+  e.waitUntil((async () => { if (to.origin !== location.origin) return; const w = (await clients.matchAll({ type: 'window', includeUncontrolled: true }))[0]; if (w) { await w.focus(); return w.navigate(to.href).catch(() => {}) } return clients.openWindow(to.href) })())
+})

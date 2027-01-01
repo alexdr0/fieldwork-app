@@ -66,6 +66,7 @@ export function complete(l: Lang, unit: number, n: number, sec: number, at = Dat
     p.done = [...p.done, { at, unit, n, sec: Math.round(sec) }]
     p.start ||= at
     if (unit !== p.unit || n !== p.lesson) return
+    p.moved = at
     if (n < PER_UNIT - 1) p.lesson = n + 1
     else if (p.unit < 12 && unitProgress(l, unit, p) >= 0.85) { p.unit++; p.lesson = 0; opened = true }
     else p.lesson = PER_UNIT
@@ -116,7 +117,7 @@ export function place(l: Lang, unit: number, now = Date.now()) {
   updateLang(l, p => {
     const fresh = old.filter(i => !p.cards[i.id]), span = Math.max(7, Math.ceil(fresh.length / 20))
     fresh.forEach((i, k) => { const c = F.next(createEmptyCard(new Date(now)), new Date(now), Rating.Easy).card; p.cards[i.id] = { ...c, due: new Date(now + 864e5 * (1 + (k * 7) % span)) } })
-    if (p.unit !== unit) { p.unit = unit; p.lesson = 0 }
+    if (p.unit !== unit) { p.unit = unit; p.lesson = 0; p.moved = now }
     p.placed = { at: now, unit }
     if (l === 'ru' && unit >= 3) for (const a of ALPHABET) p.letters[a.c] = 2
   })

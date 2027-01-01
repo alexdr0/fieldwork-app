@@ -31,6 +31,17 @@ Lessons never need it. Live conversation and the Why? button can use:
 - On the hosted site, Live opens ChatGPT with a briefing for the current unit. You paste the corrections back and they become review cards.
 - `npm run local` serves the app on your own computer at http://127.0.0.1:1455 and adds chat inside the app on your ChatGPT plan. OpenAI offers plan sign-in only to open-source and locally run apps; a hosted site has to [apply](https://openai.com/form/sign-in-with-chatgpt-interest/). The sign-in is kept in `~/.fieldwork/chatgpt.json`, readable only by you. It has been tested against a stand-in, not a real account.
 
+## Accounts and friends
+
+The code is in `src/cloud.ts`, `src/account.tsx`, `src/merge.ts` and `supabase/`. It stays hidden until the build has `VITE_CLOUD_URL` and `VITE_CLOUD_KEY` (a Supabase project's address and publishable key). To set a project up: apply the migration, deploy the `account` and `push` functions with JWT checks off (each checks its caller itself), then run `supabase/cron.sql`.
+
+Accounts are a username, a password and a recovery code, with no email. Tables are closed to clients; everything goes through the functions in the migration. Friends see a username, language, unit, streak and lessons this week.
+
+```
+supabase/test.sh        # server rules against a throwaway Postgres 16
+supabase/test.sh e2e    # the same in Chrome; serve a build made with VITE_CLOUD_URL=http://127.0.0.1:54396 on port 4174
+```
+
 ## Change the course
 
 Edit `content/uNN-NN.txt` and `content/ears.json`, then:

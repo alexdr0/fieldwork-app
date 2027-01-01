@@ -136,3 +136,22 @@ describe('reminder', async () => {
     expect(ics('08:00', 2, 'x', now)).toContain('DTSTART:20270201T080000'); expect(ics('21:30', 2, 'x', now)).toContain('DTSTART:20270131T213000'); expect(ics('08:00', 1, 'x', now)).toMatch(/RRULE:FREQ=DAILY\r\nSUMMARY:Fieldwork, 1 lesson\r\n/)
   })
 })
+
+describe('two devices', async () => {
+  const { merge } = await import('./merge'), L = await import('./lessons'), copy = () => S.parse(JSON.stringify(S.get()))
+  it('keeps the work of both, in either order', () => {
+    const [i, j] = S.unseen('es', 2); S.grade('es', i, 'good'); const base = copy()
+    L.complete('es', 1, 0, 600, 1000); S.grade('es', i, 'miss', new Date(Date.now() + 5000)); S.update(d => { d.game = { ...d.game, points: 500, owned: ['graphite', 'plum'] }; d.log.push({ at: 9, from: 5, lang: 'es', s: 'ear', sec: 60 }) }); const a = copy()
+    S.replace(base); S.grade('es', j, 'good'); L.complete('fr', 1, 0, 600, 2000); S.update(d => { d.game = { ...d.game, points: 200, streak: 3, day: 77, owned: ['graphite', 'olive'] }; d.log.push({ at: 7, from: 5, lang: 'es', s: 'ear', sec: 20 }) }); const b = copy()
+    for (const m of [merge(a, b), merge(b, a)]) {
+      expect(Object.keys(m.by.es.cards).sort()).toEqual([i.id, j.id].sort()); expect(m.by.es.cards[i.id].reps).toBe(2); expect([m.by.es.lesson, m.by.fr.lesson, m.by.es.done.length]).toEqual([1, 1, 1])
+      expect([m.game.points, m.game.streak]).toEqual([500, 3]); expect([...m.game.owned].sort()).toEqual(['graphite', 'olive', 'plum']); expect(m.log.map(x => x.sec)).toEqual([60])
+      expect(JSON.stringify(merge(m, m))).toBe(JSON.stringify(m)); S.parse(JSON.stringify(m))
+    }
+  })
+  it('lets a later move back, and an erase, win', () => {
+    S.updateLang('es', p => { p.unit = 5; p.moved = 10 }); const a = copy(); S.updateLang('es', p => { p.unit = 2; p.moved = 20 }); const b = copy()
+    expect(merge(a, b).by.es.unit).toBe(2); expect(merge(b, a).by.es.unit).toBe(2)
+    const e = { ...S.empty(), epoch: 99 }; expect(merge(b, S.parse(JSON.stringify(e))).by.es.unit).toBe(1); expect(merge(e, b).by.es.unit).toBe(1)
+  })
+})
