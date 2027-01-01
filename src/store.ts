@@ -4,7 +4,7 @@ import { ALPHABET, LANG, LANGS, course, type Item, type Lang } from './course'
 
 export type Station = 'letters' | 'recall' | 'learn' | 'ear' | 'drill' | 'mission' | 'fluency' | 'story' | 'live'
 export const STATION: Record<Station, { name: string; what: string }> = {
-  letters: { name: 'Alphabet', what: 'Learn the 33 Cyrillic letters by sound.' },
+  letters: { name: 'Letters', what: 'Learn the 33 Cyrillic letters by sound.' },
   recall: { name: 'Recall', what: 'Bring back what is about to fade.' },
   learn: { name: 'New', what: 'Meet new phrases and words, then recall them at once.' },
   ear: { name: 'Ear', what: 'Tell apart sounds English doesn’t separate.' },

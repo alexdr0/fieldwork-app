@@ -10,14 +10,14 @@ const btn = (p, n) => p.getByRole('button', { name: n }).first()
 async function walk(lang) {
   const p = await page(M); p.setDefaultTimeout(6000)
   await btn(p, lang).click()
-  for (const s of ['Alphabet', 'New', 'Recall', 'Ear', 'Drill', 'Mission', 'Fluency', 'Story']) {
-    if (s === 'Alphabet' && lang !== 'Russian') continue
+  for (const s of ['Letters', 'New', 'Recall', 'Ear', 'Drill', 'Mission', 'Fluency', 'Story']) {
+    if (s === 'Letters' && lang !== 'Russian') continue
     await p.goto('/#/practice'); await p.locator('.stations button', { has: p.locator(`b:text-is("${s}")`) }).click()
     let steps = 0
     for (; steps < 400; steps++) {
       if (await p.locator('h1:text-is("Done")').count()) break
       const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert(over <= 0, `${lang} ${s} overflows by ${over}`)
-      if (s === 'Alphabet' && steps > 40) { await btn(p, 'Skip').click(); continue }
+      if (s === 'Letters' && steps > 40) { await btn(p, 'Skip').click(); continue }
       if (s === 'Ear') { const o = p.locator('.pair button:enabled'); if (await o.count()) await o.first().click({ timeout: 900 }).catch(() => {}); else { const n = p.locator('.fix .main'); if (await n.count()) await n.click({ timeout: 900 }).catch(() => {}); else await p.waitForTimeout(100) } if (steps > 30) { await btn(p, 'Skip').click() } continue }
       if (SHOTS && steps === (s === 'Drill' ? 2 : 1)) await p.screenshot({ path: `${SHOTS}/${lang}-${s}.png` })
       const opt = p.locator('.opts button:enabled')

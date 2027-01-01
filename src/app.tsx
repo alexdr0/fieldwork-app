@@ -25,7 +25,7 @@ export function App() {
   const one = (s: Station, unit?: number) => start([{ s, min: s === 'mission' || s === 'story' ? 5 : 8 }], false, unit)
   return <>
     <header><a href="#/today" className="brand">Fieldwork</a>
-      <nav aria-label="Main">{(Object.keys(PAGES) as Page[]).map(p => <a key={p} href={`#/${p}`} aria-current={p === page ? 'page' : undefined}>{PAGES[p]}</a>)}</nav></header>
+      <nav aria-label="Main">{(Object.keys(PAGES) as Page[]).map(p => <a key={p} href={`#/${p}`} className={p === 'method' ? 'm' : undefined} aria-current={p === page ? 'page' : undefined}>{PAGES[p]}</a>)}</nav></header>
     {saveFailed && <p className="alert" role="alert">This browser isn’t saving your progress. Leave private browsing, or export a copy from Settings before you close the page.</p>}
     <main>
       {page === 'today' && <><InstallHint /><Today start={start} /></>}
@@ -177,5 +177,6 @@ function Settings() {
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { replace(parse(await f.text())); setMsg('Progress imported.') } catch { setMsg('That file isn’t a Fieldwork export.') } }} />
       {msg && <p role="status">{msg}</p>}</section>
     <section className="measure"><h2>Offline</h2><Offline key={set.lang} l={set.lang} /></section>
+    <section className="measure"><h2>Method</h2><p>Where each part of a session comes from, with the studies. <a href="#/method">Read the method</a></p></section>
     <section className="measure"><h2>Credits</h2><p>Voices are synthetic, made with Piper from openly published recordings: Sharvard, DaveFX, Ald and OpenSLR 61 for Spanish, SIWIS and UPMC for French, and Irina, Dmitri and Denis for Russian. Word frequencies come from the OpenSubtitles lists by Hermit Dave (CC BY-SA 4.0). Fieldwork is independent and has no connection to the CIA, the State Department or any other agency.</p></section></>
 }
