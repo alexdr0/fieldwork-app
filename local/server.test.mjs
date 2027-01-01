@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdtemp, readFile, stat } from 'node:fs/promises'
+import { mkdtemp, readFile, stat, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -29,7 +29,18 @@ const mock = createServer(async (q, s) => {
   else { e({ type: 'response.output_text.delta', delta: '¡Ho' }); e({ type: 'response.output_text.delta', delta: 'la!' }); e({ type: 'response.completed' }) }
   s.end()
 }).listen(M, '127.0.0.1')
-const srv = spawn(process.execPath, [new URL('./server.mjs', import.meta.url).pathname], { env: { ...process.env, PORT: P, FIELDWORK_ISSUER: ISS, FIELDWORK_API: ISS + '/v1', FIELDWORK_HOME: home }, stdio: ['ignore', 'pipe', 'inherit'] })
+// Stand-ins for a local model server and for Codex.
+const C = 18457, comp = createServer(async (q, s) => { let b = ''; for await (const c of q) b += c; if (q.url === '/v1/models') { s.writeHead(200); return s.end('{"data":[{"id":"nomic-embed"},{"id":"gemma"}]}') } sent = JSON.parse(b); s.writeHead(200, { 'content-type': 'text/event-stream' }); s.end('data: {"choices":[{"delta":{"content":"Bon"}}]}\n\ndata: {"choices":[{"delta":{"content":"jour"}}]}\n\ndata: [DONE]\n\n') }).listen(C, '127.0.0.1')
+const fake = join(home, 'codex'); await writeFile(fake, `#!${process.execPath}
+let n='',acc=null;const o=x=>process.stdout.write(JSON.stringify(x)+'\\n')
+process.stdin.on('data',d=>{n+=d;const l=n.split('\\n');n=l.pop();for(const x of l){const m=JSON.parse(x)
+if(m.method==='account/read')o({id:m.id,result:{account:acc}})
+else if(m.method==='account/login/start'){acc={type:'chatgpt',email:'t@example.com'};o({id:m.id,result:{type:'chatgpt',loginId:'1',authUrl:'https://auth.openai.com/x'}})}
+else if(m.method==='thread/start'){if(m.params.sandbox!=='read-only'||m.params.approvalPolicy!=='never')process.exit(1);o({id:m.id,result:{thread:{id:'T'}}})}
+else if(m.method==='turn/start'){o({id:m.id,result:{turn:{id:'U'}}});o({id:99,method:'execCommandApproval',params:{}})}
+else if(m.id===99){o({method:'item/agentMessage/delta',params:{threadId:'X',delta:'no'}});o({method:'item/agentMessage/delta',params:{threadId:'T',delta:m.error?'Salut':'APPROVED'}});o({method:'turn/completed',params:{threadId:'T',turn:{status:'completed'}}})}
+else if(m.method==='initialize')o({id:m.id,result:{}})}})`, { mode: 0o755 })
+const srv = spawn(process.execPath, [new URL('./server.mjs', import.meta.url).pathname], { env: { ...process.env, PORT: P, FIELDWORK_ISSUER: ISS, FIELDWORK_API: ISS + '/v1', FIELDWORK_HOME: home, FIELDWORK_CODEX: fake, FIELDWORK_OLLAMA: `http://127.0.0.1:${C}/v1`, FIELDWORK_LMSTUDIO: 'http://127.0.0.1:9/v1', FIELDWORK_APPLE: `http://127.0.0.1:${C}/v1` }, stdio: ['ignore', 'pipe', 'inherit'] })
 await new Promise(r => srv.stdout.once('data', r))
 const post = (p, b, h = {}) => fetch(O + p, { method: 'POST', headers: { origin: O, 'content-type': 'application/json', ...h }, body: JSON.stringify(b) })
 const start = async () => { const r = await fetch(O + '/auth/start', { redirect: 'manual' }); const u = new URL(r.headers.get('location')); challenge = u.searchParams.get('code_challenge'); nonce = u.searchParams.get('nonce'); return u.searchParams }
@@ -52,5 +63,11 @@ try {
   assert.equal((await fetch(O + '/..%2f..%2fpackage.json')).status, 404)
   q = await start(); assert.equal(q.get('client_id'), 'issued'); assert.equal(q.get('agent_name_hint'), null)
   await post('/api/signout', {}); assert.equal(revoked, 'r2'); assert.doesNotMatch(await readFile(join(home, 'chatgpt.json'), 'utf8'), /r2/)
+  let t = await (await fetch(O + '/api/status')).json(); assert.deepEqual([t.ollama, t.lmstudio, t.apple, t.codex], [['gemma'], [], true, { found: true, in: false }])
+  assert.equal(await (await post('/api/chat', { ...msg, via: 'ollama' })).text(), '{"t":"Bon"}\n{"t":"jour"}\n'); assert.equal(sent.model, 'gemma'); assert.equal(sent.messages[0].role, 'system')
+  await (await post('/api/chat', { ...msg, via: 'apple' })).text(); assert.equal(sent.model, 'system')
+  assert.equal((await post('/api/chat', { ...msg, via: 'codex' })).status, 502)
+  assert.equal((await (await post('/api/codex/signin', {})).json()).url, 'https://auth.openai.com/x')
+  assert.equal(await (await post('/api/chat', { ...msg, via: 'codex' })).text(), '{"t":"Salut"}\n')
   console.log('local server: all checks passed')
-} finally { srv.kill(); mock.close() }
+} finally { srv.kill(); mock.close(); comp.close() }

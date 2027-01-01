@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { canListen, stop, unlock } from './audio'
 import { LANG, LANGS, coverage, course, contrasts, type Lang } from './course'
+import { Finishes, Meter, PRIZES, Reels, Standing, resetRun, stationDone, wake } from './game'
 import { InstallHint, Offline } from './install'
-import { Live, useLocalAI } from './live'
+import { Live } from './live'
 import { Method } from './method'
 import { Run, type Tally } from './stations'
 import { STATION, addCustom, advance, brief, days, due, empty, get, hours, items, lettersLeft, parse, parseDebrief, plan, replace, saveFailed, solid, unitProgress, unseen, update, updateLang, useDB, type Leg, type Station } from './store'
@@ -19,7 +20,8 @@ export function App() {
   const [page, setPage] = useState<Page>(readHash), [run, setRun] = useState<Active | null>(null)
   useEffect(() => { const f = () => { setPage(readHash()); setRun(null); scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   useEffect(() => { document.title = run ? 'Session | Fieldwork' : page === 'today' ? 'Fieldwork: Spanish, French and Russian' : `${PAGES[page]} | Fieldwork` }, [page, run])
-  const start = (legs: Leg[], full: boolean, unit = get().by[l].unit) => { unlock(); setRun({ l, legs, unit, full }); scrollTo(0, 0) }
+  const start = (legs: Leg[], full: boolean, unit = get().by[l].unit) => { unlock(); wake(); resetRun(); setRun({ l, legs, unit, full }); scrollTo(0, 0) }
+  useEffect(() => { document.documentElement.dataset.finish = db.set.rewards ? db.game.finish : 'graphite' }, [db.game.finish, db.set.rewards])
   useEffect(() => { document.body.classList.toggle('in', !!run) }, [run])
   if (run) return <Session key={run.legs.map(x => x.s).join()} {...run} quit={() => setRun(null)} />
   const one = (s: Station, unit?: number) => start([{ s, min: s === 'mission' || s === 'story' ? 5 : 8 }], false, unit)
@@ -67,22 +69,26 @@ function Today({ start }: { start: (legs: Leg[], full: boolean) => void }) {
       <p className="lead">{u.goal}</p>
       <p>{first ? `You will speak in the first minute. Say everything aloud, even when you have to guess.` : `${n ? `${n} ${n === 1 ? 'phrase is' : 'phrases are'} ready to recall. ` : ''}${today >= 1 ? `You have trained for ${min1(today)} today.` : 'You haven’t trained yet today.'}`}</p>
     </section>
+    <Standing />
   </>
 }
 
 function Session({ l, legs, unit, full, quit }: Active & { quit: () => void }) {
-  const [i, setI] = useState(0), [sec, setSec] = useState(0), [res, setRes] = useState<Record<number, Tally>>({}), [moved, setMoved] = useState(false)
+  const [i, setI] = useState(0), [sec, setSec] = useState(0), [res, setRes] = useState<Record<number, Tally>>({}), [moved, setMoved] = useState(false), [bank, setBank] = useState(false)
   const before = legs.slice(0, i).reduce((a, x) => a + x.min, 0), over = i >= legs.length, leg = legs[i]
   const t0 = useRef(Date.now())
   const finish = (t: Tally) => {
     setRes({ ...res, [i]: t }); setSec(0)
+    if (t.done) stationDone()
+    if (i + 1 < legs.length && get().set.rewards && get().game.pulls > 0) setBank(true)
     if (i + 1 >= legs.length && unit === get().by[l].unit) setMoved(advance(l))
     setI(i + 1); scrollTo(0, 0)
   }
   return <div className="session">
     <header><button className="quiet" onClick={quit}>{over ? 'Close' : 'End session'}</button><span className="brand">{LANG[l].name}</span>{!over ? <button className="quiet" onClick={() => finish({ done: 0, ok: 0 })}>Skip</button> : <span />}</header>
     <Scale legs={legs} at={over ? before : before + Math.min(leg.min, sec / 60)} name={s => STATION[s as Station].name} />
-    <main>{over ? <Debrief l={l} legs={legs} res={res} t0={t0.current} unit={unit} moved={moved} full={full} quit={quit} />
+    {!over && <Meter />}
+    <main>{bank && !over ? <div className="stage"><h1 className="station">Payout</h1><Reels next={() => setBank(false)} label={`Next: ${STATION[leg.s].name}`} /></div> : over ? <Debrief l={l} legs={legs} res={res} t0={t0.current} unit={unit} moved={moved} full={full} quit={quit} />
       : <section aria-label={STATION[leg.s].name}><h1 className="station">{STATION[leg.s].name}</h1><Run key={i} s={leg.s as Exclude<Station, 'live'>} l={l} min={leg.min} unit={unit} finish={finish} tick={setSec} /></section>}</main>
   </div>
 }
@@ -97,6 +103,7 @@ function Debrief({ l, legs, res, t0, unit, moved, full, quit }: { l: Lang; legs:
     <h1>{full ? 'Debrief' : 'Done'}</h1>
     <p className="lead">{min1(mins)} of {LANG[l].name}.{moved && ` Unit ${p.unit}, ${course(l)[p.unit - 1].title}, is open.`}</p>
     <table><tbody>{legs.map((x, i) => <tr key={i}><th scope="row">{STATION[x.s].name}</th><td>{res[i]?.done ? x.s === 'fluency' || x.s === 'story' ? 'Done' : `${res[i].ok} of ${res[i].done} right` : 'Skipped'}</td></tr>)}</tbody></table>
+    {get().set.rewards && <Standing />}
     {miss.length > 0 && <><h2>Work on these</h2><ul className="misses">{miss.map(m => <li key={m.t}><span>{m.cue}</span><span><T l={l}>{m.t}</T> <Sound text={m.t} l={l} /></span></li>)}</ul></>}
     {soon > 0 && <p>{soon} {soon === 1 ? 'phrase comes' : 'phrases come'} back by tomorrow night.</p>}
     <div className="marks"><button className="main" onClick={quit}>Finish</button></div>
@@ -143,8 +150,7 @@ function Practice({ go }: { go: (s: Station) => void }) {
     <h2>Live conversation</h2><LiveOrHandOff l={l} unit={p.unit} /></>
 }
 function LiveOrHandOff({ l, unit }: { l: Lang; unit: number }) {
-  const ai = useLocalAI()
-  return <>{ai && <Live key={l} l={l} unit={unit} />}<HandOff l={l} unit={unit} /></>
+  return <><p>Talk with an AI that knows your unit and your recent mistakes. Choose where it runs.</p><Live key={l} l={l} unit={unit} /><h2>Or use the ChatGPT app</h2><HandOff l={l} unit={unit} /></>
 }
 
 function Progress() {
@@ -172,6 +178,10 @@ function Settings() {
     <section className="measure"><h2>Answering</h2>
       <Toggle on={set.mic && canListen} set={b => canListen && update(d => { d.set.mic = b })} note={canListen ? 'Your browser transcribes what you say and marks it. Chrome and Safari may send the sound to Google or Apple to do this.' : 'This browser can’t transcribe speech. Chrome, Edge and Safari can.'}>Check my speech with the microphone</Toggle>
       <Toggle on={set.latin} set={b => update(d => { d.set.latin = b })} note="Turn this off as soon as you can read the alphabet. It slows you down after that.">Show Latin letters under Russian</Toggle></section>
+    <section className="measure"><h2>Rewards</h2>
+      <Toggle on={set.rewards} set={b => update(d => { d.set.rewards = b })} note="Points, runs, reels and streaks. Turn them off and the lessons stay the same.">Play for points</Toggle>
+      <Toggle on={set.sound} set={b => update(d => { d.set.sound = b })} note="The voices aren’t affected.">Reward sounds</Toggle>
+      {set.rewards && <><Finishes /><details className="aside"><summary>How the reels pay</summary><table><tbody>{PRIZES.map(p => <tr key={p.id}><th scope="row">{p.what}</th><td className="num">{Math.round(p.p * 100)}%</td></tr>)}</tbody></table><p className="note">You earn a pull for every 12 answers and for the first station you finish each day. Every pull pays, and nothing can be lost or bought. About one answer in nine pays five times as much. Answers you mark yourself pay the same whatever you mark, so mark them honestly.</p></details></>}</section>
     <section className="measure"><h2>Your data</h2><p>Progress is stored in this browser only. Export it to keep a copy or move to another device.</p>
       <div className="controls"><button className="plain" onClick={save}>Export progress</button><button className="plain" onClick={() => file.current?.click()}>Import progress</button><button className="plain" onClick={() => (sure ? (replace(empty()), setSure(false), setMsg('Progress erased.')) : setSure(true))}>{sure ? 'Erase everything now' : 'Erase progress'}</button>{sure && <button className="quiet" onClick={() => setSure(false)}>Keep it</button>}</div>
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { replace(parse(await f.text())); setMsg('Progress imported.') } catch { setMsg('That file isn’t a Fieldwork export.') } }} />

@@ -74,3 +74,30 @@ describe('ChatGPT hand-off', () => {
     for (let u = 1; u <= 12; u++) expect(encodeURIComponent(S.brief('ru', u)).length).toBeLessThan(2600)
   })
 })
+
+describe('rewards', async () => {
+  const G = await import('./game')
+  const g = () => S.empty().game
+  it('pays every pull, and the published odds add up', () => {
+    expect(G.PRIZES.reduce((a, p) => a + p.p, 0)).toBeCloseTo(1)
+    let n = { ...g(), pulls: 400 }; let before = n
+    for (let i = 0; i < 400; i++) { n = G.draw(before).game; expect(n.points + n.savers * 1e9 + n.owned.length * 1e12).toBeGreaterThan(before.points + before.savers * 1e9 + before.owned.length * 1e12); before = n }
+    expect(n.pulls).toBe(0); expect(new Set(n.owned).size).toBe(n.owned.length); expect(n.savers).toBeLessThanOrEqual(2)
+  })
+  it('keeps a streak by day, spends savers, and breaks otherwise', () => {
+    const at = (d: number) => new Date(2027, 2, d, 23).getTime()
+    let x = G.dayDone(g(), at(1)); expect(x.streak).toBe(1); expect(G.dayDone(x, at(1))).toBe(x)
+    x = G.dayDone(x, at(2)); expect(x.streak).toBe(2); expect(G.streakNow(x, at(3))).toBe(2); expect(G.streakNow(x, at(4))).toBe(0)
+    expect(G.dayDone(x, at(4)).streak).toBe(1)
+    const y = G.dayDone({ ...x, savers: 1 }, at(4)); expect([y.streak, y.savers]).toEqual([3, 0])
+  })
+  it('pays self-marked answers alike, builds a run, and gives a pull every 12', () => {
+    G.resetRun(); for (let i = 0; i < 12; i++) G.answered(true, false, () => 0.99)
+    expect(S.get().game.points).toBe(4 * 10 + 5 * 20 + 3 * 30); expect(S.get().game.pulls).toBe(1)
+    G.answered(false, true, () => 0.99); G.answered(true, true, () => 0.99); expect(S.get().game.points).toBe(230 + 5 + 20)
+  })
+  it('reads older and damaged files', () => {
+    const o = JSON.parse(JSON.stringify(S.empty())); delete o.game; expect(S.parse(JSON.stringify(o)).game.owned).toEqual(['graphite'])
+    o.game = { points: 'x', owned: [3], savers: 99, finish: 'plum' }; const p = S.parse(JSON.stringify(o)).game; expect([p.points, p.savers, p.finish]).toEqual([0, 2, 'graphite'])
+  })
+})

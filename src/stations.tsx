@@ -3,6 +3,7 @@ import { anyVoice, canListen, play, stop, useListen, useRecorder } from './audio
 
 import { ALPHABET, LANG, TOPICS, contrasts, course, earVoices, womanSpeaks, type Drill, type Item, type Lang, type Letter } from './course'
 import { addMiss, due, get, grade, unseen, update, updateLang, useDB, type Mark, type Station } from './store'
+import { answered } from './game'
 import { Answer, InputSwitch, Lamp, Sound, Speaker, T, Tx, useKeys } from './ui'
 
 export type Tally = { done: number; ok: number }
@@ -85,7 +86,7 @@ export function Ear({ l, min, left, finish }: P) {
   useEffect(() => { play(q.pair[q.a], l, q.v) }, [q])
   const pick = (k: number) => {
     if (got !== null) return
-    setGot(k); const ok = k === q.a; t.current.done++; if (ok) t.current.ok++
+    setGot(k); const ok = k === q.a; answered(ok, true); t.current.done++; if (ok) t.current.ok++
     updateLang(l, p => { const e = p.ear[q.c.id] ?? { n: 0, ok: 0, last: [] }; p.ear[q.c.id] = { n: e.n + 1, ok: e.ok + +ok, last: [...e.last, +ok].slice(-20) } })
     if (!ok) play(q.pair[q.a], l, q.v)
   }
@@ -249,7 +250,7 @@ export function Letters({ l, left, min, finish }: P) {
   const next = () => { if (left() <= 0 || n + 1 > min * 12 || known >= ALPHABET.length) return finish(t.current); setGot(null); setQ(draw()); setN(n + 1) }
   const meet = () => { updateLang(l, p => { p.letters[q.a.c] = 0 }); next() }
   const pick = (x: Letter) => {
-    if (got) return; const ok = x === q.a; setGot(x); t.current.done++; if (ok) t.current.ok++
+    if (got) return; const ok = x === q.a; setGot(x); answered(ok, true); t.current.done++; if (ok) t.current.ok++
     updateLang(l, p => { p.letters[q.a.c] = ok ? (p.letters[q.a.c] ?? 0) + 1 : 0 }); if (q.a.w) play(q.a.w, l, 0)
   }
   useKeys(q.isNew ? { Enter: meet, Space: meet } : got ? { Enter: next, Space: next } : Object.fromEntries(q.opts.map((o, i) => [String(i + 1), () => pick(o)])))

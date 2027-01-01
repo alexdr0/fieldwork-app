@@ -12,6 +12,7 @@
     "content": "python3 content/build.py"
   },
   "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.89",
     "jose": "^6.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

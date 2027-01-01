@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { anyVoice, canListen, play, useListen, usePlaying } from './audio'
 import { check, marks, norm, toCyrillic, toLatin, type Verdict } from './check'
 import { LANG, type Lang } from './course'
+import { answered } from './game'
 import { update, useDB, type Mark } from './store'
 
 /** Draws Russian stress marks with CSS, because many fonts misplace the combining accent. */
@@ -61,7 +62,7 @@ export function Answer({ l, want, onShow, onMark, timed, hint }: { l: Lang; want
     const a = { given, verdict: given.trim() ? check(given, want, l) : say ? null : 'wrong' as Verdict, ms: performance.now() - t0.current }
     setRes(a); onShow?.(a); play(want, l, anyVoice())
   }
-  const mark = (m: Mark) => res && onMark(m, res)
+  const mark = (m: Mark) => { if (!res) return; if (res.verdict) answered(res.verdict !== 'wrong', true); else answered(true, false); onMark(m, res) }
   const best: Mark = res?.verdict === 'wrong' ? 'miss' : res?.verdict === 'close' ? 'hard' : 'good'
   useKeys(res ? { '1': () => mark('miss'), '2': () => mark('hard'), '3': () => mark('good'), Enter: () => mark(best), Space: () => mark(best), r: () => void play(want, l, anyVoice()) } : say ? { Space: reveal, Enter: reveal } : {})
   const next = useRef<HTMLButtonElement>(null)

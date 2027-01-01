@@ -2,9 +2,11 @@
    Follows https://developers.openai.com/siwc/token-sharing-open-source (preview, for open-source and locally hosted apps).
    Tokens stay in ~/.fieldwork/chatgpt.json, readable only by you. The browser never receives them. */
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
+import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { chmod, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { homedir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
@@ -85,6 +87,8 @@ const LIMIT = { subscription_sharing_usage_limit_exceeded: 'You have reached you
 async function chat(body, res, signal) {
   const ok = Array.isArray(body?.input) && body.input.length <= 200 && body.input.every(m => ['user', 'assistant'].includes(m?.role) && typeof m.content === 'string' && m.content.length < 8000) && typeof body.instructions === 'string' && body.instructions.length < 8000
   if (!ok) return json(res, 400, { error: 'That message could not be sent.' })
+  if (body.via === 'codex') return codexChat(body, res, signal)
+  if (Object.hasOwn(AT, body.via ?? '')) return compat(body.via, body, res, signal)
   const tok = await access()
   const r = await fetch(`${API}/responses`, { method: 'POST', signal, headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' }, body: JSON.stringify({ model: await pickModel(tok), instructions: body.instructions, input: body.input.map(({ role, content }) => ({ role, content })), store: false, stream: true }) })
   if (!r.ok) { const e = await r.json().catch(() => null); throw new Error(LIMIT[e?.error?.code] ?? `OpenAI could not reply (${r.status}).`) }
@@ -103,6 +107,70 @@ async function chat(body, res, signal) {
   if (!done) put({ error: 'The connection dropped. Try again.' })
   res.end()
 }
+
+/* ---- other models on this computer ---- */
+const AT = { apple: process.env.FIELDWORK_APPLE ?? 'http://127.0.0.1:1976/v1', ollama: process.env.FIELDWORK_OLLAMA ?? 'http://127.0.0.1:11434/v1', lmstudio: process.env.FIELDWORK_LMSTUDIO ?? 'http://127.0.0.1:1234/v1' }
+const list = async at => { try { const r = await fetch(`${at}/models`, { signal: AbortSignal.timeout(900) }); return r.ok ? ((await r.json()).data ?? []).map(m => String(m.id)).filter(x => !/embed/i.test(x)) : [] } catch { return [] } }
+/** fm serve may not list its models, so any answer on its port counts. */
+const up = async at => { try { await fetch(`${at}/models`, { signal: AbortSignal.timeout(900) }); return true } catch { return false } }
+async function compat(via, body, res, signal) {
+  const m = via === 'apple' ? 'system' : (await list(AT[via]))[0]
+  if (!m) throw new Error('That model isn’t running.')
+  const r = await fetch(`${AT[via]}/chat/completions`, { method: 'POST', signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: m, stream: true, messages: [{ role: 'system', content: body.instructions }, ...body.input.map(({ role, content }) => ({ role, content }))] }) })
+  if (!r.ok) throw new Error(`The model could not reply (${r.status}).`)
+  res.writeHead(200, NDJSON); const dec = new TextDecoder(); let buf = ''
+  const take = x => { if (!x.startsWith('data:')) return; const d = x.slice(5).trim(); if (!d || d === '[DONE]') return; const j = JSON.parse(d), t = j.choices?.[0]?.delta?.content; if (j.error) res.write(JSON.stringify({ error: 'The model stopped early. Try again.' }) + '\n'); else if (t) res.write(JSON.stringify({ t }) + '\n') }
+  for await (const c of r.body) { buf += dec.decode(c, { stream: true }); const ls = buf.split(/\r?\n/); buf = ls.pop(); ls.forEach(take) }
+  take(buf); res.end()
+}
+
+/* ---- Codex, through its app server. It holds its own sign-in; this never reads it. ---- */
+const CODEX = process.env.FIELDWORK_CODEX ?? [...(process.env.PATH ?? '').split(':').map(d => join(d, 'codex')), '/opt/homebrew/bin/codex', '/usr/local/bin/codex', '/Applications/Codex.app/Contents/Resources/codex', '/Applications/ChatGPT.app/Contents/Resources/codex'].find(f => existsSync(f))
+let cx
+function codex() {
+  if (!CODEX) throw new Error('Codex isn’t installed on this computer.')
+  if (cx) return cx
+  const p = spawn(CODEX, ['app-server'], { stdio: ['pipe', 'pipe', 'ignore'] }), wait = new Map(), on = new Set(); let id = 0, buf = ''
+  const gone = () => { if (cx?.p === p) cx = undefined; for (const w of wait.values()) w.no(new Error('Codex stopped. Try again.')); wait.clear(); for (const f of on) f({ method: 'gone' }) }
+  p.on('error', gone); p.on('exit', gone); p.stdin.on('error', () => {})
+  const put = o => p.stdin.write(JSON.stringify(o) + '\n')
+  p.stdout.setEncoding('utf8'); p.stdout.on('data', d => {
+    buf += d; const ls = buf.split('\n'); buf = ls.pop()
+    for (const x of ls) { let m; try { m = JSON.parse(x) } catch { continue }
+      if (m.method && m.id !== undefined) put({ id: m.id, error: { code: -32601, message: 'Fieldwork only allows conversation.' } }) // never approve a command
+      else if (m.method) for (const f of on) f(m)
+      else { const w = wait.get(m.id); wait.delete(m.id); if (w) m.error ? w.no(new Error(m.error.message)) : w.ok(m.result) } }
+  })
+  const call = (method, params) => new Promise((ok, no) => { const i = ++id; wait.set(i, { ok, no }); put({ id: i, method, params }) })
+  const ready = call('initialize', { clientInfo: { name: 'fieldwork', title: 'Fieldwork', version: '1.0.0' } }).then(() => put({ method: 'initialized', params: {} }))
+  ready.catch(() => {})
+  return (cx = { p, on, call: async (m, q) => { await ready; return call(m, q) } })
+}
+async function codexStatus() {
+  if (!CODEX) return { found: false, in: false }
+  try { const r = await Promise.race([codex().call('account/read', {}), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 4000))]); return { found: true, in: !!r.account, name: r.account?.email ?? undefined } } catch { return { found: true, in: false } }
+}
+async function codexChat(body, res, signal) {
+  const c = codex(), cwd = join(tmpdir(), 'fieldwork-codex'); await mkdir(cwd, { recursive: true })
+  if (!(await c.call('account/read', {})).account) throw new Error('Sign in to Codex first.')
+  const { thread } = await c.call('thread/start', { cwd, sandbox: 'read-only', approvalPolicy: 'never', ephemeral: true, baseInstructions: `${body.instructions}\n\nThis is only a conversation. Do not run commands or use tools. Reply with your next line and nothing else.` })
+  const text = body.input.length === 1 ? body.input[0].content : `The conversation so far:\n\n${body.input.map(m => `${m.role === 'user' ? 'Me' : 'You'}: ${m.content}`).join('\n\n')}\n\nReply to my last line.`
+  res.writeHead(200, NDJSON); const put = o => res.write(JSON.stringify(o) + '\n'); let turn
+  await new Promise(done => {
+    const end = () => { c.on.delete(hear); signal.removeEventListener('abort', stop); done() }
+    const stop = () => { if (turn) c.call('turn/interrupt', { threadId: thread.id, turnId: turn }).catch(() => {}); end() }
+    const hear = m => {
+      if (m.method === 'gone') { put({ error: 'Codex stopped. Try again.' }); return end() }
+      if (m.params?.threadId !== thread.id) return
+      if (m.method === 'item/agentMessage/delta') put({ t: m.params.delta })
+      if (m.method === 'turn/completed') { if (m.params.turn.status !== 'completed') put({ error: m.params.turn.error?.message ?? 'Codex stopped early. Try again.' }); end() }
+    }
+    c.on.add(hear); signal.addEventListener('abort', stop)
+    c.call('turn/start', { threadId: thread.id, input: [{ type: 'text', text }] }).then(r => { turn = r.turn?.id }, e => { put({ error: e.message }); end() })
+  })
+  res.end()
+}
+const NDJSON = { 'content-type': 'application/x-ndjson', 'cache-control': 'no-store' }
 async function signout() {
   const { refresh, clientId } = saved
   await save({ host: saved.host, clientId }); model = undefined
@@ -124,10 +192,11 @@ createServer(async (req, res) => {
       if (req.headers.origin !== ORIGIN || !String(req.headers['content-type']).startsWith('application/json')) return json(res, 403, { error: 'Not allowed.' })
       if (u.pathname === '/api/chat') return await chat(await body(req), res, ac.signal)
       if (u.pathname === '/api/signout') { await signout(); return json(res, 200, {}) }
+      if (u.pathname === '/api/codex/signin') return json(res, 200, { url: (await codex().call('account/login/start', { type: 'chatgpt' })).authUrl })
       return json(res, 404, {})
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, {})
-    if (u.pathname === '/api/status') return json(res, 200, { in: !!saved.access, name: saved.name })
+    if (u.pathname === '/api/status') { const [codex, apple, ollama, lmstudio] = await Promise.all([codexStatus(), up(AT.apple), list(AT.ollama), list(AT.lmstudio)]); return json(res, 200, { in: !!saved.access, name: saved.name, codex, apple, ollama, lmstudio }) }
     if (u.pathname === '/auth/start') { if (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') return json(res, 403, {}); res.writeHead(302, { location: authUrl(), 'cache-control': 'no-store' }); return res.end() }
     if (u.pathname === '/auth/callback') { try { await callback(u.searchParams); return page(res, 200, 'You’re connected', 'Close this tab and go back to Fieldwork. Live conversations now use your ChatGPT plan.') } catch (e) { return page(res, 400, 'Not connected', e.message) } }
     const f = normalize(join(DIST, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname)))
@@ -137,3 +206,5 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': TYPE[extname(f)] ?? 'application/octet-stream', 'content-length': d.length }); res.end(req.method === 'HEAD' ? undefined : d)
   } catch (e) { if (ac.signal.aborted) return; if (res.headersSent) { res.write(JSON.stringify({ error: 'The connection dropped. Try again.' }) + '\n'); res.end() } else json(res, 502, { error: e.message }) }
 }).listen(PORT, '127.0.0.1', () => console.log(`Fieldwork is running at ${ORIGIN}`))
+
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { cx?.p.kill(); process.exit() })

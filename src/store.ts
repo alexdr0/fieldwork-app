@@ -27,17 +27,26 @@ export type PerLang = {
   custom: { id: string; en: string; t: string }[]
   fluency: { at: number; unit: number; wpm: number[] }[]
 }
-export type Settings = { lang: Lang; minutes: number; input: 'say' | 'type'; mic: boolean; latin: boolean }
-export type DB = { v: 1; set: Settings; by: Record<Lang, PerLang>; log: { at: number; lang: Lang; s: Station; sec: number }[] }
+export type Settings = { lang: Lang; minutes: number; input: 'say' | 'type'; mic: boolean; latin: boolean; rewards: boolean; sound: boolean; ai: string }
+export type Game = { points: number; pulls: number; charge: number; best: number; streak: number; day: number; savers: number; owned: string[]; finish: string }
+export type DB = { v: 1; set: Settings; game: Game; by: Record<Lang, PerLang>; log: { at: number; lang: Lang; s: Station; sec: number }[] }
 
 const fresh = (): PerLang => ({ unit: 1, cards: {}, drills: {}, ear: {}, missions: {}, stories: {}, letters: {}, misses: [], custom: [], fluency: [] })
-export const empty = (): DB => ({ v: 1, set: { lang: 'es', minutes: 30, input: 'say', mic: false, latin: true }, by: { es: fresh(), fr: fresh(), ru: fresh() }, log: [] })
+export const empty = (): DB => ({ v: 1, set: { lang: 'es', minutes: 30, input: 'say', mic: false, latin: true, rewards: true, sound: true, ai: '' }, game: { points: 0, pulls: 0, charge: 0, best: 0, streak: 0, day: 0, savers: 0, owned: ['graphite'], finish: 'graphite' }, by: { es: fresh(), fr: fresh(), ru: fresh() }, log: [] })
 const K = 'fieldwork.v1'
+function cleanGame(g: any, e: Game): Game {
+  const n = { ...e }
+  for (const k of ['points', 'pulls', 'charge', 'best', 'streak', 'day', 'savers'] as const) if (Number.isFinite(g?.[k]) && g[k] >= 0) n[k] = Math.floor(g[k])
+  n.charge = Math.min(11, n.charge); n.savers = Math.min(2, n.savers)
+  if (Array.isArray(g?.owned)) n.owned = [...new Set(['graphite', ...g.owned.filter((x: any) => typeof x === 'string')])] as string[]
+  if (n.owned.includes(g?.finish)) n.finish = g.finish
+  return n
+}
 /** Accepts a saved or imported file, fills gaps, and restores dates. Throws if it isn't ours. */
 export function parse(s: string): DB {
   const j = JSON.parse(s), e = empty()
   if (j?.v !== 1 || !j.by || !Array.isArray(j.log)) throw new Error('not a Fieldwork file')
-  const db: DB = { v: 1, set: { ...e.set, ...j.set }, by: e.by, log: j.log.filter((x: any) => LANGS.includes(x?.lang) && x.s in STATION && Number.isFinite(x.sec) && Number.isFinite(x.at)) }
+  const db: DB = { v: 1, set: { ...e.set, ...j.set }, game: cleanGame(j.game, e.game), by: e.by, log: j.log.filter((x: any) => LANGS.includes(x?.lang) && x.s in STATION && Number.isFinite(x.sec) && Number.isFinite(x.at)) }
   if (!LANGS.includes(db.set.lang)) db.set.lang = 'es'
   for (const l of LANGS) {
     const p = { ...fresh(), ...j.by[l] }
