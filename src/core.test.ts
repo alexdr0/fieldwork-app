@@ -128,3 +128,11 @@ describe('rewards', async () => {
     o.game = { points: 'x', owned: [3], savers: 99, finish: 'plum' }; const p = S.parse(JSON.stringify(o)).game; expect([p.points, p.savers, p.finish]).toEqual([0, 2, 'graphite'])
   })
 })
+
+describe('reminder', async () => {
+  const { ics } = await import('./reminder')
+  it('starts at the next time that hasn’t passed and repeats daily', () => {
+    const now = new Date(2027, 0, 31, 9, 0)
+    expect(ics('08:00', 2, 'x', now)).toContain('DTSTART:20270201T080000'); expect(ics('21:30', 2, 'x', now)).toContain('DTSTART:20270131T213000'); expect(ics('08:00', 1, 'x', now)).toMatch(/RRULE:FREQ=DAILY\r\nSUMMARY:Fieldwork, 1 lesson\r\n/)
+  })
+})

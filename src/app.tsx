@@ -7,6 +7,7 @@ import { MINUTES, SYLLABUS, complete, lesson, pace, paceWords, topUp } from './l
 import { Explain, Live } from './live'
 import { Method } from './method'
 import { PacePage } from './pace'
+import { Reminder } from './reminder'
 import { PlacementQuiz, Welcome } from './start'
 import { Run, type Tally } from './stations'
 import { STATION, addCustom, brief, due, empty, get, lettersLeft, parse, parseDebrief, replace, saveFailed, update, updateLang, useDB, type Leg, type Station } from './store'
@@ -179,6 +180,7 @@ function You() {
       <Toggle on={set.rewards} set={b => update(d => { d.set.rewards = b })} note="Points, runs, reels and streaks. Turn them off and the lessons stay the same.">Play for points</Toggle>
       <Toggle on={set.sound} set={b => update(d => { d.set.sound = b })} note="The voices aren’t affected.">Reward sounds</Toggle>
       {set.rewards && <><Finishes /><details className="aside"><summary>How the reels pay</summary><table><tbody>{PRIZES.map(p => <tr key={p.id}><th scope="row">{p.what}</th><td className="num">{Math.round(p.p * 100)}%</td></tr>)}</tbody></table><p className="note">You earn a pull for every 12 answers and for the first station you finish each day. Every pull pays, and nothing can be lost or bought. About one answer in nine pays five times as much. Answers you mark yourself pay the same whatever you mark, so mark them honestly.</p></details></>}</section>
+    <Reminder />
     <section className="measure"><h2>Your data</h2><p>Progress is stored in this browser only. Export it to keep a copy or move to another device.</p>
       <div className="controls"><button className="plain" onClick={save}>Export progress</button><button className="plain" onClick={() => file.current?.click()}>Import progress</button><button className="plain" onClick={() => (sure ? (replace(empty()), setSure(false), setMsg('Progress erased.')) : setSure(true))}>{sure ? 'Erase everything now' : 'Erase progress'}</button>{sure && <button className="quiet" onClick={() => setSure(false)}>Keep it</button>}</div>
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { replace(parse(await f.text())); setMsg('Progress imported.') } catch { setMsg('That file isn’t a Fieldwork export.') } }} />
