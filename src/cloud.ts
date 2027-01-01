@@ -6,7 +6,6 @@ import { empty, get, parse, replace, subscribe, update, type DB } from './store'
 
 /** Public by design: the database gives this key no rights of its own. Empty means the app runs without accounts. */
 // Named one by one: using import.meta.env whole would copy every build variable into the public page.
-declare global { interface ImportMeta { env: { VITE_CLOUD_URL?: string; VITE_CLOUD_KEY?: string } } }
 const URL_ = import.meta.env.VITE_CLOUD_URL ?? '', KEY = import.meta.env.VITE_CLOUD_KEY ?? ''
 export const hasCloud = !!URL_
 const S = 'fieldwork.session', mail = (n: string) => `${n.trim().toLowerCase()}@users.fieldwork.invalid`
